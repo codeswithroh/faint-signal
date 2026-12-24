@@ -17,7 +17,7 @@ The [kit page](https://faint-signal.vercel.app/kit) has a button that copies set
 1. `list_organisations` gives the five practice cases and the address of each desk.
 2. `plan_round` takes the receipts so far, or none, and returns the question from each organisation that should narrow the causes most.
 3. `ask_level` on each organisation's own server returns a level and a signed receipt.
-4. `weigh_answers` takes every receipt, checks each signature and returns how likely each cause is, the strongest objection and what to do next.
+4. `weigh_answers` takes every receipt, checks each signature and returns how likely each cause is, the strongest objection, what would lead without each organisation, which one to ring first if its answers look broken, and what to do next.
 
 The assistant carries receipts from one server to the next. The officer's server never contacts an organisation, and no organisation learns what another one said.
 
