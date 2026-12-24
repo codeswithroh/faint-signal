@@ -6,7 +6,7 @@
 .case-tabs button { flex: 1; min-height: 36px; border: var(--rule); margin-right: -1.5px; background: var(--white); font-weight: 600; font-size: 13px; transition: background 0.2s; white-space: nowrap; }
 .case-tabs span { border: var(--rule); margin-right: -1.5px; border-radius: 10px 0 0 10px; display: grid; place-items: center; padding: 0 8px; font-weight: 600; font-size: 13px; background: var(--paper); }
 .case-tabs button:last-child { border-radius: 0 10px 10px 0; flex: 0 0 38px; display: grid; place-items: center; }
-.case-tabs .own-tab { flex: 0 0 auto; padding: 0 10px; display: flex; gap: 6px; align-items: center; justify-content: center; }
+.case-tabs .own-tab { flex: 0 0 auto; padding: 0 9px; display: flex; gap: 6px; align-items: center; justify-content: center; }
 .case-tabs button:hover { background: var(--sand); }
 .case-tabs [aria-pressed="true"] { background: var(--ink) !important; color: var(--white); }
 .case-line { font: 500 19px/1.15 var(--serif); animation: slip 0.6s var(--out); padding: 2px 4px; background: color-mix(in srgb, var(--paper) 86%, transparent); border-radius: 8px; }

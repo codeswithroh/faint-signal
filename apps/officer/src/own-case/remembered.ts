@@ -2,7 +2,7 @@ import type { PartnerId } from "@faint-signal/core";
 
 export type Source = { from: "site"; address: string } | { from: "file"; label: string; csv: string };
 export type Sources = Partial<Record<PartnerId, Source>>;
-export type OwnCase = { kind: "new-york"; sunday: string } | { kind: "own"; sources: Sources };
+export type OwnCase = { kind: "new-york"; sunday: string } | { kind: "live" } | { kind: "own"; sources: Sources };
 
 const KEY = "own-case";
 

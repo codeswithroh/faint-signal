@@ -10,6 +10,7 @@ import { TownPins } from "./town-pins.tsx";
 import { useDesk } from "./use-desk.ts";
 import { OwnCaseSheet } from "../own-case/own-case-sheet.tsx";
 import { hasOwnCase, reopenNewYork } from "../own-case/open-case.ts";
+import { forgetOwnCase } from "../own-case/remembered.ts";
 import { useOwnCase } from "../own-case/use-own-case.ts";
 import "./desk.css";
 
@@ -35,7 +36,7 @@ const DeskPage = () => {
 
   useEffect(() => {
     if (hasOwnCase()) return;
-    void reopenNewYork();
+    reopenNewYork().catch(forgetOwnCase);
     void ownCase.restore();
   }, []);
 
