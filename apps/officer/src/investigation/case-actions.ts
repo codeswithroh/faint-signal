@@ -3,6 +3,7 @@ import { CAUSES, CAUSE_TEXT, DECISION, PARTNERS, QUESTIONS, describeQuestion, le
 import type { CaseFile, Finding, NextStep } from "./case-file.ts";
 import type { Courier } from "../agent/by-hand.ts";
 import { collectAnswers } from "../agent/by-hand.ts";
+import { strongestObjection } from "./objection.ts";
 import { isGenuine, membersOf, nameIn } from "./panel.ts";
 import { PARTNER } from "./partners.ts";
 
@@ -34,7 +35,7 @@ const guarded = <Args,>(work: (args: Args, context?: CallContext) => object | Pr
 
 const AFTER_WEIGHING: Record<NextStep, string> = {
   "ask again": "Reply to the officer now with the leading cause, its percentage and the answer that mattered most, and offer another round. One message has room for one round, so do not plan another yet.",
-  brief: "Ask skeptic for its strongest objection, then call website_write_brief with it.",
+  brief: "Ask skeptic for its strongest objection, then call website_write_brief.",
 };
 
 export const requestText = (questionId: string): string => `Answer question ${questionId}`;
@@ -47,7 +48,7 @@ const describeFinding = (finding: Finding): object => ({
   next: finding.next,
 });
 
-const AFTER_BRIEF = "The brief is on the desk. Reply to the officer now with the cause worth checking, its percentage and the objection in one sentence. Do not write it again and do not request the sample unless the officer asks.";
+const AFTER_BRIEF = "The brief is on the desk. Reply to the officer now with the cause worth checking, its percentage and the objection, word for word. Do not write it again and do not request the sample unless the officer asks.";
 
 const AT_ONCE: Courier = { deliver: () => Promise.resolve() };
 
@@ -122,18 +123,16 @@ export class CaseActions {
       },
       {
         name: "write_brief",
-        description: "Write the one-page brief on the desk from the weighed answers and the skeptic's objection.",
+        description: "Write the one-page brief on the desk from the weighed answers. The strongest objection is added for you.",
         effect: "write",
         inputSchema: {
           type: "object",
           additionalProperties: false,
-          required: ["objection"],
           properties: {
-            objection: { type: "string", maxLength: 300, description: "The skeptic's strongest objection in one sentence." },
             early: { type: "string", enum: ["yes", "no"], description: "Say yes only when the officer asked for the brief before the case is settled. Otherwise leave it out." },
           },
         },
-        execute: guarded<{ objection: string; early?: "yes" | "no" }>(({ objection, early }) => this.brief(objection, early === "yes")),
+        execute: guarded<{ early?: "yes" | "no" }>(({ early }) => this.brief(early === "yes")),
       },
       {
         name: "request_sample",
@@ -215,6 +214,7 @@ export class CaseActions {
     const { cause } = this.file.finding();
     return {
       leading_cause: CAUSE_TEXT[cause].name,
+      strongest_objection: strongestObjection(this.file),
       answers_that_fit_badly: dissent.map((item) => ({
         question: describeQuestion(item.questionId).ask,
         level: `${levelText(item.answer)}, ${meaningOf(item.answer)}`,
@@ -229,12 +229,12 @@ export class CaseActions {
     };
   }
 
-  private brief(objection: string, early = false): object {
+  private brief(early: boolean): object {
     if (!Object.keys(this.file.answers).length) throw new Error("No answers have been weighed yet.");
     if (this.file.finding().next === "ask again" && !early) {
       throw new Error("The case is not settled, so there is no brief yet. Tell the officer the leading cause and offer another round.");
     }
-    const brief = this.file.writeBrief(objection);
-    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, suggested_sample: CAUSE_TEXT[brief.cause].sample, do_now: AFTER_BRIEF };
+    const brief = this.file.writeBrief(strongestObjection(this.file));
+    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, objection: brief.objection, suggested_sample: CAUSE_TEXT[brief.cause].sample, do_now: AFTER_BRIEF };
   }
 }

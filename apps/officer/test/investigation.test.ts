@@ -3,6 +3,7 @@ import { DRILLS, answerQuestion } from "@faint-signal/core";
 import { drillCause, drillRecords } from "@faint-signal/core/drill-truth";
 import { describe, expect, it } from "vitest";
 import { isPlannedRequest, listedQuestion } from "../src/agent/request-check.ts";
+import { CaseActions } from "../src/investigation/case-actions.ts";
 import { CaseFile } from "../src/investigation/case-file.ts";
 import { strongestObjection } from "../src/investigation/objection.ts";
 import { PARTNER } from "../src/investigation/partners.ts";
@@ -61,5 +62,16 @@ describe("requests to partners", () => {
     expect(isPlannedRequest(ask("pharmacy.remedies.north"), round)).toBe(true);
     expect(isPlannedRequest(ask("pharmacy.remedies.south"), round)).toBe(false);
     expect(isPlannedRequest(ask("pharmacy.remedies.north"), undefined)).toBe(false);
+  });
+});
+
+describe("what the agents may write", () => {
+  it("puts the desk's own objection in the brief, whatever the model says", async () => {
+    const { file } = work(DRILLS[0]);
+    const tools = new Map<string, (args: object) => Promise<{ ok: boolean; objection?: string }>>();
+    new CaseActions(file).register({ register: (tool) => void tools.set((tool as { name: string }).name, (tool as { execute: never }).execute) });
+    const reply = await tools.get("write_brief")!({ objection: "Nothing speaks against it." });
+    expect(reply).toMatchObject({ ok: true, objection: strongestObjection(file) });
+    expect(file.snapshot().brief?.objection).toBe(strongestObjection(file));
   });
 });
