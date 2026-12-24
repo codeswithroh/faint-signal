@@ -22,13 +22,7 @@ export const TownCanvas = ({ children }: { children: ReactNode }) => {
   const [town, setTown] = useState<TownView | null>(null);
 
   useEffect(() => {
-    let stage: Stage;
-    try {
-      stage = new Stage(canvas.current!, OPENING, isStill());
-    } catch {
-      document.documentElement.classList.add("no-canvas");
-      return;
-    }
+    const stage = new Stage(canvas.current!, OPENING, isStill());
     const follow = (event: PointerEvent): void => stage.point((event.clientX / innerWidth) * 2 - 1, (event.clientY / innerHeight) * 2 - 1);
     const size = new ResizeObserver(stage.resize);
     size.observe(canvas.current!);

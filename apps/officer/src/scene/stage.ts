@@ -1,9 +1,10 @@
 import type { PartnerId } from "@faint-signal/core";
-import { Group, Mesh, PerspectiveCamera, PlaneGeometry, Scene, Vector3, WebGLRenderer } from "three";
+import { Group, Mesh, PerspectiveCamera, PlaneGeometry, Scene, Vector3 } from "three";
 import { drawBalloon } from "./balloon.ts";
 import { inkUniforms, skyMaterial } from "./ink.ts";
-import { INK } from "./palette.ts";
 import type { Spot } from "./pen.ts";
+import { createRenderer } from "./still-picture.ts";
+import type { TownRenderer } from "./still-picture.ts";
 import { PLOTS, SQUARE, drawTown } from "./town.ts";
 
 export interface Shot {
@@ -44,7 +45,7 @@ const apart = (from: Shot, to: Shot): number => {
 };
 
 export class Stage {
-  private readonly renderer: WebGLRenderer;
+  private readonly renderer: TownRenderer;
   private readonly scene = new Scene();
   private readonly camera = new PerspectiveCamera(30, 1, 1, 500);
   private readonly balloon = drawBalloon();
@@ -63,8 +64,7 @@ export class Stage {
   readonly props = new Group();
 
   constructor(canvas: HTMLCanvasElement, start: Shot, private readonly still: boolean) {
-    this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-    this.renderer.setClearColor(INK.paper);
+    this.renderer = createRenderer(canvas, () => this.target);
     const sky = new Mesh(new PlaneGeometry(), skyMaterial());
     sky.frustumCulled = false;
     sky.renderOrder = -1;
