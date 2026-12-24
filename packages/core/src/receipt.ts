@@ -1,10 +1,11 @@
 import type { Answer, PartnerId } from "./questions.ts";
 
 export interface Receipt {
-  version: 1;
+  version: 2;
   partner: PartnerId;
   question: string;
   caseRef: string;
+  weekEnding: string;
   level: Answer;
   signature: string;
 }
@@ -16,7 +17,7 @@ const SIGNING = { name: "ECDSA", hash: "SHA-256" } as const;
 
 const payload = (receipt: UnsignedReceipt): Uint8Array<ArrayBuffer> =>
   new Uint8Array(new TextEncoder().encode(
-    ["faint-signal", receipt.version, receipt.partner, receipt.question, receipt.caseRef, receipt.level ?? "too-few"].join("|"),
+    ["faint-signal", receipt.version, receipt.partner, receipt.question, receipt.caseRef, receipt.weekEnding, receipt.level ?? "too-few"].join("|"),
   ));
 
 const toText = (bytes: ArrayBuffer): string => btoa(String.fromCharCode(...new Uint8Array(bytes)));

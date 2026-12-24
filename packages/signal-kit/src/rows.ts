@@ -1,4 +1,4 @@
-import { countScore, describeQuestion, eventScore, gaugeScore, levelOf, shareScore } from "@faint-signal/core";
+import { HISTORY_DAYS, countScore, describeQuestion, eventScore, gaugeScore, levelOf, shareScore } from "@faint-signal/core";
 import type { Answer, MeasureKind } from "@faint-signal/core";
 
 export interface Row {
@@ -38,17 +38,32 @@ export const formatCsv = (rows: readonly Row[]): string =>
   [COLUMNS.join(","), ...rows.map((row) => [row.date, row.measure, row.zone, row.value, row.whole ?? ""].join(","))].join("\n");
 
 const dayNumber = (date: string): number => Math.round(Date.parse(`${date}T00:00:00Z`) / MS_PER_DAY);
+const dateOf = (day: number): string => new Date(day * MS_PER_DAY).toISOString().slice(0, 10);
+const DAYS_FROM_SUNDAY_TO_EPOCH = 4;
+const lastSunday = (day: number): number => day - ((day + DAYS_FROM_SUNDAY_TO_EPOCH) % 7);
 
-const daily = (rows: readonly Row[], lastDay: number): { values: number[]; wholes: number[] } => {
-  const first = Math.min(...rows.map((row) => dayNumber(row.date)));
-  const values = new Array<number>(lastDay - first + 1).fill(0);
-  const wholes = [...values];
-  for (const row of rows) {
-    const slot = dayNumber(row.date) - first;
-    values[slot] += row.value;
-    wholes[slot] += row.whole ?? 0;
+const firstDayOf = (rows: readonly Row[]): number => rows.reduce((earliest, row) => Math.min(earliest, dayNumber(row.date)), Infinity);
+
+export const weekEndingOf = (rows: readonly Row[]): string => dateOf(lastSunday(rows.reduce((latest, row) => Math.max(latest, dayNumber(row.date)), 0)));
+
+export const daysOnRecord = (rows: readonly Row[]): number => (rows.length ? Math.max(0, dayNumber(weekEndingOf(rows)) - firstDayOf(rows) + 1) : 0);
+
+interface Series {
+  values: number[];
+  wholes: number[];
+}
+
+const daily = (rows: readonly Row[], firstDay: number, lastDay: number, holdsBetweenReadings: boolean): Series => {
+  const byDay = Array.from({ length: lastDay - firstDay + 1 }, (): Row[] => []);
+  for (const row of rows) byDay[dayNumber(row.date) - firstDay].push(row);
+  const sum = (entries: readonly Row[], pick: (row: Row) => number): number => entries.reduce((total, row) => total + pick(row), 0);
+  const values: number[] = [];
+  const firstReading = byDay.find((entries) => entries.length)![0].value;
+  for (const entries of byDay) {
+    const total = sum(entries, (row) => row.value);
+    values.push(holdsBetweenReadings ? (entries.length ? total / entries.length : values.at(-1) ?? firstReading) : total);
   }
-  return { values, wholes };
+  return { values, wholes: byDay.map((entries) => sum(entries, (row) => row.whole ?? 0)) };
 };
 
 const SCORE_BY_KIND: Record<MeasureKind, (values: number[], wholes: number[]) => number | null> = {
@@ -60,10 +75,11 @@ const SCORE_BY_KIND: Record<MeasureKind, (values: number[], wholes: number[]) =>
 
 export const answerFromRows = (rows: readonly Row[], questionId: string): Answer => {
   const question = describeQuestion(questionId);
-  const chosen = rows.filter((row) => row.measure === measureOf(questionId) && row.zone === question.area);
-  if (!chosen.length) return null;
-  const lastDay = Math.max(...rows.map((row) => dayNumber(row.date)));
-  const { values, wholes } = daily(chosen, lastDay);
+  const weekEnding = weekEndingOf(rows);
+  const chosen = rows.filter((row) => row.measure === measureOf(questionId) && row.zone === question.area && row.date <= weekEnding);
+  const [firstDay, lastDay] = [firstDayOf(rows), dayNumber(weekEnding)];
+  if (!chosen.length || lastDay - firstDay + 1 < HISTORY_DAYS) return null;
+  const { values, wholes } = daily(chosen, firstDay, lastDay, question.kind === "gauge");
   return levelOf(SCORE_BY_KIND[question.kind](values, wholes));
 };
 

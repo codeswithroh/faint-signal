@@ -50,6 +50,7 @@ This needs no account and no key. To let the agents run the case, press **Ask th
 |---|---|
 | <img src="docs/images/desk.webp" alt="The desk: a town with a level pinned above each organisation and four causes with their percentages"> | **Work a case.** Five weeks with a hidden cause. The desk picks the questions that should settle the most, and you can swap any of them. Step back through the rounds to see how the answer moved. |
 | <img src="docs/images/brief.webp" alt="A one page brief that says drinking water is worth checking in the north"> | **Write a brief.** One page with the leading cause, all signed answers, the best argument against it and what to sample next. Print it or save it. |
+| <img src="docs/images/own-case.webp" alt="The desk's own-case sheet: an address or a CSV for each organisation, and a slider over four years of New York weeks"> | **Open your own case.** Join real partner sites by address, choose CSV files that never leave the tab, or work any week of four years of New York City records. |
 | <img src="docs/images/evidence.webp" alt="The evidence page: make 200 new towns and check"> | **Check the claims.** Make 200 new towns in your browser and see how often the method finds the cause. Turn organisations off to see what each one adds. |
 | <img src="docs/images/kit.webp" alt="The kit page: turn a CSV into a site that keeps it private"> | **Add a partner.** Drop in a CSV, see the levels it would give, and download a finished agent site. The file never leaves the tab. |
 
@@ -88,18 +89,20 @@ This is the whole receipt a partner sends, with the signature shortened:
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "partner": "pharmacy",
   "question": "pharmacy.remedies.north",
-  "caseRef": "week-10",
+  "caseRef": "drill-1",
+  "weekEnding": "2026-03-08",
   "level": 3,
   "signature": "jHqOX3ap0AF8..."
 }
 ```
 
 - The questions are fixed, so nobody can slice the data until a person shows up.
+- Each desk answers once per finished week. Asking again gives the same level, so nobody can watch it move and work back to the numbers.
 - A partner declines when a group is too small to describe safely.
-- The signature covers the partner, question, case and level. Change any of them and the desk rejects the answer.
+- The signature covers the partner, question, case, week and level. Change any of them and the desk rejects the answer.
 - An answer carries at most 2.3 bits. The desk counts them as they arrive.
 
 ## Does it work?
@@ -115,7 +118,7 @@ We hid a cause in 6,000 simulated towns and asked for it back.
 | **All four, sharing only levels** | **79%** |
 | All four, sharing every number | 80% |
 
-Then we laid the same outbreaks over four years of real New York City records. Four organisations sharing levels still found 75%, against 63% for the best one alone.
+Then we laid the same outbreaks over four years of real New York City records. Four organisations sharing levels still found 75%, against 64% for the best one alone.
 
 Sharing levels costs about one point against sharing everything. Three planned questions do as well as seven random ones, and when the desk calls a case settled it is right 87% of the time.
 

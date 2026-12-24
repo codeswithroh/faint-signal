@@ -13,7 +13,7 @@ export const SampleQuestion = ({ cause, onAnswer }: { cause: Cause | null; onAns
       <FlaskIcon size={34} weight="duotone" />
       <h2>Send this sample request?</h2>
       <p>{cause ? CAUSE_TEXT[cause].sample : "There is no brief yet, so the desk will refuse this."}</p>
-      <p className="fine">Tarrow is simulated. Nothing reaches a real laboratory.</p>
+      <p className="fine">This desk has no laboratory behind it, so nothing leaves the page.</p>
       <div>
         <button type="button" className="pill red" onClick={() => onAnswer(true)}>Send the request</button>
         <button type="button" className="pill quiet" onClick={() => onAnswer(false)}>Don't send</button>

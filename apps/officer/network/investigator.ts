@@ -17,7 +17,7 @@ const SAMPLES = [
   "What would change your mind?",
   "Ask the clinic for the ages of its patients.",
 ];
-const FRONT_TOOLS = ["website_read_case", "website_plan_round", "website_plan_question", "website_weigh_answers", "website_write_brief", "website_request_sample"];
+const FRONT_TOOLS = ["website_read_case", "website_plan_round", "website_plan_question", "website_weigh_answers", "website_ask_added", "website_write_brief", "website_request_sample"];
 export const ACTIONS = [...FRONT_TOOLS.map((tool) => tool.replace("website_", "")), "challenge_finding"];
 
 const sharedRules = (): string => {
@@ -66,7 +66,7 @@ You are the investigator on Faint Signal, a desk for a public health officer in 
 {result_rules}
 To investigate, or to ask the next round, do these steps in this order in one go:
 1. Call website_plan_round once. It returns requests, each with a tool and a request.
-2. Call every tool in requests, all in the same step, with exactly its request. Those tools are ${partners.map(({ file }) => file.network).join(", ")}. If an organisation declines, go on without it.
+2. Call every tool in requests, all in the same step, with exactly its request. Those tools are ${partners.map(({ file }) => file.network).join(", ")}. If an organisation declines, go on without it. If the result holds no requests but tells you to call website_ask_added, call that once instead and skip step 3.
 3. Call website_weigh_answers. It opens the signed answers and returns how well each cause fits.
 4. If the result says next is "brief", ask skeptic for its strongest objection, then call website_write_brief with that objection.
 5. Reply in two or three short sentences: the leading cause and its percentage, the answer that mattered most, and what happens next. If next is "ask again", offer another round.

@@ -1,7 +1,7 @@
 import { DRILLS, PARTNERS, answerQuestion, createKeyPair, questionsFor, verifyReceipt } from "@faint-signal/core";
 import { drillRecords } from "@faint-signal/core/drill-truth";
 import { describe, expect, it } from "vitest";
-import { answerFromRows, answerRequest, formatCsv, parseCsv, townRows } from "../src/index.ts";
+import { answerFromRows, answerRequest, formatCsv, parseCsv, townRows, weekEndingOf } from "../src/index.ts";
 
 const keys = await createKeyPair();
 const rowsFor = (caseRef = "drill-1") => parseCsv(formatCsv(townRows(drillRecords(caseRef), "pharmacy", DRILLS[0].endDate)));
@@ -18,6 +18,21 @@ describe("answers from a CSV", () => {
     }
   });
 
+  it("stay the same until the next week is complete", () => {
+    const history = Array.from({ length: 80 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, 5 + i)).toISOString().slice(0, 10), measure: "remedies", zone: "north", value: 20 + (i % 5) }));
+    const through = (date: string, last = 20) => history.filter((row) => row.date <= date).map((row) => (row.date === date ? { ...row, value: last } : row));
+    const monday = through("2026-03-16", 900);
+    expect(weekEndingOf(monday)).toBe("2026-03-15");
+    expect(answerFromRows(monday, "pharmacy.remedies.north")).toBe(answerFromRows(through("2026-03-21", 900), "pharmacy.remedies.north"));
+    expect(weekEndingOf(through("2026-03-22"))).toBe("2026-03-22");
+    expect(answerFromRows(through("2026-03-22", 900), "pharmacy.remedies.north")).toBe(3);
+  });
+
+  it("carry the last reading over days without one", () => {
+    const readings = Array.from({ length: 70 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, 5 + i)).toISOString().slice(0, 10), measure: "cloudiness", zone: "north", value: 0.2 + 0.01 * (i % 3) }));
+    expect(answerFromRows(readings.filter((_, i) => i % 7 < 5), "water.cloudiness.north")).toBe(0);
+  });
+
   it("explain what is wrong with a bad file", () => {
     expect(() => parseCsv("")).toThrow("empty");
     expect(() => parseCsv("day,amount\n1,2")).toThrow("date, value");
@@ -31,7 +46,7 @@ describe("the private desk", () => {
     const reply = await answerRequest({ question: "pharmacy.remedies.north", caseRef: "drill-1" }, options);
     expect(reply.status).toBe(200);
     if (!reply.body.ok) throw new Error("refused");
-    expect(Object.keys(reply.body.receipt).sort()).toEqual(["caseRef", "level", "partner", "question", "signature", "version"]);
+    expect(Object.keys(reply.body.receipt).sort()).toEqual(["caseRef", "level", "partner", "question", "signature", "version", "weekEnding"]);
     expect([0, 1, 2, 3, null]).toContain(reply.body.receipt.level);
     expect(await verifyReceipt(reply.body.receipt, keys.publicKey)).toBe(true);
   });

@@ -57,7 +57,7 @@ export const FindingPanel = ({ desk }: { desk: Desk }) => {
       )}
       <button type="button" className="ledger-toggle" aria-expanded={listing} disabled={!answered} onClick={() => setListing(!listing)}>
         <SealCheckIcon size={20} weight="fill" />
-        <span>{answered ? <><b>{answered} {answered === 1 ? "level" : "levels"}</b> left the four buildings. {(answered * BITS_PER_ANSWER).toFixed(0)} bits at most.</> : "Nothing has left the four buildings"}</span>
+        <span>{answered ? <><b>{answered} {answered === 1 ? "level" : "levels"}</b> left the buildings. {(answered * BITS_PER_ANSWER).toFixed(0)} bits at most.</> : "Nothing has left the buildings"}</span>
         <CaretDownIcon size={15} weight="bold" />
       </button>
       {listing && (

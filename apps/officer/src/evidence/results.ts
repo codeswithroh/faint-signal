@@ -19,6 +19,7 @@ export const ORDERS = (Object.keys(LINES) as Order[]).map((id) => ({
 export const percent = (rate: number): string => `${Math.round(rate * 100)}%`;
 
 export const REAL_CITY = newYork.ordinaryWeeks;
+export const SETTLED_WEEKS = newYork.replay.filter((entry) => entry.settled).length;
 
 const VIEWS = { clinic: "The clinic alone", levels: "All four, levels only", full: "All four, full numbers" } as const;
 const rateFor = (rows: typeof sharing, view: string): number => rows.find((row) => row.view === view)!.accuracy.rate;

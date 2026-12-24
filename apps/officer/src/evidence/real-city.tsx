@@ -1,12 +1,16 @@
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
+import { openNewYorkWeek } from "../own-case/open-case.ts";
+import { FIRST_USABLE, sundayOf } from "../own-case/new-york-weeks.ts";
+import { goTo } from "../route.ts";
 import { Figure } from "./figure.tsx";
-import { REAL_CITY, REAL_RIGHT, percent } from "./results.ts";
+import { REAL_CITY, REAL_RIGHT, SETTLED_WEEKS, percent } from "./results.ts";
 import "./real-city.css";
 
 type Row = (typeof REAL_CITY.rows)[number];
 
 const DAY = 86_400_000;
-const BEFORE = 8;
+const BEFORE = FIRST_USABLE;
 const YEAR_WEEKS = 52;
 const CELL = 10;
 const RECORD: Record<string, { name: string; unit: string }> = {
@@ -113,10 +117,11 @@ export const RealCity = () => {
           <p>Week of {dayOf(week)}: {row.totals[week].toLocaleString("en-GB")} {RECORD[row.measure].unit}, {LEVEL_WORDS[row.levels[week]]}.</p>
           <WeekBars row={row} week={week} />
           <span className="city-foot">Eight weeks before, then this one</span>
+          <button type="button" className="pill small" onClick={() => void openNewYorkWeek(sundayOf(week)).then(() => goTo("desk"))}>Work this week on the desk <ArrowRightIcon size={16} weight="bold" /></button>
         </div>
         <div className="city-right">
           <h3>Outbreaks hidden in those weeks</h3>
-          <p>We added simulated outbreaks to the real records, 6,000 times. The right cause was found this often.</p>
+          <p>Left alone, the desk settled on something other than coincidence in {SETTLED_WEEKS} of {WEEKS - BEFORE} real weeks. Then we added simulated outbreaks 6,000 times. It found the right cause this often.</p>
           <ul className="alarms">
             {REAL_RIGHT.map(({ label, ours, simulated, real }) => (
               <li key={label} data-ours={ours} data-hint={`${percent(simulated)} on fully simulated towns`}><span>{label}</span><b>{percent(real)}</b><i style={{ "--rate": real } as object} /></li>

@@ -4,7 +4,9 @@ The [kit page](https://faint-signal.vercel.app/kit) does all of this in your bro
 
 ## 1. Prepare the file
 
-One row per day, measure and zone. You need at least 63 days: 56 to learn what is usual and 7 to compare with it.
+One row per day, measure and zone. You need at least 63 days up to the last Sunday in the file: 56 to learn what is usual and 7 to compare with it.
+
+Your site answers for the last full week, Monday to Sunday. Rows after that Sunday wait until their own week is complete, so asking every day reveals nothing about a single day.
 
 | Column | Needed | Meaning |
 |---|---|---|
@@ -25,7 +27,7 @@ Use daily totals. Don't put names or anything about a person in the file.
 
 ## 2. Check the levels
 
-Drop the file on the page. It shows every level your site would give today. If a measure has no data for a zone, your site doesn't offer that question.
+Drop the file on the page. It shows every level your site would give for that week. If a measure has no data for a zone, your site doesn't offer that question.
 
 ## 3. Download and deploy
 
@@ -47,6 +49,13 @@ SIGNING_JWK.txt       your signing key
 
 Paste the new address into **Test** on the kit page. It reads your site's files, asks one question and checks the signature.
 
+## 5. Work a case with it
+
+On [the desk](https://faint-signal.vercel.app/desk), press **Your own**. For each organisation, paste the address of its site or choose a CSV. A CSV stays in the browser and is signed there with a key made for that visit. One organisation is enough to start.
+
+- The case is about the latest week that any of them has finished. A site that is a week behind is marked, because its answers would be refused.
+- The investigator can work these cases too. The site itself contacts your organisations, because the officer's network is closed and lists only the four Tarrow agents.
+
 ## The endpoint
 
 ```
@@ -54,4 +63,4 @@ POST /api/answer
 { "question": "pharmacy.remedies.north", "caseRef": "records" }
 ```
 
-It returns a signed receipt. Anything other than a listed question is refused with a reason.
+It returns a signed receipt that names the partner, the question, the case and the Sunday the week ended on. Anything other than a listed question is refused with a reason.

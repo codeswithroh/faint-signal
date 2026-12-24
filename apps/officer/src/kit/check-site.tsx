@@ -1,15 +1,11 @@
-import type { Receipt } from "@faint-signal/core";
-import { describeQuestion, levelText, meaningOf, verifyReceipt } from "@faint-signal/core";
-import type { PartnerFile } from "@faint-signal/signal-kit";
-import { readingKey } from "@faint-signal/signal-kit";
+import { describeQuestion, levelText, meaningOf } from "@faint-signal/core";
 import { CheckCircleIcon, CircleDashedIcon, CircleNotchIcon, MagnifyingGlassIcon, XCircleIcon } from "@phosphor-icons/react";
 import type { FormEvent } from "react";
 import { useState } from "react";
-import { askSite } from "../agent/by-hand.ts";
 import { PARTNER } from "../investigation/partners.ts";
+import { joinSite } from "../own-case/join-site.ts";
 
 const STEPS = ["The site has a desk", "Its desk answers this officer", "The signature matches"] as const;
-const PATIENCE = 12_000;
 
 interface Outcome {
   passed: number;
@@ -17,22 +13,9 @@ interface Outcome {
   found: string | null;
 }
 
-const soon = <T,>(work: Promise<T>): Promise<T> =>
-  Promise.race([work, new Promise<never>((_, reject) => setTimeout(() => reject(new Error("It took too long to reply.")), PATIENCE))]);
-
 const check = async (address: string, step: (passed: number) => void): Promise<Omit<Outcome, "failed">> => {
-  const { origin } = new URL(address.includes("://") ? address : `https://${address}`);
-  const partner: PartnerFile = await soon(fetch(`${origin}/partner.json`).then((response) => response.json())).catch(() => {
-    throw new Error("No partner.json was found at that address.");
-  });
-  step(1);
-  const [question] = partner.questions;
-  const result = await soon(askSite(origin, partner.name, question, partner.caseRef));
-  const receipt = result.sly_data?.[readingKey(partner.partner)] as Receipt | undefined;
-  if (!receipt) throw new Error(result.reason ?? "The desk sent no level.");
-  step(2);
-  if (!(await verifyReceipt(receipt, partner.publicKey))) throw new Error("The level was not signed with the key in partner.json.");
-  return { passed: 3, found: `${partner.name}. ${describeQuestion(question).short}: ${levelText(receipt.level).toLowerCase()}, ${meaningOf(receipt.level)}.` };
+  const { member, receipt } = await joinSite(address, step);
+  return { passed: STEPS.length, found: `${member.name}. ${describeQuestion(receipt.question).short}: ${levelText(receipt.level).toLowerCase()}, ${meaningOf(receipt.level)}.` };
 };
 
 export const CheckSite = () => {
@@ -51,7 +34,7 @@ export const CheckSite = () => {
       });
       setOutcome({ ...done, failed: null });
     } catch (error) {
-      setOutcome({ passed, failed: (error as Error).message.replace(/^Failed to construct.*/, "That is not a web address."), found: null });
+      setOutcome({ passed, failed: (error as Error).message, found: null });
     }
     setBusy(false);
   };
@@ -60,7 +43,7 @@ export const CheckSite = () => {
       <h2>Already have one? Test it.</h2>
       <form onSubmit={(event) => void run(event)}>
         <label className="visually-hidden" htmlFor="site-address">Site address</label>
-        <input id="site-address" type="text" inputMode="url" required value={address} onChange={(event) => setAddress(event.target.value)} placeholder="your-site.vercel.app" />
+        <input id="site-address" type="text" inputMode="url" required value={address} onFocus={(event) => event.target.select()} onChange={(event) => setAddress(event.target.value)} placeholder="your-site.vercel.app" />
         <button type="submit" className="pill" disabled={busy}><MagnifyingGlassIcon size={18} weight="bold" /> Test</button>
       </form>
       <ol>

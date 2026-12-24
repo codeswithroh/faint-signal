@@ -30,3 +30,4 @@
   .city-weeks, .city-under { grid-template-columns: 1fr; }
   .city-right .alarms li { grid-template-columns: 1fr auto; }
 }
+.city-week .pill { justify-self: start; }

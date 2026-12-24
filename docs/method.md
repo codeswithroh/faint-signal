@@ -21,7 +21,7 @@ Partners answer fixed questions only.
 
 ## Levels
 
-The last 7 days are compared with the 56 days before them. The gap is divided by the usual spread between weeks.
+The last full week is compared with the 56 days before them. The gap is divided by the usual spread between weeks.
 
 | Level | Gap | In words |
 |---|---|---|
@@ -29,6 +29,8 @@ The last 7 days are compared with the 56 days before them. The gap is divided by
 | 1 | 1 to 2 | a little above usual |
 | 2 | 2 to 3.5 | clearly above usual |
 | 3 | 3.5 or more | far above usual |
+
+Only finished weeks count, Monday to Sunday. Asking again on Tuesday gives Monday's answer, so nobody can watch a level move day by day and work out the numbers behind it. The week is part of the signed answer, and the desk rejects an answer about any other week.
 
 A partner gives no level when fewer than 5 events a week are expected, or when a share would describe fewer than 10 people. For planned work the answer is 0 or 3.
 
@@ -61,7 +63,7 @@ Each figure comes from 6,000 simulated towns, 1,500 for each cause. The range is
 
 ### On real records
 
-Simulated towns are as tidy as the person who wrote them, so we also tried the method on public records from New York City, September 2015 to June 2019. The Bronx stands in for the north zone and Brooklyn for the south.
+Simulated towns are as tidy as the person who wrote them, so we also tried the method on public records from New York City, September 2015 to June 2019, week by week from Monday to Sunday. The Bronx stands in for the north zone and Brooklyn for the south.
 
 | Record | Source |
 |---|---|
@@ -69,15 +71,17 @@ Simulated towns are as tidy as the person who wrote them, so we also tried the m
 | Pupils absent | Daily attendance, [2015 to 2018](https://data.cityofnewyork.us/d/3y5p-x48f) and [2018 to 2019](https://data.cityofnewyork.us/d/x3bb-kg5j) |
 | Cloudiness of tap water, in NTU | [Drinking Water Quality Distribution Monitoring](https://data.cityofnewyork.us/d/bkwf-xfky) |
 
-**Ordinary weeks.** We turned 1,146 weeks of records into levels with the rules above, unchanged. 14 came out at level 3 and 70 at level 2. Two kinds of record were at level 2 or more in the same week only 7 times in 191 weeks. Some of those weeks may have held real illness. We don't know, because the records don't say.
+**Ordinary weeks.** We turned 1,140 weeks of records into levels with the rules above, unchanged. 9 came out at level 3 and 78 at level 2. Two kinds of record were at level 2 or more in the same week only 6 times in 190 weeks.
+
+**The desk, replayed.** With those three records and nothing else, the desk would have settled on something other than coincidence in 3 of the 190 weeks, each time on drinking water. We don't know whether any of them held real illness, because the records don't say. You can [open any of these weeks on the desk](https://faint-signal.vercel.app/evidence) and work it yourself.
 
 **Outbreaks hidden in real weeks.** We then laid simulated outbreaks over those records, scaled to the size of our town, 6,000 times. The tables were still the ones learned from simulated towns.
 
 | Who is looking | Right cause | Range |
 |---|---:|---:|
-| Clinic alone, own full numbers | 62.7% | 61.5 to 63.9 |
+| Clinic alone, own full numbers | 63.7% | 62.4 to 64.9 |
 | All four, levels only | 74.5% | 73.4 to 75.6 |
-| All four, full numbers | 74.5% | 73.4 to 75.6 |
+| All four, full numbers | 74.1% | 73.0 to 75.2 |
 
 Accuracy fell by four points, mostly because school holidays make absence hard to read. The gap between one organisation and four stayed. Pharmacy sales, planned works and what patients say about meals and family are not public by day, so those stayed simulated.
 

@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from "react";
 import { partnerAt } from "../investigation/partners.ts";
 import { useTown } from "../scene/town-canvas.tsx";
-import { caseFile } from "../session.ts";
+import { caseActions, caseFile } from "../session.ts";
 import { isPlannedRequest } from "./request-check.ts";
 import type { ConfirmItem, ConsentAnswer, ConsentInfo, Engine, TraceEvent } from "./runtime.ts";
 import { bootRuntime } from "./runtime.ts";
@@ -49,6 +49,7 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   const town = useTown();
   const townNow = useRef(town);
   townNow.current = town;
+  caseActions.courier = { deliver: (partner, way) => townNow.current?.mail.send(partner, way) ?? Promise.resolve() };
 
   const ask = useCallback(<Item, Answer>(put: (waiting: Waiting<Item, Answer> | null) => void, item: Item): Promise<Answer> => {
     setOpen(true);

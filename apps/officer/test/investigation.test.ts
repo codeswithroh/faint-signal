@@ -8,7 +8,7 @@ import { strongestObjection } from "../src/investigation/objection.ts";
 import { PARTNER } from "../src/investigation/partners.ts";
 
 const receiptFor = (caseRef: string, question: string, partner: Receipt["partner"]): Receipt =>
-  ({ version: 1, partner, question, caseRef, level: answerQuestion(drillRecords(caseRef), question), signature: "" });
+  ({ version: 2, partner, question, caseRef, weekEnding: "2026-03-08", level: answerQuestion(drillRecords(caseRef), question), signature: "" });
 
 const work = (drill: (typeof DRILLS)[number]) => {
   const file = new CaseFile();

@@ -1,6 +1,5 @@
-import type { PartnerId, Receipt } from "@faint-signal/core";
-import { PARTNERS, verifyReceipt } from "@faint-signal/core";
-import publicKeys from "../../../../town/public-keys.json";
+import type { PartnerId } from "@faint-signal/core";
+import { PARTNERS } from "@faint-signal/core";
 import town from "../../../../town/town.json";
 
 export interface Partner {
@@ -26,6 +25,3 @@ export const PARTNER: Record<PartnerId, Partner> = Object.fromEntries(
 
 export const partnerAt = (address: string): Partner | undefined =>
   PARTNERS.map((id) => PARTNER[id]).find(({ origin }) => origin === address || new URL(origin).host === address);
-
-export const isGenuine = (receipt: Receipt, caseRef: string): Promise<boolean> =>
-  receipt.caseRef === caseRef && receipt.partner in PARTNER ? verifyReceipt(receipt, publicKeys[receipt.partner]) : Promise.resolve(false);

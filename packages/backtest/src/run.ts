@@ -4,7 +4,7 @@ import type { LikelihoodTables } from "@faint-signal/core";
 import { DETECTION_WORLDS, testDetection } from "./detection.ts";
 import { drawTowns, mixByPrior, runCases, strangeWorld, testStrategies } from "./attribution.ts";
 import { testSharing } from "./sharing.ts";
-import { ordinaryWeeks, realBackground } from "./new-york.ts";
+import { ordinaryWeeks, realBackground, replayWeeks } from "./new-york.ts";
 
 const SEEDS = { detection: 7001, home: 7002, strange: 7003, order: 7004, sharing: 7005, newYork: 7006 } as const;
 const DETECTION_RUNS = 2000;
@@ -18,8 +18,10 @@ const experiments: Record<string, () => unknown> = {
   strategies: () => testStrategies(tables, drawTowns(SEEDS.home, TOWNS_PER_CAUSE), SEEDS.order),
   newYork: () => {
     const towns = drawTowns(SEEDS.newYork, TOWNS_PER_CAUSE, { background: realBackground });
+    const weeks = ordinaryWeeks();
     return {
-      ordinaryWeeks: ordinaryWeeks(),
+      ordinaryWeeks: weeks,
+      replay: replayWeeks(tables, weeks).filter((entry) => entry.leading !== "coincidence"),
       sharing: testSharing(SEEDS.newYork, TOWNS_PER_CAUSE, realBackground),
       expectedMix: runCases(tables, mixByPrior(towns, DEFAULT_PRIOR)),
     };

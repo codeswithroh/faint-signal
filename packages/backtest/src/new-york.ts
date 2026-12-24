@@ -1,14 +1,15 @@
 import { readFileSync } from "node:fs";
-import { AREAS, DAILY, HISTORY_DAYS, countScore, gaugeScore, toLevel } from "@faint-signal/core";
-import type { Area, Background, Random } from "@faint-signal/core";
+import { AREAS, DAILY, DECISION, DEFAULT_PRIOR, HISTORY_DAYS, Reasoner, countScore, gaugeScore, toLevel } from "@faint-signal/core";
+import type { Answers, Area, Background, Cause, Level, LikelihoodTables, Random } from "@faint-signal/core";
 
 type Measure = "calls" | "absent" | "cloud";
 
 const BOROUGH: Record<Area, string> = { north: "bronx", south: "brooklyn" };
 const WEEK_DAYS = 7;
 
-const [header, ...lines] = readFileSync(new URL("../data/new-york.csv", import.meta.url), "utf8").trim().split("\n");
-const FIRST_DAY = lines[0].split(",")[0];
+const FIRST_MONDAY = "2015-09-07";
+const [header, ...allLines] = readFileSync(new URL("../data/new-york.csv", import.meta.url), "utf8").trim().split("\n");
+const lines = allLines.filter((line) => line >= FIRST_MONDAY);
 
 const readColumns = (): Map<string, number[]> => {
   const rows = lines.map((line) => line.split(","));
@@ -61,7 +62,7 @@ const levelAt = (measure: Measure, daily: readonly number[], end: number): strin
 export const ordinaryWeeks = (): RealWeeks => {
   const starts = Array.from({ length: Math.floor(daysOnRecord / WEEK_DAYS) }, (_, week) => week * WEEK_DAYS);
   return {
-    firstDay: FIRST_DAY,
+    firstDay: FIRST_MONDAY,
     rows: (Object.keys(SCORE) as Measure[]).flatMap((measure) =>
       AREAS.map((area) => {
         const daily = series(measure, area);
@@ -76,4 +77,25 @@ export const ordinaryWeeks = (): RealWeeks => {
       }),
     ),
   };
+};
+
+const QUESTION: Record<Measure, string> = { calls: "clinic.visits", absent: "school.absence", cloud: "water.cloudiness" };
+
+export interface Replay {
+  week: number;
+  leading: Cause;
+  probability: number;
+  settled: boolean;
+}
+
+export const replayWeeks = (tables: LikelihoodTables, { rows }: RealWeeks): Replay[] => {
+  const reasoner = new Reasoner(tables, DEFAULT_PRIOR);
+  return [...rows[0].levels].flatMap((mark, week) => {
+    if (mark === NOT_ENOUGH_HISTORY) return [];
+    const answers: Answers = Object.fromEntries(
+      rows.map(({ measure, area, levels }) => [`${QUESTION[measure]}.${area}`, levels[week] === NO_LEVEL ? null : (Number(levels[week]) as Level)]),
+    );
+    const { cause, probability } = reasoner.leading(answers);
+    return [{ week, leading: cause, probability: Number(probability.toFixed(3)), settled: probability >= DECISION.confident }];
+  });
 };

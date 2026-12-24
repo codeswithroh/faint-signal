@@ -1,9 +1,9 @@
 import type { PartnerId } from "@faint-signal/core";
-import { PARTNERS, describeQuestion, levelText, meaningOf } from "@faint-signal/core";
+import { describeQuestion, levelText, meaningOf } from "@faint-signal/core";
 import { DotsThreeIcon, EnvelopeSimpleIcon, HandPalmIcon, WarningIcon } from "@phosphor-icons/react";
 import { useEffect, useRef } from "react";
 import type { Ask } from "../investigation/case-file.ts";
-import { PARTNER } from "../investigation/partners.ts";
+import { membersOf, nameIn } from "../investigation/panel.ts";
 import { roofOf } from "../scene/stage.ts";
 import { useTown } from "../scene/town-canvas.tsx";
 import { Dial } from "@faint-signal/look/dial";
@@ -49,7 +49,7 @@ const Pin = ({ desk, partner }: { desk: Desk; partner: PartnerId }) => {
   return (
     <div ref={pin} className={`pin${focus && focus !== partner ? " away" : ""}`}>
       <button type="button" className={progress ? `pin-card ${progress.text === "Asking" ? "asking" : ""}` : "pin-card"} aria-pressed={focus === partner} onClick={() => setFocus(focus === partner ? null : partner)}>
-        <span className="pin-name"><PinIcon size={17} weight="fill" /> {PARTNER[partner].name}</span>
+        <span className="pin-name"><PinIcon size={17} weight="fill" /> {nameIn(state.panel, partner)}</span>
         {progress ? (
           <span className="pin-progress" key={progress.text}><progress.icon size={20} weight="bold" /> {progress.text}</span>
         ) : latest ? (
@@ -63,4 +63,4 @@ const Pin = ({ desk, partner }: { desk: Desk; partner: PartnerId }) => {
   );
 };
 
-export const TownPins = ({ desk }: { desk: Desk }) => <div className="pins">{PARTNERS.map((id) => <Pin key={id} desk={desk} partner={id} />)}</div>;
+export const TownPins = ({ desk }: { desk: Desk }) => <div className="pins">{membersOf(desk.state.panel).map(({ id }) => <Pin key={id} desk={desk} partner={id} />)}</div>;

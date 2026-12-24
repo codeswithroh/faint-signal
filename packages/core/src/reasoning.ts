@@ -27,6 +27,8 @@ export interface Flip {
 
 export const DECISION = { confident: 0.8, worthAsking: 0.03, maxRounds: 3 } as const;
 
+const EVERY_QUESTION: ReadonlySet<string> = new Set(QUESTION_BY_ID.keys());
+
 const entropy = (belief: Belief): number =>
   CAUSES.reduce((total, cause) => (belief[cause] > 0 ? total - belief[cause] * Math.log2(belief[cause]) : total), 0);
 
@@ -102,14 +104,14 @@ export class Reasoner {
     return Math.max(0, before - after);
   }
 
-  rank(answers: Answers): RankedQuestion[] {
-    return QUESTIONS.filter((question) => !(question.id in answers))
+  rank(answers: Answers, askable: ReadonlySet<string> = EVERY_QUESTION): RankedQuestion[] {
+    return QUESTIONS.filter((question) => askable.has(question.id) && !(question.id in answers))
       .map((question) => ({ question, bits: this.expectedBits(answers, question.id) }))
       .sort((a, b) => b.bits - a.bits);
   }
 
-  nextRound(answers: Answers): RankedQuestion[] {
-    const ranked = this.rank(answers);
+  nextRound(answers: Answers, askable?: ReadonlySet<string>): RankedQuestion[] {
+    const ranked = this.rank(answers, askable);
     return PARTNERS.map((partner: PartnerId) => ranked.find((item) => item.question.partner === partner))
       .filter((item): item is RankedQuestion => item !== undefined && item.bits >= DECISION.worthAsking)
       .sort((a, b) => b.bits - a.bits);

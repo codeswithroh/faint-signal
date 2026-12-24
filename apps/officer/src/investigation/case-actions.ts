@@ -1,7 +1,10 @@
 import type { Belief, PartnerId, Receipt } from "@faint-signal/core";
 import { CAUSES, CAUSE_TEXT, DECISION, PARTNERS, QUESTIONS, describeQuestion, levelText, meaningOf } from "@faint-signal/core";
 import type { CaseFile, Finding, NextStep } from "./case-file.ts";
-import { PARTNER, TOWN_NAME, isGenuine } from "./partners.ts";
+import type { Courier } from "../agent/by-hand.ts";
+import { collectAnswers } from "../agent/by-hand.ts";
+import { isGenuine, membersOf, nameIn } from "./panel.ts";
+import { PARTNER } from "./partners.ts";
 
 interface CallContext {
   slyData?: Record<string, unknown>;
@@ -44,16 +47,20 @@ const describeFinding = (finding: Finding): object => ({
   next: finding.next,
 });
 
+const AT_ONCE: Courier = { deliver: () => Promise.resolve() };
+
 export class CaseActions {
+  courier: Courier = AT_ONCE;
+
   constructor(private readonly file: CaseFile) {}
 
   readonly register = (actions: Actions): void => this.definitions().forEach((definition) => actions.register(definition));
 
   async openReceipts(candidates: readonly unknown[]): Promise<{ finding: Finding; rejected: PartnerId[]; receipts: Receipt[] }> {
-    const { drill } = this.file.snapshot();
+    const { drill, panel } = this.file.snapshot();
     const asked = new Set(this.file.currentRound?.asks.map((ask) => ask.questionId));
     const fresh = candidates.filter((item): item is Receipt => !!item && asked.has((item as Receipt).question));
-    const checks = await Promise.all(fresh.map((receipt) => isGenuine(receipt, drill.id)));
+    const checks = await Promise.all(fresh.map((receipt) => isGenuine(panel, receipt, drill.id, drill.endDate)));
     const receipts = fresh.filter((_, i) => checks[i]);
     const rejected = fresh.filter((_, i) => !checks[i]).map((receipt) => receipt.partner);
     return { finding: this.file.openAnswers(receipts), rejected, receipts };
@@ -98,6 +105,13 @@ export class CaseActions {
         execute: guarded((_, context) => this.weigh(context)),
       },
       {
+        name: "ask_added",
+        description: "Only for a case the officer opened with organisations of their own. Sends the planned questions to them, checks each signature, and returns how well each cause fits.",
+        effect: "write",
+        inputSchema: NO_INPUT,
+        execute: guarded(() => this.askAdded()),
+      },
+      {
         name: "challenge_finding",
         description: "Look for the strongest objection: answers that fit the leading cause badly, and single answers that would overturn it.",
         effect: "read",
@@ -121,35 +135,43 @@ export class CaseActions {
       },
       {
         name: "request_sample",
-        description: "Send the sample request in the brief. The browser asks the officer to confirm. Tarrow is simulated, so no real lab is contacted.",
+        description: "Send the sample request in the brief. The browser asks the officer to confirm. This site has no lab, so nobody is contacted.",
         effect: "irreversible",
         inputSchema: NO_INPUT,
-        execute: guarded(() => ({ simulated: true, sent: this.file.requestSample() })),
+        execute: guarded(() => ({ no_lab_was_contacted: true, sent: this.file.requestSample() })),
       },
     ];
   }
 
   private readCase(): object {
-    const { drill, rounds, brief } = this.file.snapshot();
+    const { drill, panel, rounds, brief } = this.file.snapshot();
     const answers = this.file.answers;
     return {
-      town: `${TOWN_NAME} (simulated)`,
+      place: panel.place,
       case: `${drill.week}: ${drill.opening}`,
       rounds_asked: rounds.length,
       answers: Object.entries(answers).map(([id, level]) => ({ question: describeQuestion(id).ask, level: levelText(level), meaning: meaningOf(level) })),
       ...describeFinding(this.file.finding()),
       brief: brief ? "written" : "not written",
-      organisations: PARTNERS.map((id) => ({ name: PARTNER[id].name, link: PARTNER[id].origin, tool: PARTNER[id].network })),
-      questions: QUESTIONS.map(({ id, ask }) => ({ id, ask, asked: id in answers })),
+      organisations: membersOf(panel).map(({ id, name, origin }) => ({ name, link: origin, tool: panel.own ? "website_ask_added" : PARTNER[id].network })),
+      questions: membersOf(panel).flatMap(({ questions }) => questions.map((id) => ({ id, ask: describeQuestion(id).ask, asked: id in answers }))),
     };
   }
 
   private planRound(questions: string[] = []): object {
     if (questions.some((id) => id in this.file.answers)) throw new Error("That question already has an answer. Read the case for it.");
+    if (questions.some((id) => !this.file.canAsk(id))) throw new Error("Nobody in this case can answer that question.");
     if (!questions.length && this.file.finding().next === "brief") {
       return { requests: [], next: "brief", reason: "More questions would add little. Ask skeptic, then write the brief." };
     }
     const round = this.file.plan(questions);
+    if (this.file.snapshot().panel.own) {
+      return {
+        round: round.number,
+        questions: round.asks.map((ask) => describeQuestion(ask.questionId).ask),
+        do_now: "The officer opened this case with organisations of their own. In your next step call website_ask_added once. It asks them and weighs their answers, so do not call the four desks or website_weigh_answers.",
+      };
+    }
     const requests = round.asks.map((ask) => ({ tool: PARTNER[ask.partner].network, request: requestText(ask.questionId) }));
     return {
       round: round.number,
@@ -160,15 +182,27 @@ export class CaseActions {
   }
 
   private async weigh(context?: CallContext): Promise<object> {
-    const { finding, rejected, receipts } = await this.openReceipts(READINGS.map((key) => context?.slyData?.[key]));
+    return this.weighed(READINGS.map((key) => context?.slyData?.[key]));
+  }
+
+  private async askAdded(): Promise<object> {
+    const round = this.file.currentRound;
+    if (!this.file.snapshot().panel.own) throw new Error("This case uses the four desks. Call them instead.");
+    if (!round || round.after) throw new Error("Call website_plan_round first.");
+    return this.weighed(await collectAnswers(this.file, round, this.courier));
+  }
+
+  private async weighed(candidates: readonly unknown[]): Promise<object> {
+    const { panel } = this.file.snapshot();
+    const { finding, rejected, receipts } = await this.openReceipts(candidates);
     return {
       opened: receipts.map(({ partner, question, level }) => ({
-        organisation: PARTNER[partner].name,
+        organisation: nameIn(panel, partner),
         question: describeQuestion(question).short,
         level: levelText(level),
         meaning: meaningOf(level),
       })),
-      bad_signatures: rejected.map((id) => PARTNER[id].name),
+      bad_signatures: rejected.map((id) => nameIn(panel, id)),
       ...describeFinding(finding),
       do_now: AFTER_WEIGHING[finding.next],
     };

@@ -1,6 +1,8 @@
 import type { Answer, Answers, Belief, Cause, Dissent, Drill, Flip, PartnerId, Prior, RankedQuestion, Receipt } from "@faint-signal/core";
 import { CAUSE_TEXT, DECISION, DEFAULT_PRIOR, DRILLS, QUESTIONS, Reasoner, describeQuestion } from "@faint-signal/core";
 import tables from "@faint-signal/core/tables.json";
+import type { Panel } from "./panel.ts";
+import { TARROW, membersOf } from "./panel.ts";
 
 export type AskStatus = "planned" | "asking" | "sealed" | "opened" | "declined" | "failed";
 
@@ -36,6 +38,7 @@ export interface Brief {
 
 export interface CaseState {
   drill: Drill;
+  panel: Panel;
   prior: Prior;
   rounds: Round[];
   opened: Record<string, Opened>;
@@ -56,10 +59,10 @@ export interface Finding {
 
 const START_DRILL = DRILLS[0];
 
-const blank = (drill: Drill, prior: Prior): CaseState => ({ drill, prior, rounds: [], opened: {}, brief: null, challenged: false });
+const blank = (drill: Drill, panel: Panel, prior: Prior): CaseState => ({ drill, panel, prior, rounds: [], opened: {}, brief: null, challenged: false });
 
 export class CaseFile {
-  private state: CaseState = blank(START_DRILL, DEFAULT_PRIOR);
+  private state: CaseState = blank(START_DRILL, TARROW, DEFAULT_PRIOR);
   private readonly listeners = new Set<() => void>();
   private reasoner = new Reasoner(tables, DEFAULT_PRIOR);
 
@@ -75,12 +78,24 @@ export class CaseFile {
     this.listeners.forEach((listener) => listener());
   }
 
-  open(drill: Drill): void {
-    this.update(blank(drill, this.state.prior));
+  open(drill: Drill, panel: Panel = TARROW): void {
+    this.update(blank(drill, panel, this.state.prior));
   }
 
   restart(): void {
-    this.open(this.state.drill);
+    this.open(this.state.drill, this.state.panel);
+  }
+
+  isOpen(drill: Drill): boolean {
+    return this.state.drill === drill;
+  }
+
+  canAsk(questionId: string): boolean {
+    return this.askable.has(questionId);
+  }
+
+  private get askable(): ReadonlySet<string> {
+    return new Set(membersOf(this.state.panel).flatMap((member) => member.questions));
   }
 
   setPrior(prior: Prior): void {
@@ -104,7 +119,7 @@ export class CaseFile {
   finding(answers: Answers = this.answers): Finding {
     const { cause, probability } = this.reasoner.leading(answers);
     const settled = probability >= DECISION.confident;
-    const askedOut = this.state.rounds.length >= DECISION.maxRounds || this.reasoner.nextRound(answers).length === 0;
+    const askedOut = this.state.rounds.length >= DECISION.maxRounds || this.reasoner.nextRound(answers, this.askable).length === 0;
     return {
       belief: this.reasoner.belief(answers),
       cause,
@@ -116,7 +131,7 @@ export class CaseFile {
   }
 
   suggestions(): RankedQuestion[] {
-    return this.reasoner.nextRound(this.answers);
+    return this.reasoner.nextRound(this.answers, this.askable);
   }
 
   bitsFor(questionId: string): number {

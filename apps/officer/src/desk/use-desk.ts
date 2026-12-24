@@ -37,8 +37,8 @@ export const useDesk = () => {
     setFocus(null);
     const chosen = PARTNERS.flatMap((id) => picks[id] ?? []);
     if (!chosen.length) return;
-    await askRoundByHand(caseFile, caseActions, chosen, { deliver: (partner, way) => town?.mail.send(partner, way) ?? Promise.resolve() });
-  }, [picks, town]);
+    await askRoundByHand(caseFile, caseActions, chosen, caseActions.courier);
+  }, [picks]);
 
   const imagine = useCallback((questionId: string | null, answer: Answer = null) => setGhost(questionId ? caseFile.beliefIf(questionId, answer) : null), []);
   const finding = useMemo(() => caseFile.finding(viewed === null ? undefined : caseFile.answersThrough(viewed)), [state, viewed]);

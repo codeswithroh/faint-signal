@@ -41,7 +41,7 @@ const Seal = () => {
   const [genuine, setGenuine] = useState(true);
   useEffect(() => {
     void createKeyPair().then(async ({ privateKey, publicKey }) => {
-      const receipt = await signReceipt({ version: 1, partner: "pharmacy", question: "pharmacy.remedies.north", caseRef: "try-me", level: 2 }, privateKey);
+      const receipt = await signReceipt({ version: 2, partner: "pharmacy", question: "pharmacy.remedies.north", caseRef: "try-me", weekEnding: "2026-03-08", level: 2 }, privateKey);
       setSigned({ receipt, key: publicKey });
     });
   }, []);
