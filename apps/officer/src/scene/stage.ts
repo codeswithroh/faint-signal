@@ -29,6 +29,19 @@ export const mixShot = (a: Shot, b: Shot, t: number): Shot => ({
 });
 
 const FASTEST_FRAME = 1000 / 90;
+const SLOW_GAP = 70;
+const SLOW_TICKS = 5;
+const PAUSE_GAP = 3000;
+const SLOW_RATIO = { moving: 0.5, resting: 1 } as const;
+const NEARLY_THERE = 0.05;
+const AWAKE_FOR = 2500;
+const LONGEST_STEP = { fast: 3, slow: 20 } as const;
+
+const placeOf = ({ eye, look, balloon, night }: Shot): number[] => [...eye, ...look, ...balloon, night];
+const apart = (from: Shot, to: Shot): number => {
+  const goal = placeOf(to);
+  return Math.max(...placeOf(from).map((value, i) => Math.abs(value - goal[i])));
+};
 
 export class Stage {
   private readonly renderer: WebGLRenderer;
@@ -42,6 +55,11 @@ export class Stage {
   private ease = 0.12;
   private last = 0;
   private running = false;
+  private lastTick = 0;
+  private slowTicks = 0;
+  private slow = false;
+  private awakeUntil = 0;
+  private resting = false;
   readonly props = new Group();
 
   constructor(canvas: HTMLCanvasElement, start: Shot, private readonly still: boolean) {
@@ -57,7 +75,7 @@ export class Stage {
 
   readonly resize = (): void => {
     const { clientWidth: width, clientHeight: height } = this.renderer.domElement;
-    const ratio = Math.min(devicePixelRatio, 2);
+    const ratio = this.slow ? SLOW_RATIO[this.resting ? "resting" : "moving"] : Math.min(devicePixelRatio, 2);
     this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
@@ -78,10 +96,16 @@ export class Stage {
 
   onFrame(work: (time: number) => void): () => void {
     this.frameWork.add(work);
+    this.wake();
     return () => this.frameWork.delete(work);
   }
 
+  wake(): void {
+    this.awakeUntil = performance.now() + AWAKE_FOR;
+  }
+
   set drawn(amount: number) {
+    this.wake();
     inkUniforms.draw.value = amount;
   }
 
@@ -100,10 +124,32 @@ export class Stage {
     const tick = (now: number): void => {
       if (!this.running) return;
       requestAnimationFrame(tick);
+      this.watchSpeed(now);
       if (document.hidden || now - this.last < FASTEST_FRAME) return;
-      this.draw(now);
+      if (this.slow) this.drawSparingly(now);
+      else this.draw(now);
     };
     requestAnimationFrame(tick);
+  }
+
+  private drawSparingly(now: number): void {
+    const settled = !!this.shot && now > this.awakeUntil && apart(this.shot, this.target) < NEARLY_THERE;
+    if (settled && this.resting) return;
+    if (settled === this.resting) return this.draw(now);
+    this.resting = settled;
+    this.last = now;
+    this.resize();
+  }
+
+  private watchSpeed(now: number): void {
+    const gap = now - this.lastTick;
+    this.lastTick = now;
+    if (this.slow || document.hidden || gap > PAUSE_GAP) return;
+    this.slowTicks = gap > SLOW_GAP ? this.slowTicks + 1 : Math.max(0, this.slowTicks - 1);
+    if (this.slowTicks < SLOW_TICKS) return;
+    this.slow = true;
+    document.documentElement.classList.add("slow-machine");
+    this.resize();
   }
 
   stop(): void {
@@ -111,7 +157,7 @@ export class Stage {
   }
 
   draw(now: number): void {
-    const step = Math.min(3, Math.max(0.2, (now - this.last) / 16.7));
+    const step = Math.min(LONGEST_STEP[this.slow ? "slow" : "fast"], Math.max(0.2, (now - this.last) / 16.7));
     this.last = now;
     const follow = 1 - (1 - this.ease) ** step;
     this.shot = this.shot ? mixShot(this.shot, this.target, follow) : this.target;

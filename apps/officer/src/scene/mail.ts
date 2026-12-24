@@ -44,6 +44,7 @@ export class Mail {
   }
 
   send(partner: PartnerId, way: Way, delay = 0): Promise<void> {
+    this.stage.wake();
     return new Promise((arrive) => {
       this.trips.add({ letter: this.letters[way][partner], partner, way, begins: performance.now() + delay, lasts: FLIGHT, arrive });
     });
