@@ -1,4 +1,4 @@
-import type { Answer, Answers, Belief, Cause, Dissent, Drill, Flip, PartnerId, Prior, RankedQuestion, Receipt } from "@faint-signal/core";
+import type { Answer, Answers, Belief, Cause, Dissent, Drill, Flip, Leaning, PartnerId, Prior, RankedQuestion, Receipt } from "@faint-signal/core";
 import { CAUSE_TEXT, DECISION, DEFAULT_PRIOR, DRILLS, QUESTIONS, Reasoner, describeQuestion } from "@faint-signal/core";
 import tables from "@faint-signal/core/tables.json";
 import type { Panel } from "./panel.ts";
@@ -32,6 +32,8 @@ export interface Brief {
   zone: "north" | "south" | null;
   settled: boolean;
   objection: string;
+  without: Leaning[];
+  suspect: PartnerId | null;
   writtenAt: string;
   sampleRequested: boolean;
 }
@@ -196,7 +198,7 @@ export class CaseFile {
 
   writeBrief(objection: string): Brief {
     const { cause, probability, zone, settled } = this.finding();
-    const brief: Brief = { cause, probability, zone, settled, objection, writtenAt: new Date().toISOString(), sampleRequested: false };
+    const brief: Brief = { cause, probability, zone, settled, objection, without: this.reasoner.withoutEach(this.answers), suspect: this.reasoner.suspect(this.answers)?.partner ?? null, writtenAt: new Date().toISOString(), sampleRequested: false };
     this.update({ brief, challenged: true });
     return brief;
   }

@@ -1,0 +1,7 @@
+.brief .if-wrong li { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; }
+.if-wrong b { display: flex; gap: 5px; align-items: center; justify-content: flex-end; }
+.if-wrong li[data-holds="true"] b { font-weight: 500; color: var(--soft); }
+.if-wrong i { height: 12px; width: calc(var(--share) * 100%); border: var(--rule); border-radius: 0 4px 4px 0; }
+.if-wrong em { font: 500 18px/1 var(--serif); text-align: right; }
+.ring-first { display: flex; gap: 9px; align-items: center; font-weight: 600; padding: 10px 14px; background: var(--peach); border: var(--rule); border-radius: 10px; }
+.ring-first svg { flex: none; }

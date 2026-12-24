@@ -25,7 +25,14 @@ export interface Flip {
   newCause: Cause;
 }
 
-export const DECISION = { confident: 0.8, worthAsking: 0.03, maxRounds: 3 } as const;
+export interface Leaning {
+  partner: PartnerId;
+  cause: Cause;
+  probability: number;
+  holds: boolean;
+}
+
+export const DECISION = { confident: 0.8, doubt: 0.05, suspect: 0.3, worthAsking: 0.03, maxRounds: 3 } as const;
 
 const EVERY_QUESTION: ReadonlySet<string> = new Set(QUESTION_BY_ID.keys());
 
@@ -33,9 +40,18 @@ const entropy = (belief: Belief): number =>
   CAUSES.reduce((total, cause) => (belief[cause] > 0 ? total - belief[cause] * Math.log2(belief[cause]) : total), 0);
 
 const normalise = (weights: number[]): number[] => {
-  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const total = weights.reduce((running, weight) => running + weight, 0);
   return weights.map((weight) => weight / total);
 };
+
+const partnerOf = (questionId: string): PartnerId => describeQuestion(questionId).partner;
+
+const chanceIfBroken = (answers: readonly Answer[]): number => {
+  const all = (value: Answer): number => Number(answers.every((answer) => answer === value));
+  return 0.5 * ANSWERS.length ** -answers.length + 0.25 * all(3) + 0.25 * all(0);
+};
+
+const sum = (values: readonly number[]): number => values.reduce((total, value) => total + value, 0);
 
 export class Reasoner {
   private readonly statePrior: number[];
@@ -43,6 +59,7 @@ export class Reasoner {
   constructor(
     private readonly tables: LikelihoodTables,
     prior: Prior = DEFAULT_PRIOR,
+    private readonly doubt: number = DECISION.doubt,
     private readonly states: readonly HiddenState[] = STATES,
   ) {
     const perCause = (cause: Cause): number => states.filter((state) => state.cause === cause).length;
@@ -54,12 +71,30 @@ export class Reasoner {
   }
 
   private stateWeights(answers: Answers): number[] {
-    const entries = Object.entries(answers);
-    const logs = this.states.map((state, i) =>
-      entries.reduce((total, [id, answer]) => total + Math.log(this.likelihood(state, id, answer)), Math.log(this.statePrior[i])),
-    );
-    const top = Math.max(...logs);
-    return normalise(logs.map((value) => Math.exp(value - top)));
+    return normalise(this.evidence(answers));
+  }
+
+  private byPartner(answers: Answers): { partner: PartnerId; entries: [string, Answer][]; broken: number }[] {
+    return PARTNERS.flatMap((partner) => {
+      const entries = Object.entries(answers).filter(([id]) => partnerOf(id) === partner);
+      return entries.length ? [{ partner, entries, broken: this.doubt * chanceIfBroken(entries.map(([, answer]) => answer)) }] : [];
+    });
+  }
+
+  private sound(state: HiddenState, entries: readonly [string, Answer][]): number {
+    return entries.reduce((chance, [id, answer]) => chance * this.likelihood(state, id, answer), 1 - this.doubt);
+  }
+
+  private evidence(answers: Answers): number[] {
+    const groups = this.byPartner(answers);
+    return this.states.map((state, i) => groups.reduce((chance, { entries, broken }) => chance * (this.sound(state, entries) + broken), this.statePrior[i]));
+  }
+
+  broken(answers: Answers): { partner: PartnerId; chance: number }[] {
+    const weights = this.stateWeights(answers);
+    return this.byPartner(answers)
+      .map(({ partner, entries, broken }) => ({ partner, chance: sum(this.states.map((state, i) => (weights[i] * broken) / (this.sound(state, entries) + broken))) }))
+      .sort((a, b) => b.chance - a.chance);
   }
 
   private collapse(weights: readonly number[]): Belief {
@@ -94,11 +129,11 @@ export class Reasoner {
   }
 
   expectedBits(answers: Answers, questionId: string): number {
-    const weights = this.stateWeights(answers);
-    const before = entropy(this.collapse(weights));
+    const now = this.evidence(answers);
+    const before = entropy(this.collapse(normalise(now)));
     const after = ANSWERS.reduce<number>((total, answer) => {
-      const joint = weights.map((weight, i) => weight * this.likelihood(this.states[i], questionId, answer));
-      const chance = joint.reduce((sum, value) => sum + value, 0);
+      const joint = this.evidence({ ...answers, [questionId]: answer });
+      const chance = sum(joint) / sum(now);
       return chance > 0 ? total + chance * entropy(this.collapse(normalise(joint))) : total;
     }, 0);
     return Math.max(0, before - after);
@@ -124,12 +159,28 @@ export class Reasoner {
         const { [questionId]: _omitted, ...others } = answers;
         const weights = this.stateWeights(others);
         const inCause = this.states.map((state, i) => (state.cause === cause ? weights[i] : 0));
-        const total = inCause.reduce((sum, weight) => sum + weight, 0);
-        const chance = this.states.reduce((sum, state, i) => sum + inCause[i] * this.likelihood(state, questionId, answer), 0) / total;
+        const total = sum(inCause);
+        const chance = sum(this.states.map((state, i) => inCause[i] * this.likelihood(state, questionId, answer))) / total;
         return { questionId, answer, chance };
       })
       .filter((item) => item.answer !== null && item.chance < 0.15)
       .sort((a, b) => a.chance - b.chance);
+  }
+
+  suspect(answers: Answers): { partner: PartnerId; chance: number } | null {
+    const [first] = this.broken(answers);
+    return first && first.chance >= DECISION.suspect ? first : null;
+  }
+
+  withoutEach(answers: Answers): Leaning[] {
+    const { cause } = this.leading(answers);
+    return PARTNERS.flatMap((partner) => {
+      const entries = Object.entries(answers);
+      const rest = entries.filter(([id]) => partnerOf(id) !== partner);
+      if (rest.length === entries.length) return [];
+      const left = this.leading(Object.fromEntries(rest));
+      return [{ partner, ...left, holds: left.cause === cause }];
+    });
   }
 
   flips(answers: Answers): Flip[] {

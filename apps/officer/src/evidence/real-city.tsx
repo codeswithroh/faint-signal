@@ -121,7 +121,7 @@ export const RealCity = () => {
         </div>
         <div className="city-right">
           <h3>Outbreaks hidden in those weeks</h3>
-          <p>Left alone, the desk settled on something other than coincidence in {SETTLED_WEEKS} of {WEEKS - BEFORE} real weeks. Then we added simulated outbreaks 6,000 times. It found the right cause this often.</p>
+          <p>Left alone, the desk settled on something other than coincidence in {SETTLED_WEEKS || "none"} of {WEEKS - BEFORE} real weeks. Then we added simulated outbreaks 6,000 times. It found the right cause this often.</p>
           <ul className="alarms">
             {REAL_RIGHT.map(({ label, ours, simulated, real }) => (
               <li key={label} data-ours={ours} data-hint={`${percent(simulated)} on fully simulated towns`}><span>{label}</span><b>{percent(real)}</b><i style={{ "--rate": real } as object} /></li>

@@ -42,4 +42,22 @@ describe("the reasoner", () => {
       expect(reasoner.leading({ ...answers, [questionId]: to }).cause).toBe(newCause);
     }
   });
+
+  it("does not let one organisation stuck on the top level settle a quiet week", () => {
+    const quiet = Object.fromEntries(QUESTIONS.map(({ id, partner }) => [id, partner === "clinic" ? 3 : 0] as const));
+    expect(new Reasoner(tables, undefined, 0).leading(quiet).cause).not.toBe("coincidence");
+    expect(reasoner.leading(quiet).cause).toBe("coincidence");
+    expect(reasoner.suspect(quiet)?.partner).toBe("clinic");
+  });
+
+  it("suspects nobody in the drills", () => {
+    for (const { id } of DRILLS) expect(reasoner.suspect(answerAll(drillRecords(id)))).toBeNull();
+  });
+
+  it("says what leads without each organisation that answered", () => {
+    const answers = { "water.works.all": 3 as const, "clinic.visits.north": 2 as const };
+    const left = reasoner.withoutEach(answers);
+    expect(left.map(({ partner }) => partner).sort()).toEqual(["clinic", "water"]);
+    for (const { cause, holds } of left) expect(holds).toBe(cause === reasoner.leading(answers).cause);
+  });
 });

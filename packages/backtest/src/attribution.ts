@@ -5,7 +5,7 @@ import type { Rate } from "./statistics.ts";
 
 export type Strategy = "planned" | "random" | "fixed";
 
-interface Town {
+export interface Town {
   state: HiddenState;
   answers: Record<string, Answer>;
 }
@@ -73,6 +73,17 @@ export interface CaseResult {
   calibration: { claimed: number; observed: number; runs: number }[];
 }
 
+export const workCase = (reasoner: Reasoner, answers: Record<string, Answer>): Record<string, Answer> => {
+  const known: Record<string, Answer> = {};
+  for (let round = 0; round < DECISION.maxRounds; round += 1) {
+    const plan = reasoner.nextRound(known);
+    if (plan.length === 0) break;
+    for (const { question } of plan) known[question.id] = answers[question.id];
+    if (reasoner.leading(known).probability >= DECISION.confident) break;
+  }
+  return known;
+};
+
 export const runCases = (tables: LikelihoodTables, towns: readonly Town[]): CaseResult => {
   const reasoner = new Reasoner(tables);
   const confusion = Object.fromEntries(
@@ -85,13 +96,7 @@ export const runCases = (tables: LikelihoodTables, towns: readonly Town[]): Case
   let questions = 0;
 
   for (const town of towns) {
-    const known: Record<string, Answer> = {};
-    for (let round = 0; round < DECISION.maxRounds; round += 1) {
-      const plan = reasoner.nextRound(known);
-      if (plan.length === 0) break;
-      for (const { question } of plan) known[question.id] = town.answers[question.id];
-      if (reasoner.leading(known).probability >= DECISION.confident) break;
-    }
+    const known = workCase(reasoner, town.answers);
     const { cause, probability } = reasoner.leading(known);
     const correct = cause === town.state.cause;
     const isSettled = probability >= DECISION.confident;

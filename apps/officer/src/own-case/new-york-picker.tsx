@@ -1,15 +1,14 @@
 import { FolderOpenIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useAssistant } from "../agent/assistant.tsx";
-import { REAL_WEEKS } from "./new-york-weeks.ts";
+import { REAL_WEEKS, STRONGEST_WEEK } from "./new-york-weeks.ts";
 import { openNewYorkWeek } from "./open-case.ts";
 
-const LOUDEST = REAL_WEEKS.map((week) => week.settled).lastIndexOf(true);
 const shortDate = (date: string): string => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export const NewYorkPicker = ({ onOpen }: { onOpen: () => void }) => {
   const { forget } = useAssistant();
-  const [at, setAt] = useState(LOUDEST);
+  const [at, setAt] = useState(STRONGEST_WEEK);
   const [opening, setOpening] = useState(false);
   const open = async (): Promise<void> => {
     setOpening(true);

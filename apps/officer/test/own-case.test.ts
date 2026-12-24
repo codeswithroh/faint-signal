@@ -67,7 +67,7 @@ describe("a case of your own", () => {
 });
 
 describe("a real New York week", () => {
-  it("has three organisations, none of them a pharmacy, and settles on water", async () => {
+  it("has three organisations, none of them a pharmacy, and leans towards water without settling", async () => {
     const sunday = "2018-12-02";
     const city = await newYorkPanel(sunday);
     expect(city.simulated).toBe(false);
@@ -81,6 +81,6 @@ describe("a real New York week", () => {
       for (const receipt of receipts) expect(await isGenuine(city, receipt, drill.id, sunday)).toBe(true);
       next = file.openAnswers(receipts).next;
     }
-    expect(file.finding()).toMatchObject({ cause: "water", settled: true, zone: "south" });
+    expect(file.finding()).toMatchObject({ cause: "water", settled: false, zone: "south" });
   });
 });

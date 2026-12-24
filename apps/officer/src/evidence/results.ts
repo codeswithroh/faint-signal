@@ -1,5 +1,6 @@
 import cases from "../../../../packages/backtest/results/cases.json";
 import detection from "../../../../packages/backtest/results/detection.json";
+import faults from "../../../../packages/backtest/results/faults.json";
 import newYork from "../../../../packages/backtest/results/newYork.json";
 import sharing from "../../../../packages/backtest/results/sharing.json";
 import strategies from "../../../../packages/backtest/results/strategies.json";
@@ -15,6 +16,10 @@ export const ORDERS = (Object.keys(LINES) as Order[]).map((id) => ({
   label: LINES[id],
   rates: strategies.find((row) => row.strategy === id)!.accuracy.map((entry) => entry.rate),
 }));
+
+export type Fault = "stuck" | "inflated" | "random" | "silent";
+export const FAULT_ROWS = faults;
+export const HEALTHY = faults.find((row) => row.fault === "none")!;
 
 export const percent = (rate: number): string => `${Math.round(rate * 100)}%`;
 

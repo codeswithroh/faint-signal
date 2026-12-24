@@ -121,9 +121,11 @@ We hid a cause in 6,000 simulated towns and asked for it back.
 
 Then we laid the same outbreaks over four years of real New York City records. Four organisations sharing levels still found 75%, against 64% for the best one alone.
 
-Sharing levels costs about one point against sharing everything. Three planned questions do as well as seven random ones, and when the desk calls a case settled it is right 87% of the time.
+Sharing levels costs about one point against sharing everything. Three planned questions do as well as seven random ones, and when the desk calls a case settled it is right 91% of the time.
 
-Some things did not work. Levels do **not** raise the alarm sooner than a single organisation watching its own numbers, so we don't claim they do. Illness spreading from person to person is the weak spot: 19% of those cases are called coincidence. The full results are in [docs/method.md](docs/method.md) and on [the evidence page](https://faint-signal.vercel.app/evidence).
+The desk also allows for an organisation being wrong. With the clinic stuck on its top level, a desk that trusts everyone settles on the wrong cause in 85% of cases. This one does in 27%. Each brief shows what would lead without each organisation.
+
+Some things did not work. Levels do **not** raise the alarm sooner than a single organisation watching its own numbers, so we don't claim they do. Illness spreading from person to person is the weak spot: 54% of those cases end unsettled and 7% are called coincidence. The full results are in [docs/method.md](docs/method.md) and on [the evidence page](https://faint-signal.vercel.app/evidence).
 
 ## Add your own organisation
 

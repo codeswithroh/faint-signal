@@ -5,6 +5,7 @@ import { Title } from "../landing/reveal.tsx";
 import { useTown } from "../scene/town-canvas.tsx";
 import { useSmoothScroll } from "../ui/use-smooth-scroll.ts";
 import { AlarmChart } from "./alarm-chart.tsx";
+import { FaultChart } from "./fault-chart.tsx";
 import { MissChart } from "./miss-chart.tsx";
 import { OrderChart } from "./order-chart.tsx";
 import { RealCity } from "./real-city.tsx";
@@ -32,6 +33,7 @@ const EvidencePage = () => {
         <OrderChart />
         <TrustChart />
         <MissChart />
+        <FaultChart />
         <AlarmChart />
       </div>
       <section className="evidence-end">

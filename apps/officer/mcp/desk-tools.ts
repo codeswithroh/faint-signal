@@ -55,6 +55,8 @@ const finding = (answers: Answers) => {
     next,
     causes: CAUSES.map((id) => ({ cause: CAUSE_TEXT[id].name, percent: percent(belief[id]) })),
     objection: objectionFrom({ dissent: reasoner.dissent(answers), flips: reasoner.flips(answers) }),
+    without: reasoner.withoutEach(answers).map(({ partner, cause: left, probability: chance, holds }) => ({ organisation: partner, leading: CAUSE_TEXT[left].name, percent: percent(chance), holds })),
+    checkFirst: reasoner.suspect(answers)?.partner ?? null,
     sample: CAUSE_TEXT[cause].sample,
   };
 };
@@ -114,6 +116,8 @@ export const officerMcp = (contacts: readonly Contact[]): McpServer => {
         next: z.enum(["ask again", "brief"]),
         causes: z.array(z.object({ cause: z.string(), percent: z.number() })),
         objection: z.string(),
+        without: z.array(z.object({ organisation: z.enum(PARTNERS), leading: z.string(), percent: z.number(), holds: z.boolean() })).describe("What would lead if that organisation's answers were left out."),
+        checkFirst: z.enum(PARTNERS).nullable().describe("An organisation whose answers look broken, if there is one. Ring them before acting."),
         sample: z.string(),
       }),
       annotations: READ_ONLY,
@@ -124,7 +128,7 @@ export const officerMcp = (contacts: readonly Contact[]): McpServer => {
       const found = finding(answersFrom(input.receipts));
       const read = input.receipts.map(({ question, level }) => `${describeQuestion(question).short}: ${levelText(level)}`).join("\n");
       const place = found.zone ? ` in the ${found.zone} zone` : "";
-      return told(`${read}\n\n${found.leading} leads at ${found.percent}%${place}. Next: ${found.next}.\nStrongest objection: ${found.objection}`, found);
+      return told(`${read}\n\n${found.leading} leads at ${found.percent}%${place}. Next: ${found.next}.\nStrongest objection: ${found.objection}${found.checkFirst ? `\nThe ${found.checkFirst} answers look broken. Ring them before acting.` : ""}`, found);
     },
   );
   return server;

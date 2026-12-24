@@ -1,235 +1,235 @@
 {
  "expectedMix": {
   "accuracy": {
-   "rate": 0.7882,
-   "low": 0.774,
-   "high": 0.8017,
+   "rate": 0.7864,
+   "low": 0.7721,
+   "high": 0.8,
    "runs": 3333
   },
   "settled": {
-   "rate": 0.5884,
-   "low": 0.5716,
-   "high": 0.605,
+   "rate": 0.3939,
+   "low": 0.3775,
+   "high": 0.4106,
    "runs": 3333
   },
   "rightWhenSettled": {
-   "rate": 0.8679,
-   "low": 0.8522,
-   "high": 0.8822,
-   "runs": 1961
+   "rate": 0.9117,
+   "low": 0.8951,
+   "high": 0.9258,
+   "runs": 1313
   },
   "meanQuestions": 7,
   "confusion": {
    "water": {
-    "water": 295,
+    "water": 249,
     "food": 0,
-    "contagion": 4,
-    "coincidence": 10,
-    "unsettled": 191
-   },
-   "food": {
-    "water": 2,
-    "food": 410,
-    "contagion": 0,
-    "coincidence": 47,
-    "unsettled": 41
-   },
-   "contagion": {
-    "water": 6,
-    "food": 12,
-    "contagion": 316,
-    "coincidence": 157,
-    "unsettled": 342
-   },
-   "coincidence": {
-    "water": 11,
-    "food": 6,
-    "contagion": 4,
-    "coincidence": 681,
-    "unsettled": 798
-   }
-  },
-  "calibration": [
-   {
-    "claimed": 0.499,
-    "observed": 0.524,
-    "runs": 296
-   },
-   {
-    "claimed": 0.652,
-    "observed": 0.66,
-    "runs": 297
-   },
-   {
-    "claimed": 0.753,
-    "observed": 0.737,
-    "runs": 779
-   },
-   {
-    "claimed": 0.816,
-    "observed": 0.789,
-    "runs": 1103
-   },
-   {
-    "claimed": 0.96,
-    "observed": 0.97,
-    "runs": 858
-   }
-  ]
- },
- "evenMix": {
-  "accuracy": {
-   "rate": 0.7697,
-   "low": 0.7588,
-   "high": 0.7801,
-   "runs": 6000
-  },
-  "settled": {
-   "rate": 0.6467,
-   "low": 0.6345,
-   "high": 0.6587,
-   "runs": 6000
-  },
-  "rightWhenSettled": {
-   "rate": 0.867,
-   "low": 0.856,
-   "high": 0.8773,
-   "runs": 3880
-  },
-  "meanQuestions": 6.7,
-  "confusion": {
-   "water": {
-    "water": 893,
-    "food": 2,
-    "contagion": 9,
-    "coincidence": 31,
-    "unsettled": 565
-   },
-   "food": {
-    "water": 3,
-    "food": 1211,
     "contagion": 3,
-    "coincidence": 137,
-    "unsettled": 146
+    "coincidence": 4,
+    "unsettled": 244
+   },
+   "food": {
+    "water": 1,
+    "food": 408,
+    "contagion": 0,
+    "coincidence": 18,
+    "unsettled": 73
    },
    "contagion": {
-    "water": 14,
-    "food": 18,
-    "contagion": 579,
-    "coincidence": 278,
-    "unsettled": 611
+    "water": 4,
+    "food": 12,
+    "contagion": 305,
+    "coincidence": 60,
+    "unsettled": 452
    },
    "coincidence": {
-    "water": 11,
+    "water": 6,
     "food": 6,
-    "contagion": 4,
-    "coincidence": 681,
-    "unsettled": 798
+    "contagion": 2,
+    "coincidence": 235,
+    "unsettled": 1251
    }
   },
   "calibration": [
    {
     "claimed": 0.501,
-    "observed": 0.457,
-    "runs": 490
+    "observed": 0.517,
+    "runs": 325
    },
    {
-    "claimed": 0.65,
-    "observed": 0.629,
-    "runs": 509
+    "claimed": 0.651,
+    "observed": 0.7,
+    "runs": 330
    },
    {
-    "claimed": 0.753,
-    "observed": 0.633,
-    "runs": 1121
+    "claimed": 0.767,
+    "observed": 0.751,
+    "runs": 1365
    },
    {
-    "claimed": 0.821,
-    "observed": 0.709,
-    "runs": 1647
+    "claimed": 0.835,
+    "observed": 0.857,
+    "runs": 727
    },
    {
-    "claimed": 0.961,
-    "observed": 0.983,
-    "runs": 2233
+    "claimed": 0.94,
+    "observed": 0.98,
+    "runs": 586
+   }
+  ]
+ },
+ "evenMix": {
+  "accuracy": {
+   "rate": 0.765,
+   "low": 0.7541,
+   "high": 0.7756,
+   "runs": 6000
+  },
+  "settled": {
+   "rate": 0.493,
+   "low": 0.4804,
+   "high": 0.5057,
+   "runs": 6000
+  },
+  "rightWhenSettled": {
+   "rate": 0.929,
+   "low": 0.9192,
+   "high": 0.9377,
+   "runs": 2958
+  },
+  "meanQuestions": 6.8,
+  "confusion": {
+   "water": {
+    "water": 752,
+    "food": 2,
+    "contagion": 7,
+    "coincidence": 10,
+    "unsettled": 729
+   },
+   "food": {
+    "water": 1,
+    "food": 1203,
+    "contagion": 1,
+    "coincidence": 46,
+    "unsettled": 249
+   },
+   "contagion": {
+    "water": 10,
+    "food": 18,
+    "contagion": 558,
+    "coincidence": 101,
+    "unsettled": 813
+   },
+   "coincidence": {
+    "water": 6,
+    "food": 6,
+    "contagion": 2,
+    "coincidence": 235,
+    "unsettled": 1251
+   }
+  },
+  "calibration": [
+   {
+    "claimed": 0.502,
+    "observed": 0.463,
+    "runs": 587
+   },
+   {
+    "claimed": 0.649,
+    "observed": 0.672,
+    "runs": 546
+   },
+   {
+    "claimed": 0.765,
+    "observed": 0.63,
+    "runs": 1909
+   },
+   {
+    "claimed": 0.839,
+    "observed": 0.862,
+    "runs": 1394
+   },
+   {
+    "claimed": 0.942,
+    "observed": 0.988,
+    "runs": 1564
    }
   ]
  },
  "unfamiliarTowns": {
   "accuracy": {
-   "rate": 0.7448,
-   "low": 0.7336,
-   "high": 0.7557,
+   "rate": 0.7385,
+   "low": 0.7272,
+   "high": 0.7495,
    "runs": 6000
   },
   "settled": {
-   "rate": 0.6123,
-   "low": 0.5999,
-   "high": 0.6246,
+   "rate": 0.4735,
+   "low": 0.4609,
+   "high": 0.4861,
    "runs": 6000
   },
   "rightWhenSettled": {
-   "rate": 0.8606,
-   "low": 0.8491,
-   "high": 0.8715,
-   "runs": 3674
+   "rate": 0.9169,
+   "low": 0.9062,
+   "high": 0.9265,
+   "runs": 2841
   },
-  "meanQuestions": 6.8,
+  "meanQuestions": 7,
   "confusion": {
    "water": {
-    "water": 794,
-    "food": 4,
+    "water": 655,
+    "food": 2,
     "contagion": 15,
-    "coincidence": 56,
-    "unsettled": 631
+    "coincidence": 17,
+    "unsettled": 811
    },
    "food": {
-    "water": 2,
-    "food": 1211,
+    "water": 1,
+    "food": 1194,
     "contagion": 2,
-    "coincidence": 114,
-    "unsettled": 171
+    "coincidence": 50,
+    "unsettled": 253
    },
    "contagion": {
-    "water": 24,
+    "water": 21,
     "food": 21,
-    "contagion": 563,
-    "coincidence": 237,
-    "unsettled": 655
+    "contagion": 526,
+    "coincidence": 73,
+    "unsettled": 859
    },
    "coincidence": {
     "water": 23,
-    "food": 10,
-    "contagion": 4,
-    "coincidence": 594,
-    "unsettled": 869
+    "food": 9,
+    "contagion": 2,
+    "coincidence": 230,
+    "unsettled": 1236
    }
   },
   "calibration": [
    {
-    "claimed": 0.499,
-    "observed": 0.456,
-    "runs": 620
+    "claimed": 0.493,
+    "observed": 0.468,
+    "runs": 728
    },
    {
-    "claimed": 0.651,
-    "observed": 0.584,
-    "runs": 536
+    "claimed": 0.649,
+    "observed": 0.592,
+    "runs": 590
    },
    {
-    "claimed": 0.751,
-    "observed": 0.608,
-    "runs": 1170
+    "claimed": 0.761,
+    "observed": 0.617,
+    "runs": 1841
    },
    {
-    "claimed": 0.823,
-    "observed": 0.708,
-    "runs": 1575
+    "claimed": 0.841,
+    "observed": 0.864,
+    "runs": 1562
    },
    {
-    "claimed": 0.955,
-    "observed": 0.975,
-    "runs": 2099
+    "claimed": 0.943,
+    "observed": 0.982,
+    "runs": 1279
    }
   ]
  }

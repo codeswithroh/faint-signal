@@ -1244,49 +1244,37 @@
   {
    "week": 24,
    "leading": "water",
-   "probability": 0.8,
-   "settled": true
+   "probability": 0.674,
+   "settled": false
   },
   {
    "week": 66,
    "leading": "food",
-   "probability": 0.446,
-   "settled": false
-  },
-  {
-   "week": 67,
-   "leading": "contagion",
-   "probability": 0.408,
+   "probability": 0.432,
    "settled": false
   },
   {
    "week": 129,
    "leading": "water",
-   "probability": 0.758,
+   "probability": 0.621,
    "settled": false
-  },
-  {
-   "week": 130,
-   "leading": "water",
-   "probability": 0.899,
-   "settled": true
   },
   {
    "week": 168,
    "leading": "water",
-   "probability": 0.835,
-   "settled": true
+   "probability": 0.77,
+   "settled": false
   },
   {
    "week": 177,
    "leading": "contagion",
-   "probability": 0.476,
+   "probability": 0.46,
    "settled": false
   },
   {
    "week": 182,
    "leading": "water",
-   "probability": 0.797,
+   "probability": 0.724,
    "settled": false
   }
  ],
@@ -1354,79 +1342,79 @@
  ],
  "expectedMix": {
   "accuracy": {
-   "rate": 0.7675,
-   "low": 0.7528,
-   "high": 0.7815,
+   "rate": 0.769,
+   "low": 0.7544,
+   "high": 0.783,
    "runs": 3333
   },
   "settled": {
-   "rate": 0.5548,
-   "low": 0.5378,
-   "high": 0.5716,
+   "rate": 0.3873,
+   "low": 0.3709,
+   "high": 0.404,
    "runs": 3333
   },
   "rightWhenSettled": {
-   "rate": 0.8637,
-   "low": 0.8473,
-   "high": 0.8786,
-   "runs": 1849
+   "rate": 0.8993,
+   "low": 0.8817,
+   "high": 0.9146,
+   "runs": 1291
   },
-  "meanQuestions": 7.2,
+  "meanQuestions": 7.1,
   "confusion": {
    "water": {
-    "water": 213,
+    "water": 193,
     "food": 5,
-    "contagion": 5,
-    "coincidence": 27,
-    "unsettled": 250
+    "contagion": 7,
+    "coincidence": 11,
+    "unsettled": 284
    },
    "food": {
     "water": 1,
-    "food": 396,
-    "contagion": 1,
-    "coincidence": 49,
-    "unsettled": 53
+    "food": 395,
+    "contagion": 0,
+    "coincidence": 23,
+    "unsettled": 81
    },
    "contagion": {
-    "water": 7,
+    "water": 4,
     "food": 13,
-    "contagion": 314,
-    "coincidence": 132,
-    "unsettled": 367
+    "contagion": 301,
+    "coincidence": 59,
+    "unsettled": 456
    },
    "coincidence": {
-    "water": 9,
+    "water": 5,
     "food": 0,
-    "contagion": 3,
-    "coincidence": 674,
-    "unsettled": 814
+    "contagion": 2,
+    "coincidence": 272,
+    "unsettled": 1221
    }
   },
   "calibration": [
    {
-    "claimed": 0.51,
-    "observed": 0.482,
-    "runs": 311
+    "claimed": 0.509,
+    "observed": 0.495,
+    "runs": 370
    },
    {
     "claimed": 0.651,
-    "observed": 0.633,
-    "runs": 294
+    "observed": 0.668,
+    "runs": 331
    },
    {
-    "claimed": 0.758,
-    "observed": 0.711,
-    "runs": 879
+    "claimed": 0.767,
+    "observed": 0.744,
+    "runs": 1341
    },
    {
-    "claimed": 0.816,
-    "observed": 0.789,
-    "runs": 1080
+    "claimed": 0.83,
+    "observed": 0.835,
+    "runs": 720
    },
    {
-    "claimed": 0.959,
-    "observed": 0.969,
-    "runs": 769
+    "claimed": 0.941,
+    "observed": 0.981,
+    "runs": 571
    }
   ]
  }

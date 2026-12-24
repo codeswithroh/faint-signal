@@ -8,6 +8,7 @@ import { nameIn } from "../investigation/panel.ts";
 import { caseFile } from "../session.ts";
 import { CAUSE_LOOK } from "../ui/causes.ts";
 import { saveFile } from "../ui/save-file.ts";
+import { IfWrong } from "./if-wrong.tsx";
 import "./brief-sheet.css";
 
 const Truth = ({ brief, drillId }: { brief: Brief; drillId: string }) => {
@@ -44,6 +45,7 @@ export const BriefSheet = ({ state, brief, onClose }: { state: CaseState; brief:
       </ul>
       <h3>The best argument against</h3>
       <p className="against">{brief.objection}</p>
+      <IfWrong brief={brief} panel={panel} />
       <h3>What to do next</h3>
       <p>{cause.sample}</p>
       <div className="brief-end">
