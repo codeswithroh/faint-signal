@@ -22,6 +22,7 @@ export const hostFiles = (partner: PartnerFile): SiteFiles => ({
   }),
   "package.json": json({ name: partner.network.replaceAll("_", "-"), private: true, type: "module", engines: { node: ">=22" } }),
   ".gitignore": "SIGNING_JWK.txt\nprivate/*.csv\n.env*\n",
+  ".vercelignore": "SIGNING_JWK.txt\n.env*\n",
   "README.md": `# ${partner.name}
 
 This folder is a finished signal desk. It answers ${partner.questions.length} fixed questions with a level from 0 to 3 and signs each answer.

@@ -4,9 +4,6 @@
   "description": "Turn a private daily CSV into an agentic site that shares only a level.",
   "type": "module",
   "license": "MIT",
-  "bin": {
-    "signal-kit": "./bin/signal-kit.mjs"
-  },
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",

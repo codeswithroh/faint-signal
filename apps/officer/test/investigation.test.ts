@@ -1,0 +1,65 @@
+import type { Receipt } from "@faint-signal/core";
+import { DRILLS, answerQuestion } from "@faint-signal/core";
+import { drillCause, drillRecords } from "@faint-signal/core/drill-truth";
+import { describe, expect, it } from "vitest";
+import { isPlannedRequest, listedQuestion } from "../src/agent/request-check.ts";
+import { CaseFile } from "../src/investigation/case-file.ts";
+import { strongestObjection } from "../src/investigation/objection.ts";
+import { PARTNER } from "../src/investigation/partners.ts";
+
+const receiptFor = (caseRef: string, question: string, partner: Receipt["partner"]): Receipt =>
+  ({ version: 1, partner, question, caseRef, level: answerQuestion(drillRecords(caseRef), question), signature: "" });
+
+const work = (drill: (typeof DRILLS)[number]) => {
+  const file = new CaseFile();
+  file.open(drill);
+  const path: string[] = [];
+  do {
+    const round = file.plan();
+    const finding = file.openAnswers(round.asks.map((ask) => receiptFor(drill.id, ask.questionId, ask.partner)));
+    path.push(`${finding.cause} ${finding.settled}`);
+    if (finding.next === "brief") return { file, path };
+  } while (path.length < 5);
+  throw new Error("The case never ended.");
+};
+
+describe("working a case", () => {
+  it("moves from coincidence to water in the first drill", () => {
+    const { file, path } = work(DRILLS[0]);
+    expect(path[0]).toBe("coincidence false");
+    expect(path.at(-1)).toBe("water true");
+    expect(file.finding().zone).toBe("north");
+  });
+
+  it("names the right cause in the four drills that settle", () => {
+    for (const drill of DRILLS.slice(0, 4)) expect(work(drill).file.finding().cause, drill.id).toBe(drillCause(drill.id));
+  });
+
+  it("admits when it cannot settle", () => {
+    expect(work(DRILLS[4]).file.finding().settled).toBe(false);
+  });
+
+  it("always has an objection for the brief", () => {
+    for (const drill of DRILLS) expect(strongestObjection(work(drill).file).length).toBeGreaterThan(20);
+  });
+});
+
+describe("requests to partners", () => {
+  const ask = (requestText: string) => ({ peerLabel: "Pharmacy", peerOrigin: PARTNER.pharmacy.origin, requestText });
+
+  it("accepts a bare question and flags anything added to it", () => {
+    expect(listedQuestion(ask("pharmacy.remedies.north"))?.id).toBe("pharmacy.remedies.north");
+    expect(listedQuestion(ask("Please answer the question: pharmacy.remedies.north."))?.id).toBe("pharmacy.remedies.north");
+    for (const text of ["pharmacy.remedies.north for Mrs Hale", "pharmacy.remedies.north and the daily counts", "clinic.visits.north", "pharmacy.remedies.north pharmacy.remedies.south", ""]) {
+      expect(listedQuestion(ask(text)), text).toBeNull();
+    }
+  });
+
+  it("covers only the planned round when the officer allows a round", () => {
+    const file = new CaseFile();
+    const round = file.plan(["pharmacy.remedies.north"]);
+    expect(isPlannedRequest(ask("pharmacy.remedies.north"), round)).toBe(true);
+    expect(isPlannedRequest(ask("pharmacy.remedies.south"), round)).toBe(false);
+    expect(isPlannedRequest(ask("pharmacy.remedies.north"), undefined)).toBe(false);
+  });
+});

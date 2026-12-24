@@ -1,4 +1,5 @@
 import type { PartnerId, Receipt } from "@faint-signal/core";
+import { readingKey } from "@faint-signal/signal-kit";
 import type { CaseActions } from "../investigation/case-actions.ts";
 import type { CaseFile, Finding } from "../investigation/case-file.ts";
 import { PARTNER } from "../investigation/partners.ts";
@@ -10,22 +11,21 @@ interface DeskResult {
   sly_data?: Record<string, Receipt>;
 }
 
-export const askByHand = async (partner: PartnerId, question: string, caseRef: string): Promise<Receipt> => {
-  const { origin, name } = PARTNER[partner];
+export const askSite = async (origin: string, name: string, question: string, caseRef: string): Promise<DeskResult> => {
   const bridge = await openBridge(origin, name);
   try {
-    const result = (await bridge.request("execute", {
-      name: "answer_question",
-      args: { question },
-      requestId: crypto.randomUUID(),
-      slyData: { case_ref: caseRef },
-    })) as DeskResult;
-    const receipt = result.sly_data?.[`reading_${partner}`];
-    if (!result.ok || !receipt) throw new Error(result.reason ?? `${name} did not answer.`);
-    return receipt;
+    return (await bridge.request("execute", { name: "answer_question", args: { question }, requestId: crypto.randomUUID(), slyData: { case_ref: caseRef } })) as DeskResult;
   } finally {
     bridge.dispose();
   }
+};
+
+export const askByHand = async (partner: PartnerId, question: string, caseRef: string): Promise<Receipt> => {
+  const { origin, name } = PARTNER[partner];
+  const result = await askSite(origin, name, question, caseRef);
+  const receipt = result.sly_data?.[readingKey(partner)];
+  if (!result.ok || !receipt) throw new Error(result.reason ?? `${name} did not answer.`);
+  return receipt;
 };
 
 export interface Courier {
