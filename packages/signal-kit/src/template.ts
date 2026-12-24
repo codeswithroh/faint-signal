@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { PartnerId } from "@faint-signal/core";
 import type { SiteFiles } from "./files.ts";
-import { buildHandler, buildPublicFolder } from "./node.ts";
+import { HANDLER_NAMES, buildHandler, buildPublicFolder } from "./node.ts";
 import type { SiteTemplate } from "./pack.ts";
 import { blankPartner } from "./pack.ts";
 
@@ -16,7 +16,7 @@ export const buildTemplate = async (partner: PartnerId, officerUrl: string): Pro
   const folder = await mkdtemp(join(tmpdir(), "signal-kit-"));
   try {
     const [site, api] = [join(folder, "site"), join(folder, "api")];
-    await Promise.all([buildPublicFolder(blankPartner(partner, officerUrl), site), buildHandler(api, "answer")]);
+    await Promise.all([buildPublicFolder(blankPartner(partner, officerUrl), site), ...HANDLER_NAMES.map((name) => buildHandler(api, name))]);
     const found = await readdir(site, { recursive: true, withFileTypes: true });
     const names = found.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name).slice(site.length + 1));
     const own = names.filter((name) => !name.startsWith("runtime/"));
@@ -24,7 +24,7 @@ export const buildTemplate = async (partner: PartnerId, officerUrl: string): Pro
       runtime: names.filter((name) => name.startsWith("runtime/")),
       text: await readAll(site, own.filter((name) => !BINARY.test(name)), "utf8"),
       binary: await readAll(site, own.filter((name) => BINARY.test(name)), "base64"),
-      handler: await readFile(join(api, "answer.mjs"), "utf8"),
+      api: await readAll(api, HANDLER_NAMES.map((name) => `${name}.mjs`), "utf8"),
     };
   } finally {
     await rm(folder, { recursive: true, force: true });

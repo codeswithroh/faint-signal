@@ -29,6 +29,7 @@ Each organisation runs its own agent on its own website. The officer's browser b
 - [What leaves the building](#what-leaves-the-building)
 - [Does it work?](#does-it-work)
 - [Add your own organisation](#add-your-own-organisation)
+- [Use it from any assistant](#use-it-from-any-assistant)
 - [Run it yourself](#run-it-yourself)
 - [What is in here](#what-is-in-here)
 - [Limits](#limits)
@@ -136,6 +137,10 @@ date,measure,zone,value,whole
 
 [docs/kit.md](docs/kit.md) covers the file format, deploying, and testing the result.
 
+## Use it from any assistant
+
+Each organisation also runs an [MCP](https://modelcontextprotocol.io) server at `/api/mcp`, and so does the officer's desk. Add all five to an assistant that takes MCP servers and it can plan a round, question the four organisations and have the signed answers weighed. The assistant never does the sums, and a receipt that was changed on the way is refused. [How to connect](docs/mcp.md).
+
 ## Run it yourself
 
 You need Node.js 22 or newer.
@@ -166,6 +171,7 @@ The officer's site is at `http://localhost:4300`. The partners are on ports 4301
 apps/officer          the landing page, desk, evidence and kit pages, and the investigator network
 packages/core         questions, levels, causes, reasoning and signatures
 packages/signal-kit   builds a partner site from a CSV
+packages/mcp          serves the desks and the reasoning to MCP clients
 packages/look         colours, type and controls shared by all five sites
 packages/backtest     the experiments and their results
 sites                 hosting settings for the four partners

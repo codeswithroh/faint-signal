@@ -6,6 +6,7 @@
   "license": "MIT",
   "exports": {
     "./look.css": "./src/look.css",
+    "./copy-button": "./src/copy-button.tsx",
     "./dial": "./src/dial.tsx",
     "./partner-look": "./src/partner-look.ts",
     "./use-kept-open": "./src/use-kept-open.ts"

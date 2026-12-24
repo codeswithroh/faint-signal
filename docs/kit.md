@@ -40,6 +40,7 @@ The folder holds:
 ```
 public/               the page, its agent network and manifest
 api/answer.mjs        reads the private file and returns one signed level
+api/mcp.mjs           the same answers for any MCP client
 private/records.csv   your data, readable only by the function
 private/partner.json  your questions and who may call the agent
 SIGNING_JWK.txt       your signing key

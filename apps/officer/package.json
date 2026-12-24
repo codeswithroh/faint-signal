@@ -6,6 +6,7 @@
   "dependencies": {
     "@faint-signal/core": "*",
     "@faint-signal/look": "*",
+    "@faint-signal/mcp": "*",
     "@faint-signal/signal-kit": "*",
     "@phosphor-icons/react": "^2.1.10",
     "fflate": "^0.8.4",

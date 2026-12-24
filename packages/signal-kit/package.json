@@ -12,6 +12,7 @@
   "dependencies": {
     "@faint-signal/core": "*",
     "@faint-signal/look": "*",
+    "@faint-signal/mcp": "*",
     "@phosphor-icons/react": "^2.1.10",
     "esbuild": "^0.25.0",
     "react": "^19.3.1",

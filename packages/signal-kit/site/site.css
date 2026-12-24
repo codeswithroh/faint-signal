@@ -37,6 +37,9 @@ main { overflow-x: clip; }
 .site-foot { border-top: var(--rule); background: var(--sand); padding: 26px clamp(18px, 5vw, 80px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; font-size: 15px; }
 .site-brand { flex: 0 0 100%; }
 .site-foot p { max-width: 52ch; }
+.mcp-line { display: flex; gap: 12px; align-items: center; }
+.mcp-line b, .mcp-line code { display: block; }
+.mcp-line code { font: 500 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .site-foot a { font-weight: 600; display: inline-flex; gap: 5px; align-items: center; }
 @media (max-width: 760px) {

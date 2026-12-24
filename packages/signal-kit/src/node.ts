@@ -8,7 +8,7 @@ import type { SiteFiles } from "./files.ts";
 import { publicFiles } from "./files.ts";
 import type { PartnerFile } from "./partner.ts";
 
-export { createHandler } from "./handler.ts";
+export { createHandler, createMcpDesk } from "./handler.ts";
 
 const run = promisify(execFile);
 const KIT = fileURLToPath(new URL("../", import.meta.url));
@@ -30,7 +30,7 @@ export const bundle = (entries: Record<string, string>, outdir: string, platform
     format: "esm",
     target: platform === "node" ? "node22" : "es2022",
     platform,
-    minify: platform === "browser",
+    minify: true,
     legalComments: "none",
     outExtension: { ".js": platform === "node" ? ".mjs" : ".js" },
     jsx: "automatic",
@@ -66,4 +66,12 @@ export const buildPublicFolder = async (partner: PartnerFile, folder: string): P
   await buildNetwork(folder, partner.network);
 };
 
-export const buildHandler = (outdir: string, name: string): Promise<unknown> => bundle({ [name]: join(KIT, "site/handler.ts") }, outdir, "node");
+const HANDLERS = { answer: "site/handler.ts", mcp: "site/mcp-handler.ts" } as const;
+
+export type HandlerName = keyof typeof HANDLERS;
+
+export const HANDLER_NAMES = Object.keys(HANDLERS) as HandlerName[];
+
+export const buildHandler = (outdir: string, handler: HandlerName, name: string = handler): Promise<unknown> => bundle({ [name]: join(KIT, HANDLERS[handler]) }, outdir, "node");
+
+export const FUNCTION_CONFIG = JSON.stringify({ runtime: "nodejs22.x", handler: "index.mjs", launcherType: "Nodejs", shouldAddHelpers: false });

@@ -34,3 +34,9 @@
 .check-site [data-state="failed"] svg { color: var(--red); }
 .check-site [data-state="idle"] { color: var(--soft); }
 @media (max-width: 760px) { .kit { padding-top: 42vh; } .kinds { grid-template-columns: 1fr 1fr; } }
+.assistant-card { display: grid; gap: 14px; justify-items: start; }
+.assistant-card h2 { margin: 0; }
+.assistant-card ul { width: 100%; border-top: var(--rule); }
+.assistant-card li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: var(--rule); }
+.assistant-card code { display: block; font: 500 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: var(--soft); overflow-wrap: anywhere; }
+.assistant-card b { display: block; }

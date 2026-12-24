@@ -47,6 +47,8 @@ const describeFinding = (finding: Finding): object => ({
   next: finding.next,
 });
 
+const AFTER_BRIEF = "The brief is on the desk. Reply to the officer now with the cause worth checking, its percentage and the objection in one sentence. Do not write it again and do not request the sample unless the officer asks.";
+
 const AT_ONCE: Courier = { deliver: () => Promise.resolve() };
 
 export class CaseActions {
@@ -128,10 +130,10 @@ export class CaseActions {
           required: ["objection"],
           properties: {
             objection: { type: "string", maxLength: 300, description: "The skeptic's strongest objection in one sentence." },
-            early: { type: "boolean", description: "True only when the officer asked for the brief before the case is settled." },
+            early: { type: "string", enum: ["yes", "no"], description: "Say yes only when the officer asked for the brief before the case is settled. Otherwise leave it out." },
           },
         },
-        execute: guarded<{ objection: string; early?: boolean }>(({ objection, early }) => this.brief(objection, early)),
+        execute: guarded<{ objection: string; early?: "yes" | "no" }>(({ objection, early }) => this.brief(objection, early === "yes")),
       },
       {
         name: "request_sample",
@@ -233,6 +235,6 @@ export class CaseActions {
       throw new Error("The case is not settled, so there is no brief yet. Tell the officer the leading cause and offer another round.");
     }
     const brief = this.file.writeBrief(objection);
-    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, suggested_sample: CAUSE_TEXT[brief.cause].sample };
+    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, suggested_sample: CAUSE_TEXT[brief.cause].sample, do_now: AFTER_BRIEF };
   }
 }

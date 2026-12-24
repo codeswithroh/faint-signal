@@ -8,7 +8,7 @@ export interface SiteTemplate {
   runtime: string[];
   text: SiteFiles;
   binary: SiteFiles;
-  handler: string;
+  api: SiteFiles;
 }
 
 export interface PackOptions {
@@ -47,7 +47,7 @@ export const packSite = ({ template, partner, privateKey, csv }: PackOptions): S
   return {
     ...Object.fromEntries(Object.entries(site).map(([path, text]) => [`public/${path}`, text])),
     ...hostFiles(partner),
-    "api/answer.mjs": template.handler,
+    ...Object.fromEntries(Object.entries(template.api).map(([name, code]) => [`api/${name}`, code])),
     "private/partner.json": JSON.stringify(partner),
     "private/records.csv": csv,
     "SIGNING_JWK.txt": JSON.stringify(privateKey),

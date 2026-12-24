@@ -25,6 +25,8 @@
 [data-hint]:hover::after, [data-hint]:focus-visible::after { opacity: 1; translate: -50% 0; transition-delay: 0.25s; }
 [data-hint-side="below"]::after { bottom: auto; top: calc(100% + 10px); }
 [data-hint-side="right"]::after { bottom: auto; top: 50%; left: calc(100% + 10px); translate: 0 -50%; }
+[data-hint-side="left"]::after { bottom: auto; top: 50%; left: auto; right: calc(100% + 10px); translate: 0 -50%; }
+[data-hint-side="left"]:hover::after, [data-hint-side="left"]:focus-visible::after { translate: 0 -50%; }
 [data-hint-side="below-left"]::after { bottom: auto; top: calc(100% + 10px); left: auto; right: 0; translate: 0 0; }
 [data-hint-side="below-left"]:hover::after { translate: 0 0; }
 @media (hover: none) { [data-hint]::after { display: none; } }

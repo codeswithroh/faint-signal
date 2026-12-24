@@ -18,7 +18,7 @@ export const BeliefBars = ({ belief, ghost }: BeliefBarsProps) => {
       {CAUSES.map((cause) => {
         const { icon: CauseIcon, fill } = CAUSE_LOOK[cause];
         return (
-          <li key={cause} className={cause === top ? "top" : ""} data-hint={CAUSE_TEXT[cause].line}>
+          <li key={cause} data-cause={cause} data-percent={percent(belief[cause])} className={cause === top ? "top" : ""} data-hint={CAUSE_TEXT[cause].line}>
             <span className="belief-name"><CauseIcon size={18} weight={cause === top ? "fill" : "regular"} /> {CAUSE_TEXT[cause].name}</span>
             <output>{percent(belief[cause])}%</output>
             <span className="belief-track">

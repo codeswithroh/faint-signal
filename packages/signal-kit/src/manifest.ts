@@ -32,8 +32,9 @@ export const siteManifest = (site: ManifestInput): object => ({
     protocol: "nsdeploy-agent-mcp/v1",
     network: site.network,
     front_man: site.frontAgent,
-    available: false,
-    reason: "This is a static bundle; a public MCP facade requires an application host.",
+    available: true,
+    transport: "streamable-http",
+    url: "/api/mcp",
   },
   theme: { primary: site.color },
   linking: {
@@ -48,7 +49,7 @@ export const siteManifest = (site: ManifestInput): object => ({
     browser_mock: false,
     direct_byok: true,
     direct_mcp_requires_cors: true,
-    public_mcp_facade: false,
+    public_mcp_facade: true,
   },
   actions: { version: 1, module: "./site-actions.js", bridge: "./bridge/action-bridge.html", agentTools: site.actions },
 });

@@ -17,7 +17,7 @@ export const publicFiles = (partner: PartnerFile): SiteFiles => ({
 export const hostFiles = (partner: PartnerFile): SiteFiles => ({
   "vercel.json": json({
     outputDirectory: "public",
-    functions: { "api/answer.mjs": { includeFiles: "private/**" } },
+    functions: { "api/*.mjs": { includeFiles: "private/**" } },
     headers: vercelHeaders(),
   }),
   "package.json": json({ name: partner.network.replaceAll("_", "-"), private: true, type: "module", engines: { node: ">=22" } }),

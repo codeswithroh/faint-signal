@@ -9,6 +9,7 @@ import { deskShot } from "../desk/desk-shots.ts";
 import { PARTNER } from "../investigation/partners.ts";
 import { useTown } from "../scene/town-canvas.tsx";
 import { useSmoothScroll } from "../ui/use-smooth-scroll.ts";
+import { AssistantCard } from "./assistant-card.tsx";
 import { CheckSite } from "./check-site.tsx";
 import type { Kit } from "./use-kit.ts";
 import { useKit } from "./use-kit.ts";
@@ -106,6 +107,7 @@ const KitPage = () => {
         </section>
       </div>
       <CheckSite />
+      <AssistantCard />
     </div>
   );
 };

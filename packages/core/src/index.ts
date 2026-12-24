@@ -8,3 +8,4 @@ export * from "./reasoning.ts";
 export * from "./drills.ts";
 export * from "./receipt.ts";
 export * from "./meaning.ts";
+export * from "./objection.ts";
