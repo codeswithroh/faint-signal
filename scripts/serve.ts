@@ -36,8 +36,9 @@ const serve = (port: number, folder: string, answer?: Handler): void => {
 
 const portOf = (address: string): number => Number(new URL(address).port);
 
-serve(portOf(TOWN.officer.local), join(ROOT, "apps/officer/dist"));
-console.log(`Officer: ${TOWN.officer.local}`);
+const officerPort = Number(process.env.OFFICER_PORT ?? portOf(TOWN.officer.local));
+serve(officerPort, join(ROOT, "apps/officer/dist"));
+console.log(`Officer: http://localhost:${officerPort}`);
 for (const id of PARTNERS) {
   const { site, local, name } = TOWN.partners[id];
   const output = join(ROOT, "sites", site, ".vercel/output");

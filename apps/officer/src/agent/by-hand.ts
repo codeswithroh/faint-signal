@@ -28,16 +28,22 @@ export const askByHand = async (partner: PartnerId, question: string, caseRef: s
   }
 };
 
-export const askRoundByHand = async (file: CaseFile, actions: CaseActions, questionIds: readonly string[] = []): Promise<Finding> => {
-  const caseRef = file.snapshot().drill.id;
+export interface Courier {
+  deliver(partner: PartnerId, way: "out" | "back"): Promise<void>;
+}
+
+export const askRoundByHand = async (file: CaseFile, actions: CaseActions, questionIds: readonly string[], courier: Courier): Promise<Finding> => {
+  const { id: caseRef } = file.snapshot().drill;
   const round = file.plan(questionIds);
   const receipts = await Promise.all(
     round.asks.map(async ({ partner, questionId }) => {
       file.mark(partner, "asking");
-      const receipt = await askByHand(partner, questionId, caseRef).catch(() => null);
-      file.mark(partner, receipt ? "sealed" : "failed");
+      const [receipt] = await Promise.all([askByHand(partner, questionId, caseRef).catch(() => null), courier.deliver(partner, "out")]);
+      if (receipt) await courier.deliver(partner, "back");
+      if (file.snapshot().drill.id === caseRef) file.mark(partner, receipt ? "sealed" : "failed");
       return receipt;
     }),
   );
+  if (file.snapshot().drill.id !== caseRef) return file.finding();
   return (await actions.openReceipts(receipts)).finding;
 };

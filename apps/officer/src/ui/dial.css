@@ -1,0 +1,8 @@
+.dial { display: block; overflow: visible; touch-action: none; }
+.dial path { stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; transition: fill 0.35s; }
+.dial circle, .dial .needle path { fill: var(--ink); stroke: none; }
+.dial .needle { transform-origin: 60px 62px; transition: rotate 0.7s cubic-bezier(0.34, 1.7, 0.5, 1); }
+.dial text { display: none; }
+.dial.settable { cursor: grab; }
+.dial.settable:active { cursor: grabbing; }
+.dial.settable:hover { filter: drop-shadow(2px 2px 0 var(--faint)); }

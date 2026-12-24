@@ -1,0 +1,31 @@
+.brief {
+  position: absolute; z-index: 8; pointer-events: auto; right: clamp(14px, 2.4vw, 34px); top: 78px; bottom: 22px; width: min(480px, calc(100vw - 28px)); overflow: auto; overscroll-behavior: contain; padding: 26px 28px;
+  background: var(--white); border: var(--rule); border-radius: 4px 26px 4px 4px; box-shadow: 7px 7px 0 var(--ink); display: flex; flex-direction: column; gap: 12px; animation: unroll 0.9s var(--out); transform-origin: 80% 100%; font-size: 15px;
+}
+@keyframes unroll { from { translate: 0 80vh; rotate: 9deg; scale: 0.7; } }
+.brief-actions { position: absolute; right: 18px; top: 18px; display: flex; gap: 8px; }
+.brief-actions .round { width: 38px; height: 38px; }
+.brief-top { font: italic 500 18px/1.2 var(--serif); min-height: 38px; padding-right: 150px; }
+.brief h2 { font-size: 40px; }
+.brief h3 { font-size: 21px; margin-top: 8px; border-top: var(--rule); padding-top: 12px; }
+.brief-score { display: flex; gap: 14px; align-items: center; }
+.brief-score span { width: 56px; height: 56px; display: grid; place-items: center; border: var(--rule); border-radius: 50%; flex: none; }
+.brief-score strong { font: 500 54px/0.9 var(--serif); }
+.brief li { display: grid; grid-template-columns: 1fr auto 20px; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--faint); line-height: 1.25; }
+.brief li svg { color: var(--deep); }
+.brief li b { text-align: right; }
+.brief small { display: block; font-weight: 400; color: var(--soft); font-size: 13px; }
+.against { font: italic 500 21px/1.2 var(--serif); }
+.brief-end { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 6px 0; }
+.brief .fine { font-size: 13px; color: var(--soft); }
+.sent { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.truth { border: 3px solid var(--red); color: var(--red); border-radius: 8px; padding: 6px 14px; rotate: -3deg; animation: stampin 0.5s var(--out); font-weight: 600; font-size: 14px; }
+.truth[data-right="true"] { border-color: var(--deep); color: var(--deep); }
+.truth b { display: block; font: 500 26px/1 var(--serif); }
+@media print {
+  body * { visibility: hidden; }
+  .town { display: none; }
+  .brief, .brief * { visibility: visible; }
+  .brief { position: fixed; inset: 0; width: auto; border: 0; box-shadow: none; overflow: visible; }
+  .brief-actions, .brief-end button { display: none; }
+}

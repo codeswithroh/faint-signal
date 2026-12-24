@@ -1,6 +1,7 @@
 export interface TraceEvent {
   kind: string;
-  status: "start" | "ok" | "error";
+  phase: "start" | "update" | "end" | "note";
+  status: "running" | "ok" | "error";
   tool?: string;
   peerOrigin?: string;
   network?: string;

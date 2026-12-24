@@ -1,7 +1,7 @@
 import type { PartnerId } from "@faint-signal/core";
-import { Group, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
+import { Group, Mesh, PerspectiveCamera, PlaneGeometry, Scene, Vector3, WebGLRenderer } from "three";
 import { drawBalloon } from "./balloon.ts";
-import { inkUniforms } from "./ink.ts";
+import { inkUniforms, skyMaterial } from "./ink.ts";
 import { INK } from "./palette.ts";
 import type { Spot } from "./pen.ts";
 import { PLOTS, SQUARE, drawTown } from "./town.ts";
@@ -47,7 +47,10 @@ export class Stage {
   constructor(canvas: HTMLCanvasElement, start: Shot, private readonly still: boolean) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     this.renderer.setClearColor(INK.paper);
-    this.scene.add(drawTown(), this.balloon, this.props);
+    const sky = new Mesh(new PlaneGeometry(), skyMaterial());
+    sky.frustumCulled = false;
+    sky.renderOrder = -1;
+    this.scene.add(sky, drawTown(), this.balloon, this.props);
     this.target = start;
     this.resize();
   }
@@ -76,6 +79,15 @@ export class Stage {
   onFrame(work: (time: number) => void): () => void {
     this.frameWork.add(work);
     return () => this.frameWork.delete(work);
+  }
+
+  set drawn(amount: number) {
+    inkUniforms.draw.value = amount;
+  }
+
+  get basket(): Spot {
+    const { x, y, z } = this.balloon.position;
+    return [x, y + 0.4, z];
   }
 
   add(...objects: Group[]): void {
@@ -128,7 +140,6 @@ export class Stage {
     inkUniforms.night.value = night;
     inkUniforms.time.value = bob;
     inkUniforms.fog.value.set(distance + 45, distance + 150);
-    this.renderer.setClearColor(night > 0.5 ? INK.night : INK.paper);
   }
 
   place(spot: Spot): { x: number; y: number; visible: boolean } {

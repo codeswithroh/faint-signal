@@ -1,9 +1,14 @@
-import { CaseActions } from "./investigation/case-actions.ts";
-import { CaseFile } from "./investigation/case-file.ts";
-import { askRoundByHand } from "./agent/by-hand.ts";
-import { bootRuntime } from "./agent/runtime.ts";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { App } from "./app.tsx";
+import { caseActions } from "./session.ts";
+import "./styles/tokens.css";
+import "./ui/button.css";
 
-const file = new CaseFile();
-const actions = new CaseActions(file);
-Object.assign(window, { faintSignal: { registerActions: actions.register, file, ask: () => askRoundByHand(file, actions) } });
-void bootRuntime("#agent-app");
+Object.assign(window, { faintSignal: { registerActions: caseActions.register } });
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

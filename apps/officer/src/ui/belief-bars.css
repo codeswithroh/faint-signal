@@ -1,0 +1,13 @@
+.belief { display: grid; gap: 12px; }
+.belief li { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; align-items: end; }
+.belief-name { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; }
+.belief output { font: 500 22px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.belief .top .belief-name { font-weight: 700; }
+.belief .top output { font-size: 30px; }
+.belief-track { grid-column: 1 / -1; position: relative; height: 16px; border: var(--rule); border-radius: 3px; background: var(--white); }
+.belief-track::after { content: ""; position: absolute; left: calc(var(--bar) * 100%); top: -5px; bottom: -5px; border-left: 1.5px dashed var(--ink); }
+.belief-track i {
+  position: absolute; inset: 0; transform-origin: 0 50%; border-right: var(--rule); transition: scale 0.9s var(--out);
+}
+.belief-track b { position: absolute; top: -7px; bottom: -7px; width: 0; border-left: 3px solid var(--deep); transition: left 0.35s var(--out); }
+.belief-track b::before { content: ""; position: absolute; top: -5px; left: -7px; border: 5px solid transparent; border-top-color: var(--deep); }

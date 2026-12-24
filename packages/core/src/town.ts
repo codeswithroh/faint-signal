@@ -43,8 +43,8 @@ export const DAILY = {
 
 const WEEK = { shop: [0.9, 0.95, 1, 1, 1.1, 1.2, 0.85], class: [1.15, 1, 0.95, 0.95, 0.95, 0, 0], clinic: [1.4, 1.15, 1.05, 1, 1.1, 0.7, 0.6] };
 
-const DAYS_SINCE_START = { early: [4, 7], late: [9, 15] } as const;
-const SIZE = { small: [0.45, 0.85], large: [1.1, 2.2] } as const;
+const DAYS_SINCE_START = { early: [4, 7], late: [9, 15] } satisfies Record<HiddenState["phase"], [number, number]>;
+const SIZE = { small: [0.45, 0.85], large: [1.1, 2.2] } satisfies Record<HiddenState["size"], [number, number]>;
 
 const bell = (day: number, peak: number, width: number): number => Math.exp(-0.5 * ((day - peak) / width) ** 2);
 const ramp = (day: number, length: number): number => Math.min(1, Math.max(0, day / length));

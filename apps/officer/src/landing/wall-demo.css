@@ -1,0 +1,31 @@
+.wall-stage { display: grid; grid-template-columns: 1.5fr 34px 1fr; gap: clamp(14px, 2vw, 30px); align-items: stretch; }
+.wall-stage figure { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.wall-stage figcaption { font: italic 500 20px/1 var(--serif); }
+.wall-stage svg[role="slider"] { width: 100%; touch-action: pan-x; cursor: ns-resize; border-radius: 8px; }
+.wall-stage .past { fill: var(--sand); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.wall-stage .now { fill: var(--red); stroke: var(--ink); stroke-width: 1.8; }
+.wall-stage .floor { stroke: var(--ink); stroke-width: 1.8; }
+.wall-stage text { font: 500 13px var(--sans); text-anchor: middle; fill: var(--ink); }
+.wall-stage .handle circle { fill: var(--white); stroke: var(--ink); stroke-width: 1.8; }
+.wall-stage .handle path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wall-stage svg:hover .handle circle { fill: var(--teal); }
+.try { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+.bricks {
+  border: var(--rule); border-radius: 3px;
+  background:
+    linear-gradient(var(--ink) 1.5px, transparent 1.5px) 0 0 / 100% 16px,
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--ink) calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)) 0 0 / 100% 32px,
+    var(--peach);
+}
+.outside { align-items: center; justify-content: center; text-align: center; }
+.outside figcaption { align-self: flex-start; margin-bottom: auto; }
+.outside output { display: grid; animation: stampin 0.45s var(--out); margin-bottom: auto; }
+.outside output strong { font: 500 40px/1 var(--serif); }
+@keyframes stampin { from { scale: 1.35; opacity: 0; rotate: -4deg; } }
+@media (max-width: 760px) {
+  .wall-stage { grid-template-columns: 1fr; }
+  .bricks { height: 26px; background: linear-gradient(90deg, var(--ink) 1.5px, transparent 1.5px) 0 0 / 40px 100%, var(--peach); }
+  .outside { flex-direction: row; gap: 18px; text-align: left; }
+  .outside figcaption { display: none; }
+  .outside .dial { width: 120px; }
+}

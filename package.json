@@ -17,7 +17,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "build:town": "node scripts/build-town.mjs",
-    "serve": "tsx scripts/serve.ts"
+    "serve": "tsx scripts/serve.ts",
+    "dev": "OFFICER_PORT=4310 tsx scripts/serve.ts & npm run dev --workspace apps/officer"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

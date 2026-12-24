@@ -107,9 +107,12 @@ export class CaseActions {
           type: "object",
           additionalProperties: false,
           required: ["objection"],
-          properties: { objection: { type: "string", maxLength: 300, description: "The skeptic's strongest objection in one sentence." } },
+          properties: {
+            objection: { type: "string", maxLength: 300, description: "The skeptic's strongest objection in one sentence." },
+            early: { type: "boolean", description: "True only when the officer asked for the brief before the case is settled." },
+          },
         },
-        execute: guarded<{ objection: string }>(({ objection }) => this.brief(objection)),
+        execute: guarded<{ objection: string; early?: boolean }>(({ objection, early }) => this.brief(objection, early)),
       },
       {
         name: "request_sample",
@@ -184,8 +187,11 @@ export class CaseActions {
     };
   }
 
-  private brief(objection: string): object {
+  private brief(objection: string, early = false): object {
     if (!Object.keys(this.file.answers).length) throw new Error("No answers have been weighed yet.");
+    if (this.file.finding().next === "ask again" && !early) {
+      throw new Error("The case is not settled, so there is no brief yet. Tell the officer the leading cause and offer another round.");
+    }
     const brief = this.file.writeBrief(objection);
     return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, suggested_sample: CAUSE_TEXT[brief.cause].sample };
   }

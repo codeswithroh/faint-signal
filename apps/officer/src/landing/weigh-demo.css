@@ -1,0 +1,20 @@
+.weigh-demo { width: min(1240px, 100%); display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(20px, 3vw, 50px); align-items: center; perspective: 1400px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; transform-style: preserve-3d; }
+.level-card {
+  border: var(--rule); border-radius: 14px; padding: 16px; display: grid; justify-items: center; gap: 10px; box-shadow: var(--drop); text-align: center;
+  transform: translate3d(calc(var(--i) * -70px), 260px, -500px) rotateX(-60deg) rotateZ(calc(var(--i) * 26deg)); opacity: 0;
+  transition: transform 1.2s var(--out) calc((var(--i) + 1.5) * 110ms), opacity 0.4s calc((var(--i) + 1.5) * 110ms), box-shadow 0.3s;
+}
+.cards.seen .level-card { transform: rotateZ(calc(var(--i) * 1.4deg)); opacity: 1; }
+.cards.seen .level-card:hover, .cards.seen .level-card:focus-within { transform: translateY(-6px) rotateZ(0); transition-delay: 0s; transition-duration: 0.4s; box-shadow: 7px 8px 0 var(--ink); }
+.level-card p { display: flex; gap: 7px; align-items: center; justify-self: start; font-weight: 600; font-size: 14px; }
+.level-card strong { font: 500 21px/1 var(--serif); }
+.verdict { display: grid; gap: 18px; }
+.verdict-line { font: italic 500 24px/1.1 var(--serif); animation: slip 0.5s var(--out); }
+.verdict-try { min-height: 46px; font-size: 15px; }
+@media (max-width: 900px) {
+  .weigh-demo { grid-template-columns: 1fr; }
+  .cards { gap: 10px; }
+  .level-card { padding: 12px 8px; }
+  .level-card .dial { width: 110px; }
+}

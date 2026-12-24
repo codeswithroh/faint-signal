@@ -16,6 +16,11 @@ export const inkUniforms = {
   fog: { value: new Vector2(60, 150) },
 };
 
+const DUSK = `
+uniform float night;
+uniform vec2 resolution;
+float dusk() { return smoothstep(0.0, 0.3, night * 1.3 - (1.0 - gl_FragCoord.y / resolution.y)); }`;
+
 const FILL_VERTEX = `
 attribute vec3 tint;
 attribute float shade;
@@ -41,8 +46,8 @@ void main() {
   gl_Position = projectionMatrix * view;
 }`;
 
-const FILL_FRAGMENT = `
-uniform float night;
+const FILL_FRAGMENT = `${DUSK}
+uniform float draw;
 uniform float scale;
 uniform vec3 sun;
 uniform vec3 paper;
@@ -70,6 +75,7 @@ float stroke(vec2 p, float angle, float gap, float weight) {
   return (1.0 - smoothstep(weight, weight + 0.9, d)) * broken;
 }
 void main() {
+  float night = dusk();
   vec3 n = normalize(gl_FrontFacing ? vNormal : -vNormal);
   float light = dot(n, sun) * 0.5 + 0.5;
   float dark = clamp(1.0 - light, 0.0, 1.0);
@@ -87,7 +93,7 @@ void main() {
   float far = smoothstep(fog.x, fog.y, vDepth);
   vec3 color = mix(tint, pen, ink * (1.0 - far * 0.85));
   color = mix(color, mix(paper, nightPaper, night), far * 0.8);
-  gl_FragColor = vec4(color, 1.0);
+  gl_FragColor = vec4(mix(paper, color, smoothstep(0.35, 1.0, draw)), 1.0);
 }`;
 
 export const fillMaterial = (): ShaderMaterial =>
@@ -147,8 +153,7 @@ void main() {
   gl_Position = reach <= 0.0 || (a.z > near && b.z > near) ? vec4(2.0, 2.0, 2.0, 1.0) : clip;
 }`;
 
-const LINE_FRAGMENT = `
-uniform float night;
+const LINE_FRAGMENT = `${DUSK}
 uniform vec3 line;
 uniform vec3 nightLine;
 uniform vec3 paper;
@@ -160,6 +165,7 @@ varying float vAlong;
 varying float vSeed;
 varying float vWidth;
 void main() {
+  float night = dusk();
   float half_ = vWidth * 0.5;
   float pressure = 0.82 + 0.18 * sin(vAlong * 0.05 + vSeed * 40.0);
   float d = abs(vSide) * (half_ + 1.0);
@@ -172,3 +178,29 @@ void main() {
 
 export const lineMaterial = (): ShaderMaterial =>
   new ShaderMaterial({ uniforms: inkUniforms, vertexShader: LINE_VERTEX, fragmentShader: LINE_FRAGMENT, transparent: true, depthWrite: false, side: DoubleSide });
+
+const SKY_FRAGMENT = `${DUSK}
+uniform vec3 paper;
+uniform vec3 nightPaper;
+uniform vec3 nightLine;
+uniform float time;
+uniform float scale;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+void main() {
+  float dark = dusk();
+  vec2 p = gl_FragCoord.xy / scale;
+  vec2 cell = floor(p / 46.0);
+  vec2 spot = (cell + 0.2 + 0.6 * vec2(hash(cell), hash(cell + 7.0))) * 46.0;
+  float star = step(0.62, hash(cell + 3.0)) * (1.0 - smoothstep(0.5, 1.6, length(p - spot)));
+  star *= 0.6 + 0.4 * sin(time * 1.5 + hash(cell) * 40.0);
+  gl_FragColor = vec4(mix(paper, mix(nightPaper, nightLine, star), dark), 1.0);
+}`;
+
+export const skyMaterial = (): ShaderMaterial =>
+  new ShaderMaterial({
+    uniforms: inkUniforms,
+    vertexShader: "void main() { gl_Position = vec4(position.xy * 2.0, 1.0, 1.0); }",
+    fragmentShader: SKY_FRAGMENT,
+    depthWrite: false,
+    depthTest: false,
+  });
