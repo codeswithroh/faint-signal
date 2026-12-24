@@ -8,7 +8,7 @@
 .case-tabs button:last-child { border-radius: 0 10px 10px 0; flex: 0 0 38px; display: grid; place-items: center; }
 .case-tabs .own-tab { flex: 0 0 auto; padding: 0 10px; display: flex; gap: 6px; align-items: center; justify-content: center; }
 .case-tabs button:hover { background: var(--sand); }
-.case-tabs [aria-selected="true"] { background: var(--ink) !important; color: var(--white); }
+.case-tabs [aria-pressed="true"] { background: var(--ink) !important; color: var(--white); }
 .case-line { font: 500 19px/1.15 var(--serif); animation: slip 0.6s var(--out); padding: 2px 4px; background: color-mix(in srgb, var(--paper) 86%, transparent); border-radius: 8px; }
 .finding { position: relative; display: grid; gap: 14px; min-height: 0; overflow: auto; scrollbar-width: thin; }
 .finding header { display: flex; justify-content: space-between; gap: 10px; align-items: start; }

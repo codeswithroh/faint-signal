@@ -24,12 +24,12 @@ export const CaseTabs = ({ state, choosing, onChoose }: CaseTabsProps) => {
   };
   return (
     <div className="cases">
-      <div className="case-tabs" role="tablist" aria-label="Cases">
+      <div className="case-tabs" role="group" aria-label="Cases">
         <span aria-hidden="true">Drill</span>
         {DRILLS.map((drill, i) => (
-          <button key={drill.id} type="button" role="tab" aria-selected={drill.id === state.drill.id} aria-label={`Drill ${i + 1}, ${drill.title}`} data-hint={drill.title} data-hint-side="below" onClick={() => open(i)}>{i + 1}</button>
+          <button key={drill.id} type="button" aria-pressed={drill.id === state.drill.id} aria-label={`Drill ${i + 1}, ${drill.title}`} data-hint={drill.title} data-hint-side="below" onClick={() => open(i)}>{i + 1}</button>
         ))}
-        <button type="button" className="own-tab" role="tab" aria-selected={state.panel.own} aria-expanded={choosing} onClick={onChoose}><FolderPlusIcon size={17} weight="bold" /> Your own</button>
+        <button type="button" className="own-tab" aria-pressed={state.panel.own} aria-expanded={choosing} onClick={onChoose}><FolderPlusIcon size={17} weight="bold" /> Your own</button>
         <button type="button" className="again" aria-label="Start this case again" data-hint="Start this case again" data-hint-side="below" onClick={again}><ArrowCounterClockwiseIcon size={17} weight="bold" /></button>
       </div>
       <p key={state.drill.id} className="case-line"><strong>{state.drill.title}.</strong> {state.drill.opening}</p>

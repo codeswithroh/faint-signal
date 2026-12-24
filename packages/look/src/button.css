@@ -9,7 +9,7 @@
 .pill:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
 .pill:disabled { background: var(--sand); color: var(--soft); box-shadow: none; transform: none; cursor: default; }
 .pill.quiet { background: var(--white); }
-.pill.red { background: var(--red); color: var(--white); }
+.pill.red { background: var(--red-deep); color: var(--white); }
 .pill.small { min-height: 36px; padding: 0 14px; font-size: 13.5px; box-shadow: 2px 2px 0 var(--ink); }
 .round {
   display: inline-grid; place-items: center; width: 42px; height: 42px; border: var(--rule); border-radius: 50%; background: var(--white); position: relative;
