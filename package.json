@@ -12,6 +12,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "keys": "tsx scripts/keys.ts",
     "calibrate": "tsx packages/backtest/src/calibrate.ts",
     "backtest": "node scripts/backtest.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",

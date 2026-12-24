@@ -1,0 +1,192 @@
+<div align="center">
+
+<a href="https://faint-signal.vercel.app"><img src="docs/images/landing.webp" alt="An ink drawing of a small town with a red balloon above it and the headline: Four small things happened in one town this week." width="100%"></a>
+
+# Faint Signal
+
+**Find what is going round without anyone sharing a single number.**
+
+[![checks](https://github.com/codeswithroh/faint-signal/actions/workflows/checks.yml/badge.svg)](https://github.com/codeswithroh/faint-signal/actions/workflows/checks.yml)
+[![conformance](https://github.com/codeswithroh/faint-signal/actions/workflows/conformance.yml/badge.svg)](https://github.com/codeswithroh/faint-signal/actions/workflows/conformance.yml)
+[![licence](https://img.shields.io/badge/licence-MIT-1f5e5b)](LICENSE)
+
+[Open the site](https://faint-signal.vercel.app) · [Go to the desk](https://faint-signal.vercel.app/desk) · [See the tests](https://faint-signal.vercel.app/evidence) · [Add a partner](https://faint-signal.vercel.app/kit)
+
+</div>
+
+A water utility, a pharmacy, a school district and a clinic each notice something small. None of them can hand over their records. Faint Signal lets a public health officer ask all four what fits together. They answer with a level from 0 to 3, and that is all that leaves the building.
+
+Each organisation runs its own agent on its own website. The officer's browser brings them together, so there is no shared database and no company in the middle holding everyone's data.
+
+> [!NOTE]
+> Tarrow and its four organisations are simulated, and every page says so. Faint Signal says what is worth checking. It never declares an outbreak.
+
+## Contents
+
+- [Try it in a minute](#try-it-in-a-minute)
+- [What you can do](#what-you-can-do)
+- [How it works](#how-it-works)
+- [What leaves the building](#what-leaves-the-building)
+- [Does it work?](#does-it-work)
+- [Add your own organisation](#add-your-own-organisation)
+- [Run it yourself](#run-it-yourself)
+- [What is in here](#what-is-in-here)
+- [Limits](#limits)
+- [Credits](#credits)
+- [Licence](#licence)
+
+## Try it in a minute
+
+1. Open [the desk](https://faint-signal.vercel.app/desk). Week 10 is ready: the clinic is busy and nobody else has called.
+2. Press **Ask these 4**. Four letters fly out, four signed levels come back, and coincidence takes the lead.
+3. Press it again. The second round changes the answer.
+4. Press **Write the brief**, then see what the hidden cause was.
+
+This needs no account and no key. To let the agents run the case, press **Ask the investigator** and connect an AI provider with your own key.
+
+## What you can do
+
+| | |
+|---|---|
+| <img src="docs/images/desk.webp" alt="The desk: a town with a level pinned above each organisation and four causes with their percentages"> | **Work a case.** Five weeks with a hidden cause. The desk picks the questions that should settle the most, and you can swap any of them. Step back through the rounds to see how the answer moved. |
+| <img src="docs/images/brief.webp" alt="A one page brief that says drinking water is worth checking in the north"> | **Write a brief.** One page with the leading cause, all signed answers, the best argument against it and what to sample next. Print it or save it. |
+| <img src="docs/images/evidence.webp" alt="The evidence page: make 200 new towns and check"> | **Check the claims.** Make 200 new towns in your browser and see how often the method finds the cause. Turn organisations off to see what each one adds. |
+| <img src="docs/images/kit.webp" alt="The kit page: turn a CSV into a site that keeps it private"> | **Add a partner.** Drop in a CSV, see the levels it would give, and download a finished agent site. The file never leaves the tab. |
+
+## How it works
+
+```mermaid
+flowchart LR
+  O([Officer]) --> I
+  subgraph B[Officer's browser]
+    I[investigator] --> R[Reasoning in code]
+    I --> S[skeptic]
+  end
+  I -- "fixed question, after consent" --> W[Tarrow Water]
+  I --> P[Quay Street Pharmacy]
+  I --> E[Tarrow Schools]
+  I --> C[Riverside Clinic]
+  W -. "signed level" .-> R
+  P -.-> R
+  E -.-> R
+  C -.-> R
+```
+
+1. **Plan.** Code works out which question from each partner should narrow down the four causes the most.
+2. **Ask.** The officer agrees, then the investigator contacts the four partner networks. Each lives on its own origin and is loaded from its own manifest.
+3. **Answer.** The partner's server reads its private records, works out one level and signs it.
+4. **Weigh.** The browser checks each signature and updates the four causes with Bayes' rule. The model never does the sums and never writes a percentage of its own.
+5. **Argue.** Before a brief is written, a second agent looks for the answer that fits worst.
+
+The agents run on the [open agentic web runtime](https://github.com/cognizant-ai-labs/agentic-web) from Cognizant AI Lab. Every site here publishes `agent-manifest.json`, `links.json` and its network file, so any other site can read what the agents may do before calling them.
+
+There are twelve questions in all, and [docs/method.md](docs/method.md) lists each one with the reasoning behind the levels.
+
+## What leaves the building
+
+This is the whole receipt a partner sends, with the signature shortened:
+
+```json
+{
+  "version": 1,
+  "partner": "pharmacy",
+  "question": "pharmacy.remedies.north",
+  "caseRef": "week-10",
+  "level": 3,
+  "signature": "jHqOX3ap0AF8..."
+}
+```
+
+- The questions are fixed, so nobody can slice the data until a person shows up.
+- A partner declines when a group is too small to describe safely.
+- The signature covers the partner, question, case and level. Change any of them and the desk rejects the answer.
+- An answer carries at most 2.3 bits. The desk counts them as they arrive.
+
+## Does it work?
+
+We hid a cause in 6,000 simulated towns and asked for it back.
+
+| Who is looking | Finds the right cause |
+|---|---:|
+| The water utility alone | 42% |
+| The pharmacy alone | 42% |
+| The school district alone | 45% |
+| The clinic alone | 63% |
+| **All four, sharing only levels** | **79%** |
+| All four, sharing every number | 80% |
+
+Sharing levels costs about one point against sharing everything. Three planned questions do as well as seven random ones, and when the desk calls a case settled it is right 87% of the time.
+
+Some things did not work. Levels do **not** raise the alarm sooner than a single organisation watching its own numbers, so we don't claim they do. Illness spreading from person to person is the weak spot: 19% of those cases are called coincidence. The full results are in [docs/method.md](docs/method.md) and on [the evidence page](https://faint-signal.vercel.app/evidence).
+
+## Add your own organisation
+
+The [kit page](https://faint-signal.vercel.app/kit) turns a CSV of daily totals into a site with a page, an agent, a private server function and a new signing key.
+
+```csv
+date,measure,zone,value,whole
+2026-03-01,remedies,north,24,
+2026-03-01,remedies,south,19,
+```
+
+[docs/kit.md](docs/kit.md) covers the file format, deploying, and testing the result.
+
+## Run it yourself
+
+You need Node.js 22 or newer.
+
+```bash
+git clone https://github.com/codeswithroh/faint-signal.git
+cd faint-signal
+npm install
+npm run keys
+npm run build:town -- local
+npm run serve
+```
+
+The officer's site is at `http://localhost:4300`. The partners are on ports 4301 to 4304.
+
+| Command | What it does |
+|---|---|
+| `npm run keys` | Makes a signing key for each partner in `.keys/`, which git ignores |
+| `npm run build:town -- local` | Builds all five sites |
+| `npm run serve` | Serves all five on separate ports |
+| `npm test` | Runs the tests |
+| `npm run typecheck` | Checks the types |
+| `npm run backtest` | Runs every experiment again |
+
+## What is in here
+
+```
+apps/officer          the landing page, desk, evidence and kit pages, and the investigator network
+packages/core         questions, levels, causes, reasoning and signatures
+packages/signal-kit   builds a partner site from a CSV
+packages/look         colours, type and controls shared by all five sites
+packages/backtest     the experiments and their results
+sites                 hosting settings for the four partners
+town                  names, addresses and public keys
+vendor                the runtime, pinned to one commit
+docs                  the method and the kit guide
+```
+
+## Limits
+
+- All results come from simulated towns. Nobody has tried this with real organisations.
+- A level still says something. Repeated questions over many weeks reveal a trend, so a real partner should limit how often it answers.
+- The signature proves who sent a level. It can't prove their records are right.
+- One server could call four APIs and get the same levels. The difference here is that no operator holds the combined picture, and anyone can read the rules each partner follows.
+- Pharmacy sales are weak evidence alone. [A Bay Area study](https://pmc.ncbi.nlm.nih.gov/articles/PMC2920250) found that they did not predict outbreaks.
+
+## Credits
+
+- Runtime and conformance check: [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), Apache 2.0
+- Icons: [Phosphor](https://phosphoricons.com)
+- Type: Libre Caslon Condensed and Schibsted Grotesk
+- 3D: [three.js](https://threejs.org), smooth scrolling: [Lenis](https://lenis.dev)
+- The starting point: [the 1993 Milwaukee outbreak](https://www.cdc.gov/mmwr/preview/mmwrhtml/00040818.htm), which people first noticed through absences and empty pharmacy shelves
+
+Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com).
+
+## Licence
+
+[MIT](LICENSE). The code in `vendor` keeps its own licence.
