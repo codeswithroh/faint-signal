@@ -1,0 +1,78 @@
+.evidence { padding: 118px clamp(18px, 4vw, 64px) 60px; max-width: 1440px; margin: 0 auto; color: var(--white); display: grid; gap: 54px; }
+.evidence-top { display: grid; grid-template-columns: 1.7fr 1fr; gap: 24px 60px; align-items: end; }
+.evidence h1 { font-size: clamp(44px, 5.6vw, 84px); line-height: 0.94; }
+.evidence-top p { font-size: 18px; max-width: 44ch; }
+.findings { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; color: var(--ink); margin-top: 30px; }
+.finding-card { background: var(--paper); border: var(--rule); border-radius: 18px; padding: clamp(20px, 2.4vw, 34px); display: grid; gap: 16px; align-content: start; translate: 0 50px; opacity: 0; transition: translate 1s var(--out), opacity 0.6s; min-width: 0; }
+.finding-card.seen { translate: 0; opacity: 1; }
+.finding-card.wide { grid-column: 1 / -1; }
+.finding-card figcaption { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+.finding-card h2 { font-size: clamp(30px, 3vw, 44px); max-width: 17em; }
+.finding-card > p { max-width: 70ch; min-height: 3em; }
+.finding-card svg text { font: 500 12px var(--sans); fill: var(--soft); }
+.finding-card .grid { stroke: var(--faint); stroke-width: 1; }
+.finding-card svg .tag { fill: var(--ink); font-weight: 600; }
+.order-chart { width: 100%; touch-action: pan-y; cursor: ew-resize; }
+.order-chart path { fill: none; stroke: var(--soft); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s 0.2s var(--out); }
+.seen .order-chart path { stroke-dashoffset: 0; }
+.order-chart .line-planned path { stroke: var(--deep); stroke-width: 4; }
+.order-chart circle { fill: var(--soft); stroke: var(--paper); stroke-width: 2; }
+.order-chart .line-planned circle { fill: var(--deep); }
+.order-chart .line-fixed path { stroke: #a89c85; }
+.order-chart .line-fixed circle { fill: #a89c85; }
+.order-chart .cross { stroke: var(--ink); stroke-dasharray: 3 4; }
+.order-chart .now { fill: var(--ink); font-weight: 700; }
+.reading line { stroke-width: 4; stroke: var(--soft); }
+.reading .key-planned { stroke: var(--deep); }
+.reading .key-fixed { stroke: #a89c85; }
+.finding-card svg .big { font: 500 38px var(--serif); fill: var(--ink); }
+.trust-chart { width: min(100%, 420px); justify-self: center; overflow: visible; }
+.trust-chart .ideal { stroke: var(--ink); stroke-dasharray: 4 5; }
+.trust-dot { cursor: pointer; outline: none; }
+.trust-dot circle { fill: var(--deep); stroke: var(--paper); stroke-width: 2; transition: r 0.3s var(--out), fill 0.2s; }
+.trust-dot[data-on="true"] circle { fill: var(--red); }
+.trust-dot .reach { fill: transparent !important; stroke: none; }
+.misses { display: grid; grid-template-columns: minmax(88px, 1.2fr) repeat(5, 1fr); gap: 5px; align-items: center; font-size: 13px; line-height: 1.2; }
+.miss-head { align-self: end; text-align: center; font-weight: 600; }
+.corner { align-self: end; color: var(--soft); }
+.miss-name { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.miss-name svg { flex: none; }
+.misses button { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; background: var(--white); border: 1.2px solid transparent; }
+.misses button[aria-pressed="true"] { border-color: var(--ink); }
+.misses i { position: absolute; inset: 4px; border-radius: 50%; border: 1.2px solid var(--ink); transition: scale 0.8s var(--out); }
+.misses b { position: relative; font: 500 17px/1 var(--serif); }
+.alarm-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.alarm-tabs button { border: var(--rule); border-radius: 999px; padding: 7px 15px; font-weight: 600; font-size: 14px; background: var(--paper); }
+.alarm-tabs [aria-checked="true"] { background: var(--ink); color: var(--white); }
+.alarms { display: grid; gap: 12px; }
+.alarms li { display: grid; grid-template-columns: 270px 60px 1fr; gap: 14px; align-items: center; }
+.alarms b { font: 500 26px/1 var(--serif); text-align: right; }
+.alarms i { height: 22px; border: var(--rule); border-radius: 0 5px 5px 0; background: var(--paper); width: calc(var(--rate) * 100%); min-width: 4px; transition: width 0.9s var(--out); }
+.alarms [data-ours="true"] { font-weight: 700; }
+.alarms [data-ours="true"] i { background: var(--red); }
+.numbers { overflow-x: auto; }
+.numbers table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.numbers th, .numbers td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--faint); }
+.numbers th:first-child { text-align: left; }
+.evidence-end { display: grid; gap: 24px; justify-items: start; background: var(--paper); color: var(--ink); border-radius: 18px; border: var(--rule); padding: clamp(24px, 4vw, 54px); }
+.evidence-end h2 { font-size: clamp(36px, 4.4vw, 64px); }
+.evidence-end > p { max-width: 68ch; }
+.sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
+.sources a { height: 100%; display: flex; flex-direction: column; gap: 9px; padding: 18px; background: var(--white); border: var(--rule); border-radius: 12px; text-decoration: none; transition: translate 0.35s var(--out), box-shadow 0.35s var(--out); }
+.sources a:hover { translate: -3px -3px; box-shadow: 5px 5px 0 var(--ink); }
+.sources strong { font: 500 28px/1 var(--serif); }
+.sources p { font-size: 15px; }
+.source-side { display: flex; gap: 6px; font-size: 13.5px; font-weight: 600; align-items: center; }
+.sources li:not(:last-child) .source-side svg { color: var(--deep); }
+.sources li:last-child .source-side svg { color: var(--red); }
+.source-from { margin-top: auto; font-size: 13.5px; color: var(--soft); display: flex; gap: 5px; align-items: center; }
+@media (max-width: 900px) {
+  .evidence { padding-top: 92px; gap: 36px; }
+  .evidence-top, .findings, .sources { grid-template-columns: 1fr; }
+  .alarms li { grid-template-columns: 1fr auto; gap: 4px; }
+  .alarms i { grid-column: 1 / -1; }
+  .finding-card { padding: 18px 14px; }
+  .misses { font-size: 11px; grid-template-columns: 78px repeat(5, 1fr); gap: 3px; }
+  .misses b { font-size: 13px; }
+  .miss-name svg { display: none; }
+}

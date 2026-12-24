@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { PARTNER } from "../investigation/partners.ts";
 import { ViewLink } from "../ui/link.tsx";
-import { PARTNER_ICON } from "../ui/partner-look.ts";
+import { PARTNER_ICON } from "@faint-signal/look/partner-look";
 import { Title, useSeen } from "./reveal.tsx";
 import "./parts.css";
 

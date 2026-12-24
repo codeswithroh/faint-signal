@@ -4,7 +4,7 @@ import { CaretLeftIcon, CaretRightIcon, FileTextIcon, MinusIcon, PaperPlaneTiltI
 import { strongestObjection } from "../investigation/objection.ts";
 import { PARTNER } from "../investigation/partners.ts";
 import { caseFile } from "../session.ts";
-import { PARTNER_ICON } from "../ui/partner-look.ts";
+import { PARTNER_ICON } from "@faint-signal/look/partner-look";
 import { Usefulness } from "./question-row.tsx";
 import type { Desk } from "./use-desk.ts";
 

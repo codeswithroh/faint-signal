@@ -2,12 +2,11 @@ import { ArrowsClockwiseIcon, CheckIcon, ChecksIcon, HandPalmIcon, WarningIcon, 
 import { memo, useEffect } from "react";
 import { partnerAt } from "../investigation/partners.ts";
 import { caseFile } from "../session.ts";
-import { PARTNER_ICON } from "../ui/partner-look.ts";
+import { PARTNER_ICON } from "@faint-signal/look/partner-look";
 import { useAssistant } from "./assistant.tsx";
 import { ConfirmDialog } from "./confirm-dialog.tsx";
 import { listedQuestion } from "./request-check.ts";
 import "./assistant-drawer.css";
-import "./runtime-skin.css";
 
 const SLOTS = { __html: '<div data-ns-slot="header"></div><div data-ns-slot="settings"></div><div data-ns-slot="chat"></div><details class="agents"><summary>Who is working</summary><div data-ns-slot="agents"></div></details>' };
 const RuntimeSlots = memo(() => <div id="agent-app" dangerouslySetInnerHTML={SLOTS} />);

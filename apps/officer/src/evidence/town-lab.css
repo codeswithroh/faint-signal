@@ -1,0 +1,29 @@
+.town-lab { display: grid; grid-template-columns: 230px minmax(0, 1fr) 300px; gap: 34px; align-items: start; }
+.lab-controls { display: grid; gap: 18px; justify-items: start; }
+.lab-score strong { display: block; font: 500 108px/0.85 var(--serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #ffc961; }
+.lab-score span { display: block; margin-top: 12px; font-size: 15px; }
+.lab-partners { display: grid; gap: 7px; width: 100%; }
+.lab-partners button { display: flex; gap: 9px; align-items: center; padding: 9px 12px; border: 1.5px dashed #8aa3a0; border-radius: 10px; font-weight: 600; font-size: 14px; color: #c3d2cd; transition: background 0.25s, color 0.25s, translate 0.3s var(--out); }
+.lab-partners button:hover { translate: 4px 0; }
+.lab-partners [aria-pressed="true"] { background: var(--pale); border: var(--rule); color: var(--ink); }
+.lab-controls .pill { box-shadow: 3px 3px 0 #ffc961; }
+.lab-towns { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px 2px; }
+.lab-towns button { aspect-ratio: 20 / 22; transition: scale 0.3s var(--out), translate 0.3s var(--out); transform-origin: 50% 100%; }
+.lab-towns button:disabled { cursor: default; }
+.lab-towns svg { display: block; width: 100%; overflow: visible; }
+.lab-towns path { fill: transparent; stroke: #3b5a59; stroke-width: 1.2; transition: fill 0.4s, stroke 0.4s; }
+.lab-towns .lit path { fill: #ffc961; stroke: var(--ink); }
+.lab-towns .lit .door { fill: #c9842a; }
+.lab-towns .missed path { fill: #17383a; stroke: #b9cbc6; }
+.lab-towns button:not(:disabled):hover { scale: 1.5; z-index: 2; position: relative; }
+.lab-towns [aria-pressed="true"] { scale: 1.5; z-index: 2; position: relative; }
+.lab-towns [aria-pressed="true"] path { stroke: var(--red); stroke-width: 2; }
+.lab-detail { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 18px; display: grid; gap: 12px; animation: arrive 0.5s var(--out); font-size: 15px; }
+.lab-detail h3 { font-size: 27px; }
+.lab-detail ul:last-child { display: flex; gap: 4px; }
+.lab-detail li[data-level] { flex: 1; height: 28px; display: grid; place-items: center; font: 500 17px/1 var(--serif); border: 1.2px solid var(--ink); border-radius: 5px; background: var(--white); }
+.lab-detail [data-level="1"] { background: var(--sand); }
+.lab-detail [data-level="2"] { background: var(--peach); }
+.lab-detail [data-level="3"] { background: var(--red); color: var(--white); }
+@media (max-width: 1080px) { .town-lab { grid-template-columns: 1fr; } .lab-partners { grid-template-columns: 1fr 1fr; } .lab-score strong { font-size: 84px; } }
+@media (max-width: 760px) { .lab-towns { grid-template-columns: repeat(14, 1fr); } }

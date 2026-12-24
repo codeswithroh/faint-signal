@@ -2,7 +2,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 const BUILT_SITE = "http://localhost:4310";
-const BUILT_PATHS = ["/runtime", "/bridge", "/agent-manifest.json", "/agent-mcp.json", "/links.json", "/faint_signal.hocon", "/faint_signal.network.json"];
+const BUILT_PATHS = ["/runtime", "/kit/", "/bridge", "/agent-manifest.json", "/agent-mcp.json", "/links.json", "/faint_signal.hocon", "/faint_signal.network.json"];
 
 export default defineConfig({
   plugins: [react()],

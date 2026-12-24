@@ -33,7 +33,10 @@ export const bundle = (entries: Record<string, string>, outdir: string, platform
     minify: platform === "browser",
     legalComments: "none",
     outExtension: { ".js": platform === "node" ? ".mjs" : ".js" },
-    external: ["*.woff2"],
+    jsx: "automatic",
+    loader: { ".woff2": "file" },
+    assetNames: "fonts/[name]",
+    define: { "process.env.NODE_ENV": '"production"' },
   });
 
 export const buildNetwork = async (folder: string, network: string): Promise<void> => {
@@ -56,8 +59,9 @@ export const buildPublicFolder = async (partner: PartnerFile, folder: string): P
   await Promise.all([
     copyRuntime(folder),
     cp(site("static"), folder, { recursive: true }),
+    cp(site(`art/${partner.partner}.webp`), join(folder, "art.webp")),
     writeFiles(folder, publicFiles(partner)),
-    bundle({ site: site("site.ts"), "site-actions": site("site-actions.ts"), "bridge/bridge-actions": site("bridge-actions.ts") }, folder),
+    bundle({ site: site("site.tsx"), "site-actions": site("site-actions.ts"), "bridge/bridge-actions": site("bridge-actions.ts") }, folder),
   ]);
   await buildNetwork(folder, partner.network);
 };

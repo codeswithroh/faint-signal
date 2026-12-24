@@ -13,7 +13,7 @@
 .windows i.lit { background: #ffc961; opacity: 1; }
 .night-test figcaption { max-width: 390px; margin: 16px auto 0; font-size: 15px; min-height: 4.4em; }
 .night-test figcaption strong { font: 500 34px/1 var(--serif); display: block; }
-.failed { grid-column: 1 / -1; display: flex; gap: 24px; align-items: center; justify-content: space-between; border-top: 1px dashed var(--white); padding-top: 18px; }
+.failed { grid-column: 1 / -1; display: flex; gap: 24px; align-items: center; justify-content: space-between; border-top: 1px dashed var(--white); padding: 18px 20px; background: var(--night); border-radius: 12px; }
 .failed p { max-width: 60ch; }
 .failed .pill { color: var(--ink); }
 @media (max-width: 900px) {

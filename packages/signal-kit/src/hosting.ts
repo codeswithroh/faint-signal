@@ -8,7 +8,7 @@ export interface HeaderRule {
 
 export const HEADER_RULES: readonly HeaderRule[] = [
   { source: "/(.*)", headers: { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" } },
-  { source: "/(agent-manifest|links|agent-mcp|.*\\.network)\\.json", headers: OPEN },
+  { source: "/(agent-manifest|partner|links|agent-mcp|.*\\.network)\\.json", headers: OPEN },
   { source: "/\\.well-known/(.*)", headers: OPEN },
   { source: "/runtime/sandbox-worker\\.js", headers: { "Content-Security-Policy": SANDBOX } },
 ];

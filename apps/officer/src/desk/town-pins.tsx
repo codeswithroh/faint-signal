@@ -6,8 +6,8 @@ import type { Ask } from "../investigation/case-file.ts";
 import { PARTNER } from "../investigation/partners.ts";
 import { roofOf } from "../scene/stage.ts";
 import { useTown } from "../scene/town-canvas.tsx";
-import { Dial } from "../ui/dial.tsx";
-import { PARTNER_ICON } from "../ui/partner-look.ts";
+import { Dial } from "@faint-signal/look/dial";
+import { PARTNER_ICON } from "@faint-signal/look/partner-look";
 import type { Desk } from "./use-desk.ts";
 
 const PROGRESS: Partial<Record<Ask["status"], { icon: typeof DotsThreeIcon; text: string }>> = {

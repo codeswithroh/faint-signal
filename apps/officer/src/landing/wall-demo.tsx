@@ -2,7 +2,7 @@ import { countScore, levelOf, meaningOf } from "@faint-signal/core";
 import { HandGrabbingIcon } from "@phosphor-icons/react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { useMemo, useState } from "react";
-import { Dial } from "../ui/dial.tsx";
+import { Dial } from "@faint-signal/look/dial";
 import { Title } from "./reveal.tsx";
 import "./wall-demo.css";
 

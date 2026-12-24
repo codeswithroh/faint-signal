@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { PARTNERS } from "@faint-signal/core";
 import { buildNetwork, copyRuntime, writeFiles } from "@faint-signal/signal-kit/node";
+import { buildTemplate } from "@faint-signal/signal-kit/template";
 import { build } from "vite";
 import { NETWORK_NAME, officerFiles } from "../apps/officer/network/investigator.ts";
 import type { Place } from "./town.ts";
@@ -14,5 +15,8 @@ process.env.VITE_PLACE = place;
 await build({ root, configFile: join(root, "vite.config.ts"), logLevel: "warn" });
 await copyRuntime(dist);
 await writeFiles(dist, officerFiles(PARTNERS.map((id) => ({ file: partnerFile(id, place), origin: TOWN.partners[id][place] }))));
-await buildNetwork(dist, NETWORK_NAME);
+await Promise.all([
+  buildNetwork(dist, NETWORK_NAME),
+  ...PARTNERS.map(async (id) => writeFiles(join(dist, "kit"), { [`${id}.json`]: JSON.stringify(await buildTemplate(id, TOWN.officer[place])) })),
+]);
 console.log(`Built the officer's desk for ${place} use.`);

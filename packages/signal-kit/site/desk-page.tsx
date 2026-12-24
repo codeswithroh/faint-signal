@@ -1,0 +1,43 @@
+import { PARTNER_ICON } from "@faint-signal/look/partner-look";
+import { ArrowUpRightIcon, ChatCircleTextIcon } from "@phosphor-icons/react";
+import { useState } from "react";
+import type { PartnerFile } from "../src/partner.ts";
+import { DeskDrawer } from "./desk-drawer.tsx";
+import { QuestionBoard } from "./question-board.tsx";
+import { WhatLeft } from "./what-left.tsx";
+import { useDeskAnswers } from "./use-desk-answers.ts";
+
+export const Desk = ({ partner }: { partner: PartnerFile }) => {
+  const [talking, setTalking] = useState(false);
+  const desk = useDeskAnswers(partner);
+  const DeskIcon = PARTNER_ICON[partner.partner];
+  return (
+    <>
+      <header className="site-top">
+        <span className="site-name"><i><DeskIcon size={20} weight="fill" /></i>{partner.name}</span>
+        {partner.simulated && <span className="simulated" data-hint="This organisation and its records are made up for the Faint Signal demonstration" data-hint-side="below">Simulated organisation</span>}
+        <button type="button" className="pill" aria-expanded={talking} aria-controls="assistant" onClick={() => setTalking(!talking)}><ChatCircleTextIcon size={19} weight="bold" /> Ask the desk</button>
+      </header>
+      <main>
+        <section className="site-hero">
+          <img src="./art.webp" alt="" />
+          <div>
+            <h1>We can say how unusual this week is.</h1>
+            <p>{partner.name} holds {partner.owns}. This desk reads them in private and answers {partner.questions.length} fixed questions with a level from 0 to 3.</p>
+          </div>
+        </section>
+        <QuestionBoard desk={desk} partner={partner} />
+        <WhatLeft desk={desk} partner={partner} />
+      </main>
+      <footer className="site-foot">
+        <p>{partner.simulated ? `${partner.name} does not exist. Its records are simulated so that anyone can test this desk.` : "A level is a hint about this week. It is not a diagnosis."}</p>
+        <nav aria-label="Links">
+          <a href={partner.officerUrl}>The officer who may call us <ArrowUpRightIcon size={15} weight="bold" /></a>
+          <a href={`${partner.officerUrl}/kit`}>Make a desk like this <ArrowUpRightIcon size={15} weight="bold" /></a>
+          <a href="./agent-manifest.json">Agent manifest <ArrowUpRightIcon size={15} weight="bold" /></a>
+        </nav>
+      </footer>
+      <DeskDrawer open={talking} onClose={() => setTalking(false)} />
+    </>
+  );
+};

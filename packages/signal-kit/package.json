@@ -4,7 +4,20 @@
   "description": "Turn a private daily CSV into an agentic site that shares only a level.",
   "type": "module",
   "license": "MIT",
-  "bin": { "signal-kit": "./bin/signal-kit.mjs" },
-  "exports": { ".": "./src/index.ts", "./node": "./src/node.ts" },
-  "dependencies": { "@faint-signal/core": "*", "fflate": "^0.8.2" }
+  "bin": {
+    "signal-kit": "./bin/signal-kit.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts",
+    "./template": "./src/template.ts"
+  },
+  "dependencies": {
+    "@faint-signal/core": "*",
+    "@faint-signal/look": "*",
+    "@phosphor-icons/react": "^2.1.10",
+    "esbuild": "^0.25.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
 }

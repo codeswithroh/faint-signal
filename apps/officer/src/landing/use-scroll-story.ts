@@ -1,7 +1,7 @@
-import Lenis from "lenis";
 import { useEffect } from "react";
-import { isStill, useTown } from "../scene/town-canvas.tsx";
+import { useTown } from "../scene/town-canvas.tsx";
 import { mixShot } from "../scene/stage.ts";
+import { startSmoothScroll } from "../ui/use-smooth-scroll.ts";
 import type { ShotName } from "./shots.ts";
 import { SHOTS } from "./shots.ts";
 
@@ -35,7 +35,7 @@ export const useScrollStory = (): void => {
     if (!town) return;
     let stops = measure();
     let first = true;
-    const lenis = isStill() ? null : new Lenis({ lerp: 0.09, anchors: true });
+    const lenis = startSmoothScroll();
     const aim = (): void => {
       const drawn = document.documentElement.classList.contains("drawn");
       if (!drawn && scrollY < 10) return;

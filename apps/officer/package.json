@@ -5,9 +5,8 @@
   "type": "module",
   "dependencies": {
     "@faint-signal/core": "*",
+    "@faint-signal/look": "*",
     "@faint-signal/signal-kit": "*",
-    "@fontsource-variable/libre-caslon-condensed": "^5.3.2",
-    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
     "fflate": "^0.8.4",
     "lenis": "^1.3.32",

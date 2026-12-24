@@ -6,3 +6,4 @@ export * from "./network.ts";
 export * from "./hosting.ts";
 export * from "./files.ts";
 export * from "./manifest.ts";
+export * from "./pack.ts";

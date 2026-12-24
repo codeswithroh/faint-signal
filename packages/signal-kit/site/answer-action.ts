@@ -3,7 +3,7 @@ import { levelText, meaningOf } from "@faint-signal/core";
 import type { PartnerFile } from "../src/partner.ts";
 import { readingKey } from "../src/partner.ts";
 
-type Reply = { ok: true; receipt: Receipt } | { ok: false; reason: string };
+export type Reply = { ok: true; receipt: Receipt } | { ok: false; reason: string };
 
 interface CallContext {
   slyData?: Record<string, unknown>;
