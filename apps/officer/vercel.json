@@ -2,5 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "cd ../.. && npm ci --include=dev",
-  "buildCommand": "cd ../.. && npx tsx scripts/build-officer.ts live"
+  "buildCommand": "cd ../.. && npx tsx scripts/build-officer.ts live",
+  "git": {
+    "deploymentEnabled": {
+      "next": false
+    }
+  }
 }
