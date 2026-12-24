@@ -30,6 +30,7 @@ export const Desk = ({ partner }: { partner: PartnerFile }) => {
         <WhatLeft desk={desk} partner={partner} />
       </main>
       <footer className="site-foot">
+        <a href={partner.officerUrl} className="site-brand" data-hint="Open the officer’s desk"><img src="./faint-signal.svg" alt="Faint Signal" width={150} height={33} /></a>
         <p>{partner.simulated ? `${partner.name} does not exist. Its records are simulated so that anyone can test this desk.` : "A level is a hint about this week. It is not a diagnosis."}</p>
         <nav aria-label="Links">
           <a href={partner.officerUrl}>The officer who may call us <ArrowUpRightIcon size={15} weight="bold" /></a>

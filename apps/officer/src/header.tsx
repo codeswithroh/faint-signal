@@ -1,7 +1,7 @@
 import { ChartBarHorizontalIcon, ChatCircleTextIcon, PlugsConnectedIcon, SealQuestionIcon } from "@phosphor-icons/react";
 import { useAssistant } from "./agent/assistant.tsx";
 import type { View } from "./route.ts";
-import { Balloon } from "./ui/logo.tsx";
+import { Lockup, Mark } from "./ui/logo.tsx";
 import { ViewLink } from "./ui/link.tsx";
 
 const LINKS = [
@@ -14,7 +14,7 @@ export const Header = ({ view }: { view: View }) => {
   const { show, open } = useAssistant();
   return (
     <header className="bar">
-      <ViewLink to="story" className="home" aria-label="Faint Signal, home"><span className="wordmark"><Balloon size={32} /> <span className="word">Faint Signal</span></span></ViewLink>
+      <ViewLink to="story" className="home" aria-label="Faint Signal, home"><Lockup /><Mark /></ViewLink>
       <nav aria-label="Pages">
         {LINKS.map(({ to, label, icon: LinkIcon }) => (
           <ViewLink key={to} to={to} aria-current={view === to ? "page" : undefined}><LinkIcon size={18} weight="bold" /><span>{label}</span></ViewLink>

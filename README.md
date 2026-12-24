@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="https://faint-signal.vercel.app"><img src="docs/images/landing.webp" alt="An ink drawing of a small town with a red balloon above it and the headline: Four small things happened in one town this week." width="100%"></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo/lockup-on-dark.svg"><img src="brand/logo/lockup.svg" alt="Faint Signal" width="360"></picture>
 
-# Faint Signal
+<a href="https://faint-signal.vercel.app"><img src="docs/images/landing.webp" alt="An ink drawing of a small town with a red balloon above it and the headline: Four small things happened in one town this week." width="100%"></a>
 
 **Find what is going round without anyone sharing a single number.**
 
@@ -171,6 +171,7 @@ packages/backtest     the experiments and their results
 sites                 hosting settings for the four partners
 town                  names, addresses and public keys
 vendor                the runtime, pinned to one commit
+brand                 the logo and how it is drawn
 docs                  the method and the kit guide
 ```
 
