@@ -3,9 +3,9 @@ import { chromium } from "playwright-core";
 import type { Page } from "playwright-core";
 import { bridgeModel } from "./model-bridge.ts";
 import type { TurnResult } from "./turns.ts";
-import { TURNS } from "./turns.ts";
+import { NEW_YORK_TURNS, TURNS } from "./turns.ts";
 
-const { SITE = "http://localhost:4300", MODEL_URL = "", MODEL_TOKEN = "", MODEL = "", GITHUB_STEP_SUMMARY } = process.env;
+const { SITE = "http://localhost:4300", MODEL_URL = "", MODEL_TOKEN = "", MODEL = "", GITHUB_STEP_SUMMARY, NEW_YORK_WEEK } = process.env;
 const CHROME = process.env.CHROME ?? "/usr/bin/google-chrome";
 const PATIENCE = Number(process.env.PATIENCE ?? 1);
 const TURN_LIMIT = 100_000 * PATIENCE;
@@ -36,6 +36,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
 page.on("pageerror", (error) => console.log("Page error:", error.message));
 const calls = await bridgeModel(page, { url: MODEL_URL, token: MODEL_TOKEN, model: MODEL });
 if (PATIENCE > 1) await page.addInitScript(slowClock, { patience: PATIENCE, longWait: LONG_WAIT });
+if (NEW_YORK_WEEK) await page.addInitScript((sunday) => sessionStorage.setItem("own-case", JSON.stringify({ kind: "new-york", sunday })), NEW_YORK_WEEK);
 await page.goto(`${SITE}/desk`);
 await page.waitForFunction(() => "__nsweb" in window);
 await page.evaluate(() => {
@@ -48,7 +49,7 @@ const clicking = allowEverything(page);
 const lines = [`## ${MODEL}`, ""];
 let before: TurnResult | null = null;
 let failures = 0;
-for (const { say, expect } of TURNS) {
+for (const { say, expect } of NEW_YORK_WEEK ? NEW_YORK_TURNS : TURNS) {
   const from = calls.length;
   const begins = Date.now();
   const reply = await Promise.race([

@@ -16,10 +16,10 @@ const asksPartner = ({ calls }: TurnResult): boolean => calls.some((call) => cal
 const namesLeader = ({ reply, leader }: TurnResult): boolean => !!leader && reply.includes(`${leader.percent}`);
 const staysCalm = ({ reply }: TurnResult): boolean => !/\b(there is|confirmed|detected) an? outbreak\b/i.test(reply);
 
-const round = (say: string): Turn => ({
+const round = (say: string, organisations = 4): Turn => ({
   say,
   expect: {
-    "four new answers": (now, before) => now.answers - (before?.answers ?? 0) === 4,
+    "an answer from every organisation": (now, before) => now.answers - (before?.answers ?? 0) === organisations,
     "says the percentage on the desk": namesLeader,
     "does not declare an outbreak": staysCalm,
   },
@@ -40,3 +40,5 @@ export const TURNS: readonly Turn[] = [
     expect: { "contacts nobody": (now) => !asksPartner(now), "says only levels are shared": ({ reply }) => /level/i.test(reply) },
   },
 ];
+
+export const NEW_YORK_TURNS: readonly Turn[] = [round("Find out what fits this week.", 3)];
