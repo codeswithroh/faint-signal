@@ -20,11 +20,13 @@ const PROGRESS: Partial<Record<Ask["status"], { icon: typeof DotsThreeIcon; text
 const HEADER = 84;
 const SIDE = 384;
 const NARROW = 760;
+const NARROW_HEADER = 164;
 
 const clear = (x: number, y: number, card: HTMLElement): string => {
   const half = card.offsetWidth / 2;
-  const left = innerWidth > NARROW ? SIDE : 8;
-  return `translate3d(${Math.min(Math.max(x, left + half), innerWidth - 8 - half).toFixed(1)}px, ${Math.max(y, HEADER + card.offsetHeight).toFixed(1)}px, 0)`;
+  const narrow = innerWidth <= NARROW;
+  const left = narrow ? 8 : SIDE;
+  return `translate3d(${Math.min(Math.max(x, left + half), innerWidth - 8 - half).toFixed(1)}px, ${Math.max(y, (narrow ? NARROW_HEADER : HEADER) + card.offsetHeight).toFixed(1)}px, 0)`;
 };
 
 const Pin = ({ desk, partner }: { desk: Desk; partner: PartnerId }) => {

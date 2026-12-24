@@ -12,12 +12,13 @@ import { TownLab } from "./town-lab.tsx";
 import { TrustChart } from "./trust-chart.tsx";
 import "./evidence.css";
 
+const NIGHT = { ...SHOTS.night, balloon: [25, 42, -10] as const };
 const REPOSITORY = "https://github.com/codeswithroh/faint-signal";
 
 const EvidencePage = () => {
   const town = useTown();
   useSmoothScroll();
-  useEffect(() => town?.stage.aim(SHOTS.night, 0.04), [town]);
+  useEffect(() => town?.stage.aim(NIGHT, 0.04), [town]);
   return (
     <div className="evidence">
       <header className="evidence-top">

@@ -7,6 +7,7 @@
 .finding-card.seen { translate: 0; opacity: 1; }
 .finding-card.wide { grid-column: 1 / -1; }
 .finding-card figcaption { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+.finding-card .round { flex: none; }
 .finding-card h2 { font-size: clamp(30px, 3vw, 44px); max-width: 17em; }
 .finding-card > p { max-width: 70ch; min-height: 3em; }
 .finding-card svg text { font: 500 12px var(--sans); fill: var(--soft); }

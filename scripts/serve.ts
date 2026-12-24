@@ -13,10 +13,12 @@ const TYPES: Record<string, string> = {
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png",
 };
 
+const PAGES: ReadonlySet<string> = new Set(["/desk", "/evidence", "/kit"]);
+
 type Handler = (request: IncomingMessage, response: ServerResponse) => Promise<void>;
 
 const findFile = async (folder: string, path: string): Promise<string | null> => {
-  for (const name of [path, join(path, "index.html"), `${path}.html`]) {
+  for (const name of [path, join(path, "index.html"), ...(PAGES.has(path) ? ["index.html"] : [])]) {
     const file = join(folder, name);
     if ((await stat(file).catch(() => null))?.isFile()) return file;
   }

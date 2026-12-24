@@ -69,10 +69,10 @@
 .tray { position: absolute; z-index: 6; pointer-events: auto; bottom: 22px; left: calc(clamp(14px, 2.4vw, 34px) + 350px); right: clamp(14px, 2.4vw, 34px); display: grid; grid-template-columns: 1fr 210px; gap: 16px; background: var(--paper); border: var(--rule); border-radius: 16px; box-shadow: var(--drop); padding: 12px; animation: rise 0.9s 0.15s var(--out) both; }
 @keyframes rise { from { translate: 0 130%; } }
 .tray ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.ticket { border: var(--rule); border-radius: 10px; background: var(--white); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 124px; transition: background 0.3s, translate 0.4s var(--out); }
+.ticket { border: var(--rule); border-radius: 10px; background: var(--white); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; container-type: inline-size; min-height: 124px; transition: background 0.3s, translate 0.4s var(--out); }
 .ticket[data-on="false"] { background: none; border-style: dashed; }
 .tray[data-busy="true"] .ticket[data-on="true"] { translate: 0 -8px; background: var(--pale); pointer-events: none; }
-.ticket p { display: flex; gap: 6px; align-items: center; font-size: 12.5px; letter-spacing: -0.01em; font-weight: 600; white-space: nowrap; margin-right: -8px; }
+.ticket p { display: flex; gap: 6px; align-items: center; font-size: clamp(9.5px, 7.8cqi, 12.5px); letter-spacing: -0.01em; font-weight: 600; white-space: nowrap; margin-right: -8px; }
 .ticket p svg { flex: none; }
 .ticket-text { font: 500 21px/1.05 var(--serif); text-align: left; animation: slip 0.4s var(--out); }
 .ticket-text:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
@@ -95,8 +95,8 @@
   .desk { position: relative; min-height: 100vh; padding: 70px 12px 24px; display: grid; gap: 14px; align-content: start; }
   .desk-side { display: contents; }
   .cases, .panel, .tray { position: relative; inset: auto; width: auto; max-height: none; }
-  .pins { position: relative; inset: auto; height: 46vh; order: 1; overflow: visible; }
-  .pin { top: calc(-1 * var(--pins-top, 0px)); }
+  .pins { position: fixed; }
+  .cases { margin-bottom: 40vh; }
   .tray { order: 2; grid-template-columns: 1fr; }
   .tray ul { grid-template-columns: 1fr 1fr; }
   .finding { order: 3; }

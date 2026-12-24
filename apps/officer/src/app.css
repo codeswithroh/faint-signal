@@ -11,8 +11,13 @@
 .bar nav { display: flex; gap: 4px; padding: 4px; border: var(--rule); border-radius: 999px; background: var(--white); }
 .bar nav a { padding: 8px 15px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; line-height: 20px; transition: background 0.2s; display: flex; gap: 7px; align-items: center; }
 .bar nav a:hover { background: var(--sand); }
+.bar .ask { gap: 7px; }
+.bar .ask .wide { margin-left: -3px; }
 .bar nav a[aria-current] { background: var(--ink); color: var(--white); }
 @media (max-width: 760px) {
+  .bar .ask .wide { display: none; }
+  .bar .home { margin-right: 0; }
+  .bar nav { margin-right: auto; }
   .bar { gap: 8px; padding: 10px 12px; }
   .bar .home .word { display: none; }
   .bar .home { padding: 6px; }

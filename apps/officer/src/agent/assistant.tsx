@@ -33,6 +33,8 @@ export const useAssistant = (): Assistant => {
   return assistant;
 };
 
+const SETTINGS = "#agent-app [data-ns-slot='settings'] details";
+
 const roundKey = (): string => `${caseFile.snapshot().drill.id}:${caseFile.currentRound?.number ?? 0}`;
 
 export const AssistantProvider = ({ children }: { children: ReactNode }) => {
@@ -55,6 +57,7 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const watch = useCallback((event: TraceEvent) => {
+    if (event.phase === "start" && !event.peerOrigin) document.querySelectorAll<HTMLDetailsElement>(SETTINGS).forEach((box) => { box.open = false; });
     const partner = event.peerOrigin ? partnerAt(event.peerOrigin)?.id : undefined;
     if (!partner || event.kind !== "remote_call" || event.phase === "update") return;
     const travel = (way: "out" | "back"): void => void townNow.current?.mail.send(partner as PartnerId, way);

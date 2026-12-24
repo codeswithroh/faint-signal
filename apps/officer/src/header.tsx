@@ -20,7 +20,7 @@ export const Header = ({ view }: { view: View }) => {
           <ViewLink key={to} to={to} aria-current={view === to ? "page" : undefined}><LinkIcon size={18} weight="bold" /><span>{label}</span></ViewLink>
         ))}
       </nav>
-      <button type="button" className="pill small" aria-expanded={open} aria-controls="assistant" onClick={toggle}><ChatCircleTextIcon size={18} weight="bold" /> Ask the investigator</button>
+      <button type="button" className="pill small ask" aria-expanded={open} aria-controls="assistant" onClick={toggle}><ChatCircleTextIcon size={18} weight="bold" /> Ask<span className="wide"> the investigator</span></button>
     </header>
   );
 };

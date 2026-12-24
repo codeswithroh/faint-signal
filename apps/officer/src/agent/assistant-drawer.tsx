@@ -31,7 +31,7 @@ const ConsentCard = () => {
       <div className="consent-actions">
         <button type="button" data-d="allow" className="pill small" onClick={() => answer("allow")}><CheckIcon size={16} weight="bold" /> Allow</button>
         {question && planned > 1 && (
-          <button type="button" data-d="round" className="pill small quiet" data-hint="Allows the other planned questions in this round too" onClick={() => { allowRound(); answer("allow"); }}><ChecksIcon size={16} weight="bold" /> All {planned}</button>
+          <button type="button" data-d="round" className="pill small quiet" data-hint="Allows the other planned questions in this round too" onClick={() => { allowRound(); answer("allow"); }}><ChecksIcon size={16} weight="bold" /> Allow all {planned}</button>
         )}
         <button type="button" data-d="always" className="pill small quiet" data-hint={`Stops asking about ${item.peerLabel} until you reload`} onClick={() => answer("always")}>Always</button>
         <button type="button" data-d="decline" className="pill small quiet" onClick={() => answer("decline")}><HandPalmIcon size={16} weight="bold" /> Decline</button>
