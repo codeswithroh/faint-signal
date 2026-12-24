@@ -1,0 +1,6 @@
+<body style="margin:0"><canvas id="c" style="width:100vw;height:100vh;display:block"></canvas>
+<script type="module">
+import { Stage } from "/src/scene/stage.ts";
+window.shoot = (shot) => { window.s ??= new Stage(document.getElementById("c"), shot, true); s.aim(shot); s.draw(1000); s.draw(2000); };
+window.ready = 1;
+</script></body>

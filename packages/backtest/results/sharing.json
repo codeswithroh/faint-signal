@@ -1,0 +1,62 @@
+[
+ {
+  "view": "water",
+  "label": "The water alone, with its own full numbers",
+  "accuracy": {
+   "rate": 0.4243,
+   "low": 0.4119,
+   "high": 0.4369,
+   "runs": 6000
+  }
+ },
+ {
+  "view": "pharmacy",
+  "label": "The pharmacy alone, with its own full numbers",
+  "accuracy": {
+   "rate": 0.4175,
+   "low": 0.4051,
+   "high": 0.43,
+   "runs": 6000
+  }
+ },
+ {
+  "view": "school",
+  "label": "The school alone, with its own full numbers",
+  "accuracy": {
+   "rate": 0.4548,
+   "low": 0.4423,
+   "high": 0.4675,
+   "runs": 6000
+  }
+ },
+ {
+  "view": "clinic",
+  "label": "The clinic alone, with its own full numbers",
+  "accuracy": {
+   "rate": 0.6265,
+   "low": 0.6142,
+   "high": 0.6387,
+   "runs": 6000
+  }
+ },
+ {
+  "view": "levels",
+  "label": "All four, sharing only levels",
+  "accuracy": {
+   "rate": 0.7857,
+   "low": 0.7751,
+   "high": 0.7959,
+   "runs": 6000
+  }
+ },
+ {
+  "view": "full",
+  "label": "All four, sharing full numbers",
+  "accuracy": {
+   "rate": 0.7962,
+   "low": 0.7858,
+   "high": 0.8062,
+   "runs": 6000
+  }
+ }
+]

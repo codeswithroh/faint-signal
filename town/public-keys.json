@@ -1,0 +1,26 @@
+{
+  "water": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "yoGgn76sFnun3usq4Hgi9_n2ocASpjk3liCguhCkfZs",
+    "y": "fBBticWFfr1vtHCqyhoxfHR_NuEDKV5An7yKgcggIWo"
+  },
+  "pharmacy": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "L-cLUrag5vYuMQ5YS2Zn99Qnp7JhFq-KMHJarZrq5lo",
+    "y": "ffDDsuWQPovCbn5KbYLt0ImdbDGV6Qk37QAXEQJxJkQ"
+  },
+  "school": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "Cyyy4yvr43IFS3CedHMbYnvHMTIwNC6-idHlovi3-oM",
+    "y": "6s-IL4m3hZXlSKFQ8QttzstUQfFS2np8fgKyRNcHdJE"
+  },
+  "clinic": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "3Byt6dnDvnikbQhwrYLu2jtBAm4EHnRNfunX0dbJwX0",
+    "y": "wGvy71TLWMotRAMANOhQW4IfCYBriIC0tvm_HIyGILg"
+  }
+}

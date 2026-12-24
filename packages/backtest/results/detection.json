@@ -1,0 +1,233 @@
+[
+ {
+  "world": "Quiet week-to-week noise",
+  "rows": [
+   {
+    "method": "single",
+    "label": "Best single organisation",
+    "shares": "nothing",
+    "falseAlarms": {
+     "rate": 0.05,
+     "low": 0.0413,
+     "high": 0.0604,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.919,
+     "low": 0.9062,
+     "high": 0.9302,
+     "runs": 2000
+    },
+    "medianDays": 2
+   },
+   {
+    "method": "pooled",
+    "label": "All records pooled, summed",
+    "shares": "every daily count",
+    "falseAlarms": {
+     "rate": 0.058,
+     "low": 0.0486,
+     "high": 0.0691,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.9115,
+     "low": 0.8983,
+     "high": 0.9232,
+     "runs": 2000
+    },
+    "medianDays": 4
+   },
+   {
+    "method": "capped",
+    "label": "All records pooled, outliers capped",
+    "shares": "every daily count",
+    "falseAlarms": {
+     "rate": 0.0615,
+     "low": 0.0518,
+     "high": 0.0729,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.7985,
+     "low": 0.7804,
+     "high": 0.8155,
+     "runs": 2000
+    },
+    "medianDays": 7
+   },
+   {
+    "method": "levels",
+    "label": "Levels 0 to 3 only",
+    "shares": "one level per question",
+    "falseAlarms": {
+     "rate": 0.054,
+     "low": 0.0449,
+     "high": 0.0648,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.7865,
+     "low": 0.768,
+     "high": 0.8039,
+     "runs": 2000
+    },
+    "medianDays": 7
+   }
+  ]
+ },
+ {
+  "world": "Everyday local spikes",
+  "rows": [
+   {
+    "method": "single",
+    "label": "Best single organisation",
+    "shares": "nothing",
+    "falseAlarms": {
+     "rate": 0.062,
+     "low": 0.0522,
+     "high": 0.0734,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.8535,
+     "low": 0.8373,
+     "high": 0.8683,
+     "runs": 2000
+    },
+    "medianDays": 3
+   },
+   {
+    "method": "pooled",
+    "label": "All records pooled, summed",
+    "shares": "every daily count",
+    "falseAlarms": {
+     "rate": 0.0475,
+     "low": 0.039,
+     "high": 0.0577,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.7975,
+     "low": 0.7793,
+     "high": 0.8145,
+     "runs": 2000
+    },
+    "medianDays": 5
+   },
+   {
+    "method": "capped",
+    "label": "All records pooled, outliers capped",
+    "shares": "every daily count",
+    "falseAlarms": {
+     "rate": 0.05,
+     "low": 0.0413,
+     "high": 0.0604,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.672,
+     "low": 0.6511,
+     "high": 0.6922,
+     "runs": 2000
+    },
+    "medianDays": 8
+   },
+   {
+    "method": "levels",
+    "label": "Levels 0 to 3 only",
+    "shares": "one level per question",
+    "falseAlarms": {
+     "rate": 0.0545,
+     "low": 0.0454,
+     "high": 0.0653,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.6545,
+     "low": 0.6334,
+     "high": 0.675,
+     "runs": 2000
+    },
+    "medianDays": 8
+   }
+  ]
+ },
+ {
+  "world": "Frequent local spikes",
+  "rows": [
+   {
+    "method": "single",
+    "label": "Best single organisation",
+    "shares": "nothing",
+    "falseAlarms": {
+     "rate": 0.048,
+     "low": 0.0395,
+     "high": 0.0583,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.4375,
+     "low": 0.4159,
+     "high": 0.4593,
+     "runs": 2000
+    },
+    "medianDays": null
+   },
+   {
+    "method": "pooled",
+    "label": "All records pooled, summed",
+    "shares": "every daily count",
+    "falseAlarms": {
+     "rate": 0.05,
+     "low": 0.0413,
+     "high": 0.0604,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.0705,
+     "low": 0.0601,
+     "high": 0.0826,
+     "runs": 2000
+    },
+    "medianDays": null
+   },
+   {
+    "method": "capped",
+    "label": "All records pooled, outliers capped",
+    "shares": "every daily count",
+    "falseAlarms": {
+     "rate": 0.0465,
+     "low": 0.0381,
+     "high": 0.0566,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.096,
+     "low": 0.0839,
+     "high": 0.1097,
+     "runs": 2000
+    },
+    "medianDays": null
+   },
+   {
+    "method": "levels",
+    "label": "Levels 0 to 3 only",
+    "shares": "one level per question",
+    "falseAlarms": {
+     "rate": 0.043,
+     "low": 0.035,
+     "high": 0.0528,
+     "runs": 2000
+    },
+    "withinTen": {
+     "rate": 0.078,
+     "low": 0.067,
+     "high": 0.0906,
+     "runs": 2000
+    },
+    "medianDays": null
+   }
+  ]
+ }
+]

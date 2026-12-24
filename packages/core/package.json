@@ -1,0 +1,11 @@
+{
+  "name": "@faint-signal/core",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tables.json": "./src/tables.json",
+    "./drill-truth": "./src/drill-truth.ts"
+  }
+}

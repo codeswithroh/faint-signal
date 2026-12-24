@@ -1,0 +1,27 @@
+{
+  "name": "Tarrow",
+  "simulated": true,
+  "officer": { "live": "https://faint-signal.vercel.app", "local": "http://localhost:4300" },
+  "partners": {
+    "water": {
+      "site": "tarrow-water", "network": "tarrow_water_desk", "name": "Tarrow Water", "kind": "Water utility",
+      "live": "https://tarrow-water.vercel.app", "local": "http://localhost:4301",
+      "owns": "treatment readings and works logs", "accent": "#2f7f8f"
+    },
+    "pharmacy": {
+      "site": "tarrow-pharmacy", "network": "quay_street_pharmacy_desk", "name": "Quay Street Pharmacy", "kind": "Pharmacy group",
+      "live": "https://tarrow-pharmacy.vercel.app", "local": "http://localhost:4302",
+      "owns": "daily sales from six shops", "accent": "#c8553d"
+    },
+    "school": {
+      "site": "tarrow-schools", "network": "tarrow_schools_desk", "name": "Tarrow Schools", "kind": "School district",
+      "live": "https://tarrow-schools.vercel.app", "local": "http://localhost:4303",
+      "owns": "attendance registers from nine schools", "accent": "#b8862d"
+    },
+    "clinic": {
+      "site": "tarrow-clinic", "network": "riverside_clinic_desk", "name": "Riverside Clinic", "kind": "Community clinic",
+      "live": "https://tarrow-clinic.vercel.app", "local": "http://localhost:4304",
+      "owns": "visit notes and triage reasons", "accent": "#5b7a4b"
+    }
+  }
+}

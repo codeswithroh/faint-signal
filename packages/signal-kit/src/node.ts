@@ -1,0 +1,65 @@
+import { execFile } from "node:child_process";
+import { cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { build } from "esbuild";
+import type { SiteFiles } from "./files.ts";
+import { publicFiles } from "./files.ts";
+import type { PartnerFile } from "./partner.ts";
+
+export { createHandler } from "./handler.ts";
+
+const run = promisify(execFile);
+const KIT = fileURLToPath(new URL("../", import.meta.url));
+const SPONSOR = fileURLToPath(new URL("../../../vendor/agentify-website/", import.meta.url));
+
+export const writeFiles = async (folder: string, files: SiteFiles): Promise<void> => {
+  for (const [name, text] of Object.entries(files)) {
+    const path = join(folder, name);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, text);
+  }
+};
+
+export const bundle = (entries: Record<string, string>, outdir: string, platform: "browser" | "node" = "browser") =>
+  build({
+    entryPoints: entries,
+    outdir,
+    bundle: true,
+    format: "esm",
+    target: platform === "node" ? "node22" : "es2022",
+    platform,
+    minify: platform === "browser",
+    legalComments: "none",
+    outExtension: { ".js": platform === "node" ? ".mjs" : ".js" },
+    external: ["*.woff2"],
+  });
+
+export const buildNetwork = async (folder: string, network: string): Promise<void> => {
+  const script = join(SPONSOR, "scripts/build_network.mjs");
+  const { stdout } = await run("node", [script, join(folder, `${network}.hocon`), "--manifest", join(folder, "agent-manifest.json")]).catch(
+    (error: { stdout?: string; stderr?: string }) => {
+      throw new Error(`The network did not build.\n${error.stdout ?? ""}${error.stderr ?? ""}`);
+    },
+  );
+  const warnings = stdout.split("\n").filter((line) => /warn/i.test(line));
+  if (warnings.length) console.warn(`${network}:\n${warnings.join("\n")}`);
+};
+
+export const copyRuntime = (folder: string): Promise<void> => cp(join(SPONSOR, "runtime"), join(folder, "runtime"), { recursive: true });
+
+export const buildPublicFolder = async (partner: PartnerFile, folder: string): Promise<void> => {
+  await rm(folder, { recursive: true, force: true });
+  await mkdir(folder, { recursive: true });
+  const site = (name: string): string => join(KIT, "site", name);
+  await Promise.all([
+    copyRuntime(folder),
+    cp(site("static"), folder, { recursive: true }),
+    writeFiles(folder, publicFiles(partner)),
+    bundle({ site: site("site.ts"), "site-actions": site("site-actions.ts"), "bridge/bridge-actions": site("bridge-actions.ts") }, folder),
+  ]);
+  await buildNetwork(folder, partner.network);
+};
+
+export const buildHandler = (outdir: string, name: string): Promise<unknown> => bundle({ [name]: join(KIT, "site/handler.ts") }, outdir, "node");
