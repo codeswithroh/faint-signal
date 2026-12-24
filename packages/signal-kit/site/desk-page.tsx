@@ -1,6 +1,6 @@
 import { PARTNER_ICON } from "@faint-signal/look/partner-look";
 import { ArrowUpRightIcon, ChatCircleTextIcon } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useKeptOpen } from "@faint-signal/look/use-kept-open";
 import type { PartnerFile } from "../src/partner.ts";
 import { DeskDrawer } from "./desk-drawer.tsx";
 import { QuestionBoard } from "./question-board.tsx";
@@ -8,7 +8,7 @@ import { WhatLeft } from "./what-left.tsx";
 import { useDeskAnswers } from "./use-desk-answers.ts";
 
 export const Desk = ({ partner }: { partner: PartnerFile }) => {
-  const [talking, setTalking] = useState(false);
+  const [talking, setTalking] = useKeptOpen();
   const desk = useDeskAnswers(partner);
   const DeskIcon = PARTNER_ICON[partner.partner];
   return (
@@ -16,7 +16,7 @@ export const Desk = ({ partner }: { partner: PartnerFile }) => {
       <header className="site-top">
         <span className="site-name"><i><DeskIcon size={20} weight="fill" /></i>{partner.name}</span>
         {partner.simulated && <span className="simulated" data-hint="This organisation and its records are made up for the Faint Signal demonstration" data-hint-side="below">Simulated organisation</span>}
-        <button type="button" className="pill" aria-expanded={talking} aria-controls="assistant" onClick={() => setTalking(!talking)}><ChatCircleTextIcon size={19} weight="bold" /> Ask the desk</button>
+        <button type="button" className="pill" aria-expanded={talking} aria-controls="assistant" onClick={() => setTalking(true)}><ChatCircleTextIcon size={19} weight="bold" /> Ask the desk</button>
       </header>
       <main>
         <section className="site-hero">

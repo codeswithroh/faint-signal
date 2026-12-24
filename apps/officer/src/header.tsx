@@ -11,7 +11,7 @@ const LINKS = [
 ] as const;
 
 export const Header = ({ view }: { view: View }) => {
-  const { toggle, open } = useAssistant();
+  const { show, open } = useAssistant();
   return (
     <header className="bar">
       <ViewLink to="story" className="home" aria-label="Faint Signal, home"><span className="wordmark"><Balloon size={32} /> <span className="word">Faint Signal</span></span></ViewLink>
@@ -20,7 +20,7 @@ export const Header = ({ view }: { view: View }) => {
           <ViewLink key={to} to={to} aria-current={view === to ? "page" : undefined}><LinkIcon size={18} weight="bold" /><span>{label}</span></ViewLink>
         ))}
       </nav>
-      <button type="button" className="pill small ask" aria-expanded={open} aria-controls="assistant" onClick={toggle}><ChatCircleTextIcon size={18} weight="bold" /> Ask<span className="wide"> the investigator</span></button>
+      <button type="button" className="pill small ask" aria-expanded={open} aria-controls="assistant" onClick={show}><ChatCircleTextIcon size={18} weight="bold" /> Ask<span className="wide"> the investigator</span></button>
     </header>
   );
 };

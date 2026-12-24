@@ -41,14 +41,14 @@ const ConsentCard = () => {
 };
 
 export const AssistantDrawer = () => {
-  const { open, toggle, mount, state } = useAssistant();
+  const { open, close, mount, state } = useAssistant();
   useEffect(mount, [mount]);
   return (
     <>
       <aside id="assistant" className="drawer" data-open={open} inert={!open} aria-label="The investigator">
         <header className="drawer-top">
           <h2>The investigator</h2>
-          <button type="button" className="round" aria-label="Close" onClick={toggle}><XIcon size={18} weight="bold" /></button>
+          <button type="button" className="round" aria-label="Close" onClick={close}><XIcon size={18} weight="bold" /></button>
         </header>
         {state === "waking" && <p className="drawer-note"><ArrowsClockwiseIcon size={18} className="spin" /> Loading the agents</p>}
         {state === "broken" && <p className="drawer-note"><WarningIcon size={18} /> The investigator could not load. You can still ask by hand on the desk.</p>}

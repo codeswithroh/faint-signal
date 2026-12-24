@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "exports": { "./look.css": "./src/look.css", "./dial": "./src/dial.tsx", "./partner-look": "./src/partner-look.ts" },
+  "exports": {
+    "./look.css": "./src/look.css",
+    "./dial": "./src/dial.tsx",
+    "./partner-look": "./src/partner-look.ts",
+    "./use-kept-open": "./src/use-kept-open.ts"
+  },
   "dependencies": {
     "@faint-signal/core": "*",
     "@fontsource-variable/libre-caslon-condensed": "^5.3.2",

@@ -1,3 +1,4 @@
+import { useKeptOpen } from "@faint-signal/look/use-kept-open";
 import type { PartnerId } from "@faint-signal/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -15,7 +16,7 @@ interface Waiting<Item, Answer> {
 
 interface Assistant {
   open: boolean;
-  toggle: () => void;
+  close: () => void;
   show: () => void;
   mount: () => void;
   state: "sleeping" | "waking" | "ready" | "broken";
@@ -38,7 +39,7 @@ const SETTINGS = "#agent-app [data-ns-slot='settings'] details";
 const roundKey = (): string => `${caseFile.snapshot().drill.id}:${caseFile.currentRound?.number ?? 0}`;
 
 export const AssistantProvider = ({ children }: { children: ReactNode }) => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useKeptOpen();
   const [state, setState] = useState<Assistant["state"]>("sleeping");
   const [consent, setConsent] = useState<Assistant["consent"]>(null);
   const [confirm, setConfirm] = useState<Assistant["confirm"]>(null);
@@ -104,8 +105,8 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const value = useMemo<Assistant>(
-    () => ({ open, toggle: () => setOpen((now) => !now), show: () => setOpen(true), mount, state, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
-    [open, mount, state, consent, confirm, allowRound],
+    () => ({ open, close: () => setOpen(false), show: () => setOpen(true), mount, state, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
+    [open, setOpen, mount, state, consent, confirm, allowRound],
   );
   return <AssistantContext value={value}>{children}</AssistantContext>;
 };
