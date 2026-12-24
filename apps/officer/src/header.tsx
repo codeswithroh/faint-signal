@@ -1,4 +1,4 @@
-import { ChartBarHorizontalIcon, ChatCircleTextIcon, PlugsConnectedIcon, SealQuestionIcon } from "@phosphor-icons/react";
+import { ChartBarHorizontalIcon, ChatCircleTextIcon, LockKeyIcon, PlugsConnectedIcon, SealQuestionIcon } from "@phosphor-icons/react";
 import { useAssistant } from "./agent/assistant.tsx";
 import type { View } from "./route.ts";
 import { Lockup, Mark } from "./ui/logo.tsx";
@@ -7,6 +7,7 @@ import { ViewLink } from "./ui/link.tsx";
 const LINKS = [
   { to: "desk", label: "The desk", icon: SealQuestionIcon },
   { to: "evidence", label: "Evidence", icon: ChartBarHorizontalIcon },
+  { to: "break-in", label: "Break in", icon: LockKeyIcon },
   { to: "kit", label: "Add a partner", icon: PlugsConnectedIcon },
 ] as const;
 

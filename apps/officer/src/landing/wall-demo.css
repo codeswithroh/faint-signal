@@ -21,7 +21,6 @@
 .outside figcaption { align-self: flex-start; margin-bottom: auto; }
 .outside output { display: grid; animation: stampin 0.45s var(--out); margin-bottom: auto; }
 .outside output strong { font: 500 40px/1 var(--serif); }
-@keyframes stampin { from { scale: 1.35; opacity: 0; rotate: -4deg; } }
 @media (max-width: 760px) {
   .wall-stage { grid-template-columns: 1fr; }
   .bricks { height: 26px; background: linear-gradient(90deg, var(--ink) 1.5px, transparent 1.5px) 0 0 / 40px 100%, var(--peach); }

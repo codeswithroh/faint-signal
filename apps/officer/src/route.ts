@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from "react";
 
-export const VIEWS = ["story", "desk", "evidence", "kit"] as const;
+export const VIEWS = ["story", "desk", "evidence", "break-in", "kit"] as const;
 export type View = (typeof VIEWS)[number];
 
-const PATHS: Record<View, string> = { story: "/", desk: "/desk", evidence: "/evidence", kit: "/kit" };
-const TITLES: Record<View, string> = { story: "Faint Signal", desk: "The desk · Faint Signal", evidence: "Evidence · Faint Signal", kit: "Add a partner · Faint Signal" };
+const PATHS: Record<View, string> = { story: "/", desk: "/desk", evidence: "/evidence", "break-in": "/break-in", kit: "/kit" };
+const TITLES: Record<View, string> = { story: "Faint Signal", desk: "The desk · Faint Signal", evidence: "Evidence · Faint Signal", "break-in": "Break in · Faint Signal", kit: "Add a partner · Faint Signal" };
 const listeners = new Set<() => void>();
 
 const current = (): View => VIEWS.find((view) => PATHS[view] === location.pathname.replace(/(.)\/$/, "$1")) ?? "story";

@@ -7,6 +7,7 @@ import { useSmoothScroll } from "../ui/use-smooth-scroll.ts";
 import { AlarmChart } from "./alarm-chart.tsx";
 import { FaultChart } from "./fault-chart.tsx";
 import { MissChart } from "./miss-chart.tsx";
+import { Need } from "./need.tsx";
 import { OrderChart } from "./order-chart.tsx";
 import { RealCity } from "./real-city.tsx";
 import { Sources } from "./sources.tsx";
@@ -36,6 +37,7 @@ const EvidencePage = () => {
         <FaultChart />
         <AlarmChart />
       </div>
+      <Need />
       <section className="evidence-end">
         <Title>What real outbreaks say.</Title>
         <Sources />

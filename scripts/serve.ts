@@ -14,7 +14,7 @@ const TYPES: Record<string, string> = {
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png",
 };
 
-const PAGES: ReadonlySet<string> = new Set(["/desk", "/evidence", "/kit"]);
+const PAGES: ReadonlySet<string> = new Set(["/desk", "/evidence", "/break-in", "/kit"]);
 
 type Handler = (request: IncomingMessage, response: ServerResponse) => Promise<void>;
 

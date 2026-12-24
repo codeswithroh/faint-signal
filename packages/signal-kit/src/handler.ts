@@ -54,7 +54,7 @@ export const createHandler = (root: string, privateKey: KeyReader = fromSecret) 
   const desk = openDesk(root, privateKey);
   return async (request: Request, response: ServerResponse): Promise<void> => {
     const send = ({ status, body }: DeskReply): void => {
-      response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+      response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" });
       response.end(JSON.stringify(body));
     };
     if (request.method !== "POST") return send({ status: 405, body: { ok: false, reason: "Send the question with POST." } });

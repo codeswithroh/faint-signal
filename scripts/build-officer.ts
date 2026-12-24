@@ -29,7 +29,7 @@ if (place === "live") {
     bundle({ index: join(ROOT, "scripts/officer-mcp.ts") }, join(output, "functions/api/mcp.func"), "node"),
     writeFiles(output, {
       "functions/api/mcp.func/.vc-config.json": FUNCTION_CONFIG,
-      "config.json": JSON.stringify({ version: 3, routes: [...buildOutputRoutes(), { src: "^/(desk|evidence|kit)/?$", dest: "/index.html" }] }),
+      "config.json": JSON.stringify({ version: 3, routes: [...buildOutputRoutes(), { src: "^/(desk|evidence|break-in|kit)/?$", dest: "/index.html" }] }),
     }),
   ]);
 }

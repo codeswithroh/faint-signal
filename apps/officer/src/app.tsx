@@ -13,6 +13,7 @@ const VIEWS: Record<View, ReturnType<typeof lazy>> = {
   story: lazy(() => import("./landing/story.tsx")),
   desk: lazy(() => import("./desk/desk.tsx")),
   evidence: lazy(() => import("./evidence/evidence.tsx")),
+  "break-in": lazy(() => import("./break-in/break-in.tsx")),
   kit: lazy(() => import("./kit/kit.tsx")),
 };
 

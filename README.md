@@ -86,6 +86,8 @@ There are twelve questions in all, and [docs/method.md](docs/method.md) lists ea
 
 ## What leaves the building
 
+Don't take this on trust. The [Break in page](https://faint-signal.vercel.app/break-in) sends real requests to the four live sites. Ask in your own words, ask 25 times, change a signed answer or forge one, and read every reply as it came back.
+
 This is the whole receipt a partner sends, with the signature shortened:
 
 ```json
@@ -184,6 +186,8 @@ docs                  the method and the kit guide
 ```
 
 ## Limits
+
+The barrier this works around is [documented](https://faint-signal.vercel.app/evidence). The demand for this tool is not: no health department has used it or asked for it.
 
 - Every outbreak we tested on was simulated, including those placed in real New York records. Nobody has tried this with real organisations.
 - A level still says something. Repeated questions over many weeks reveal a trend, so a real partner should limit how often it answers.

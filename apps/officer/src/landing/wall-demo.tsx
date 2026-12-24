@@ -1,8 +1,9 @@
 import { countScore, levelOf, meaningOf } from "@faint-signal/core";
-import { HandGrabbingIcon } from "@phosphor-icons/react";
+import { HandGrabbingIcon, LockKeyIcon } from "@phosphor-icons/react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { useMemo, useState } from "react";
 import { Dial } from "@faint-signal/look/dial";
+import { ViewLink } from "../ui/link.tsx";
 import { Title } from "./reveal.tsx";
 import "./wall-demo.css";
 
@@ -63,6 +64,7 @@ export const WallDemo = () => {
         </figure>
       </div>
       <p>The pharmacy compares this week with its own last eight weeks and shares the result as 0, 1, 2 or 3. The window and the zones are fixed, so nobody can ask narrower questions until one customer shows.</p>
+      <ViewLink to="break-in" className="pill"><LockKeyIcon size={18} weight="fill" /> Try to break in</ViewLink>
     </div>
   );
 };

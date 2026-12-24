@@ -10,3 +10,4 @@
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes slip { from { translate: 0 40px; opacity: 0; } }
+@keyframes stampin { from { scale: 1.35; opacity: 0; rotate: -4deg; } }

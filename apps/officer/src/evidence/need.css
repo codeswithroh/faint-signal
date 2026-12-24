@@ -1,0 +1,5 @@
+.need ul { width: 100%; border-top: var(--rule); }
+.need li { display: grid; grid-template-columns: 240px 1fr 230px; gap: 12px 30px; align-items: baseline; padding: 18px 0; border-bottom: var(--rule); }
+.need strong { font: 500 38px/1 var(--serif); }
+.need a { font-size: 14px; }
+@media (max-width: 900px) { .need li { grid-template-columns: 1fr; } }
