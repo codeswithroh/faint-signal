@@ -5,6 +5,7 @@
   "type": "module",
   "license": "MIT",
   "dependencies": {
-    "playwright-core": "^1.57.0"
+    "playwright-core": "^1.57.0",
+    "@modelcontextprotocol/client": "^2.6.0"
   }
 }
