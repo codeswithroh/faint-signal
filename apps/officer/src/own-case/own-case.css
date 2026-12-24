@@ -1,4 +1,4 @@
-.own-case { left: calc(clamp(14px, 2.4vw, 34px) + 350px); top: 76px; width: min(560px, calc(100vw - 412px)); max-height: calc(100vh - 98px); overflow: auto; scrollbar-width: thin; z-index: 8; display: grid; gap: 16px; animation: slip 0.5s var(--out); }
+.panel.own-case { left: calc(clamp(14px, 2.4vw, 34px) + 350px); top: 76px; width: min(560px, calc(100vw - 412px)); max-height: calc(100vh - 98px); overflow: auto; scrollbar-width: thin; z-index: 8; display: grid; gap: 16px; animation: slip 0.5s var(--out); }
 .own-case header { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
 .own-case h2 { font-size: 34px; }
 .own-case h3 { font-size: 25px; }
@@ -26,7 +26,7 @@
 .week-strip [data-level="3"] { height: 100%; background: var(--red); }
 .week-strip [data-on="true"] { background: var(--ink); height: 100%; outline: 1.5px solid var(--ink); }
 .week-strip input { width: calc(100% + 16px); margin: 6px -8px 0; accent-color: var(--ink); display: block; }
-@media (max-width: 1100px) and (min-width: 761px) { .own-case { width: calc(100vw - 400px); } }
+@media (max-width: 1100px) and (min-width: 761px) { .panel.own-case { width: calc(100vw - 400px); } }
 @media (max-width: 760px) {
   .panel.own-case { position: fixed; inset: 62px 10px 10px; max-height: none; z-index: 22; align-content: start; }
   .slot { grid-template-columns: minmax(0, 1fr) 42px; }
