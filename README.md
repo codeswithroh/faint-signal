@@ -115,6 +115,8 @@ We hid a cause in 6,000 simulated towns and asked for it back.
 | **All four, sharing only levels** | **79%** |
 | All four, sharing every number | 80% |
 
+Then we laid the same outbreaks over four years of real New York City records. Four organisations sharing levels still found 75%, against 63% for the best one alone.
+
 Sharing levels costs about one point against sharing everything. Three planned questions do as well as seven random ones, and when the desk calls a case settled it is right 87% of the time.
 
 Some things did not work. Levels do **not** raise the alarm sooner than a single organisation watching its own numbers, so we don't claim they do. Illness spreading from person to person is the weak spot: 19% of those cases are called coincidence. The full results are in [docs/method.md](docs/method.md) and on [the evidence page](https://faint-signal.vercel.app/evidence).
@@ -171,7 +173,7 @@ docs                  the method and the kit guide
 
 ## Limits
 
-- All results come from simulated towns. Nobody has tried this with real organisations.
+- Every outbreak we tested on was simulated, including those placed in real New York records. Nobody has tried this with real organisations.
 - A level still says something. Repeated questions over many weeks reveal a trend, so a real partner should limit how often it answers.
 - The signature proves who sent a level. It can't prove their records are right.
 - One server could call four APIs and get the same levels. The difference here is that no operator holds the combined picture, and anyone can read the rules each partner follows.

@@ -1,5 +1,5 @@
 import { CAUSES, HOME_WORLD, PARTNERS, QUESTIONS, Random, STATES, scoreQuestion, simulateTown, toLevel } from "@faint-signal/core";
-import type { Cause, World } from "@faint-signal/core";
+import type { Background, Cause, World } from "@faint-signal/core";
 import { quantile, wilson } from "./statistics.ts";
 import type { Rate } from "./statistics.ts";
 
@@ -14,8 +14,8 @@ interface Labelled {
   scores: Scores;
 }
 
-const drawScores = (rng: Random, stateIndex: number, world: World): Labelled => {
-  const town = simulateTown(rng, { state: STATES[stateIndex], world });
+const drawScores = (rng: Random, stateIndex: number, world: World, background?: Background): Labelled => {
+  const town = simulateTown(rng, { state: STATES[stateIndex], world, background });
   return { stateIndex, scores: QUESTIONS.map((q) => scoreQuestion(town, q.id)) };
 };
 
@@ -57,12 +57,12 @@ export interface SharingRow {
   accuracy: Rate;
 }
 
-export const testSharing = (seed: number, perCause: number): SharingRow[] => {
+export const testSharing = (seed: number, perCause: number, background?: (rng: Random) => Background): SharingRow[] => {
   const rng = new Random(seed);
   const training = STATES.flatMap((_, s) => Array.from({ length: TRAINING_TOWNS }, () => drawScores(rng, s, HOME_WORLD)));
   const towns = CAUSES.flatMap((cause) => {
     const indices = STATES.map((_, i) => i).filter((i) => STATES[i].cause === cause);
-    return Array.from({ length: perCause }, () => drawScores(rng, rng.pick(indices), HOME_WORLD));
+    return Array.from({ length: perCause }, () => drawScores(rng, rng.pick(indices), HOME_WORLD, background?.(rng)));
   });
   const fine = fineCoder(training);
   const fineTables = train(training, fine, FINE_BINS + 1);

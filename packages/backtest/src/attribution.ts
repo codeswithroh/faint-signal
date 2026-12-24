@@ -1,5 +1,5 @@
 import { CAUSES, DECISION, HOME_WORLD, QUESTIONS, Random, Reasoner, STATES, answerAll, simulateTown } from "@faint-signal/core";
-import type { Answer, Cause, HiddenState, LikelihoodTables, World } from "@faint-signal/core";
+import type { Answer, Background, Cause, HiddenState, LikelihoodTables, World } from "@faint-signal/core";
 import { wilson } from "./statistics.ts";
 import type { Rate } from "./statistics.ts";
 
@@ -10,13 +10,18 @@ interface Town {
   answers: Record<string, Answer>;
 }
 
-export const drawTowns = (seed: number, perCause: number, world: (rng: Random) => World = () => HOME_WORLD): Town[] => {
+interface TownSource {
+  world?: (rng: Random) => World;
+  background?: (rng: Random) => Background;
+}
+
+export const drawTowns = (seed: number, perCause: number, { world, background }: TownSource = {}): Town[] => {
   const rng = new Random(seed);
   return CAUSES.flatMap((cause) => {
     const states = STATES.filter((state) => state.cause === cause);
     return Array.from({ length: perCause }, () => {
       const state = rng.pick(states);
-      return { state, answers: answerAll(simulateTown(rng, { state, world: world(rng) })) };
+      return { state, answers: answerAll(simulateTown(rng, { state, world: world?.(rng) ?? HOME_WORLD, background: background?.(rng) })) };
     });
   });
 };

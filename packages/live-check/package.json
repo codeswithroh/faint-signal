@@ -1,0 +1,10 @@
+{
+  "name": "@faint-signal/live-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

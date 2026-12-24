@@ -7,6 +7,7 @@ import { useSmoothScroll } from "../ui/use-smooth-scroll.ts";
 import { AlarmChart } from "./alarm-chart.tsx";
 import { MissChart } from "./miss-chart.tsx";
 import { OrderChart } from "./order-chart.tsx";
+import { RealCity } from "./real-city.tsx";
 import { Sources } from "./sources.tsx";
 import { TownLab } from "./town-lab.tsx";
 import { TrustChart } from "./trust-chart.tsx";
@@ -27,6 +28,7 @@ const EvidencePage = () => {
       </header>
       <TownLab />
       <div className="findings">
+        <RealCity />
         <OrderChart />
         <TrustChart />
         <MissChart />
@@ -35,7 +37,7 @@ const EvidencePage = () => {
       <section className="evidence-end">
         <Title>What real outbreaks say.</Title>
         <Sources />
-        <p>Every number above comes from simulated towns, so it shows how the method behaves and not how a real town would. The tests, their seeds and their results are in the repository.</p>
+        <p>Every outbreak above is simulated, even the ones placed in real New York weeks, so this shows how the method behaves and not how a real outbreak would. The tests, their seeds and their results are in the repository.</p>
         <a className="pill" href={`${REPOSITORY}/tree/main/packages/backtest`} target="_blank" rel="noreferrer"><GithubLogoIcon size={19} weight="fill" /> Run the tests yourself</a>
       </section>
     </div>

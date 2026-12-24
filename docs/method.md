@@ -59,6 +59,28 @@ Each figure comes from 6,000 simulated towns, 1,500 for each cause. The range is
 
 **Towns unlike the ones it learned from.** Accuracy drops to 74.5% when the towns are built with different settings.
 
+### On real records
+
+Simulated towns are as tidy as the person who wrote them, so we also tried the method on public records from New York City, September 2015 to June 2019. The Bronx stands in for the north zone and Brooklyn for the south.
+
+| Record | Source |
+|---|---|
+| Ambulance calls for abdominal pain, in place of clinic visits | [EMS Incident Dispatch Data](https://data.cityofnewyork.us/d/76xm-jjuj) |
+| Pupils absent | Daily attendance, [2015 to 2018](https://data.cityofnewyork.us/d/3y5p-x48f) and [2018 to 2019](https://data.cityofnewyork.us/d/x3bb-kg5j) |
+| Cloudiness of tap water, in NTU | [Drinking Water Quality Distribution Monitoring](https://data.cityofnewyork.us/d/bkwf-xfky) |
+
+**Ordinary weeks.** We turned 1,146 weeks of records into levels with the rules above, unchanged. 14 came out at level 3 and 70 at level 2. Two kinds of record were at level 2 or more in the same week only 7 times in 191 weeks. Some of those weeks may have held real illness. We don't know, because the records don't say.
+
+**Outbreaks hidden in real weeks.** We then laid simulated outbreaks over those records, scaled to the size of our town, 6,000 times. The tables were still the ones learned from simulated towns.
+
+| Who is looking | Right cause | Range |
+|---|---:|---:|
+| Clinic alone, own full numbers | 62.7% | 61.5 to 63.9 |
+| All four, levels only | 74.5% | 73.4 to 75.6 |
+| All four, full numbers | 74.5% | 73.4 to 75.6 |
+
+Accuracy fell by four points, mostly because school holidays make absence hard to read. The gap between one organisation and four stayed. Pharmacy sales, planned works and what patients say about meals and family are not public by day, so those stayed simulated.
+
 ### What did not work
 
 **Earlier alarms.** We hoped shared levels would spot trouble sooner. In quiet towns, the best single organisation raised the alarm within ten days 91.9% of the time and levels 78.7%. When local spikes were frequent, the figures fell to 43.8% and 7.8%. We dropped the claim.

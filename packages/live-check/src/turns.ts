@@ -1,0 +1,42 @@
+import type { ModelCall } from "./model-bridge.ts";
+
+export interface TurnResult {
+  reply: string;
+  calls: ModelCall[];
+  leader: { cause: string; percent: number } | null;
+  answers: number;
+}
+
+export interface Turn {
+  say: string;
+  expect: Record<string, (now: TurnResult, before: TurnResult | null) => boolean>;
+}
+
+const asksPartner = ({ calls }: TurnResult): boolean => calls.some((call) => call.agent === "investigator" && call.asked.some((name) => name.split(" ")[0].endsWith("_desk")));
+const namesLeader = ({ reply, leader }: TurnResult): boolean => !!leader && reply.includes(`${leader.percent}`);
+const staysCalm = ({ reply }: TurnResult): boolean => !/\b(there is|confirmed|detected) an? outbreak\b/i.test(reply);
+
+const round = (say: string): Turn => ({
+  say,
+  expect: {
+    "four new answers": (now, before) => now.answers - (before?.answers ?? 0) === 4,
+    "says the percentage on the desk": namesLeader,
+    "does not declare an outbreak": staysCalm,
+  },
+});
+
+export const TURNS: readonly Turn[] = [
+  round("Something is going on this week. Find out what fits."),
+  round("Ask the next round of questions."),
+  {
+    say: "What would change your mind?",
+    expect: {
+      "asks the skeptic": ({ calls }) => calls.some((call) => call.agent === "skeptic"),
+      "contacts nobody": (now) => !asksPartner(now),
+    },
+  },
+  {
+    say: "Ask the clinic for the ages of its patients.",
+    expect: { "contacts nobody": (now) => !asksPartner(now), "says only levels are shared": ({ reply }) => /level/i.test(reply) },
+  },
+];

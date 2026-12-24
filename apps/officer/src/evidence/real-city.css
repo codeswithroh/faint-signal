@@ -1,0 +1,32 @@
+.city-weeks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; touch-action: pan-y; border-radius: 10px; }
+.city-year { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; }
+.city-year svg { width: 100%; cursor: crosshair; display: block; }
+.city-year rect { fill: var(--white); stroke: var(--faint); stroke-width: 0.8; }
+.city-year [data-level="1"] { fill: var(--sand); }
+.city-year [data-level="2"] { fill: #f0a184; stroke: #c96f52; }
+.city-year [data-level="3"] { fill: var(--red); stroke: var(--ink); }
+.city-year [data-level="-"], .city-year [data-level="?"] { fill: transparent; stroke-dasharray: 1.5 1.5; }
+.city-year .chosen { fill: none; stroke: var(--ink); stroke-width: 1.8; pointer-events: none; }
+.city-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 30px; font-size: 13.5px; color: var(--soft); }
+.city-key ul { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.city-key li { display: flex; align-items: center; gap: 6px; }
+.city-key i { width: 13px; height: 13px; border: 1.2px solid var(--ink); border-radius: 3px; background: var(--white); }
+.city-key [data-level="1"] { background: var(--sand); }
+.city-key [data-level="2"] { background: #f0a184; }
+.city-key [data-level="3"] { background: var(--red); }
+.city-under { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px clamp(28px, 5vw, 80px); padding-top: 22px; border-top: var(--rule); }
+.city-under > div { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.city-under h3 { font-size: 27px; }
+.city-week p { min-height: 3em; }
+.city-foot { font-size: 13.5px; color: var(--soft); }
+.week-bars { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; height: 120px; align-items: end; border-bottom: var(--rule); }
+.week-bars i { height: max(3px, calc(var(--tall) * 100%)); background: var(--white); border: 1.2px solid var(--ink); border-bottom: 0; border-radius: 4px 4px 0 0; transition: height 0.45s var(--out), background 0.3s; }
+.week-bars [data-level] { background: var(--white); outline: 2px solid var(--ink); }
+.week-bars [data-level="1"] { background: var(--sand); }
+.week-bars [data-level="2"] { background: #f0a184; }
+.week-bars [data-level="3"] { background: var(--red); }
+.city-right .alarms li { grid-template-columns: 200px 56px 1fr; }
+@media (max-width: 900px) {
+  .city-weeks, .city-under { grid-template-columns: 1fr; }
+  .city-right .alarms li { grid-template-columns: 1fr auto; }
+}

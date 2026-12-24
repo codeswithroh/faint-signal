@@ -1,6 +1,6 @@
 import type { Belief, PartnerId, Receipt } from "@faint-signal/core";
 import { CAUSES, CAUSE_TEXT, DECISION, PARTNERS, QUESTIONS, describeQuestion, levelText, meaningOf } from "@faint-signal/core";
-import type { CaseFile, Finding } from "./case-file.ts";
+import type { CaseFile, Finding, NextStep } from "./case-file.ts";
 import { PARTNER, TOWN_NAME, isGenuine } from "./partners.ts";
 
 interface CallContext {
@@ -28,6 +28,11 @@ const guarded = <Args,>(work: (args: Args, context?: CallContext) => object | Pr
       return refusal(error);
     }
   };
+
+const AFTER_WEIGHING: Record<NextStep, string> = {
+  "ask again": "Reply to the officer now with the leading cause, its percentage and the answer that mattered most, and offer another round. One message has room for one round, so do not plan another yet.",
+  brief: "Ask skeptic for its strongest objection, then call website_write_brief with it.",
+};
 
 export const requestText = (questionId: string): string => `Answer question ${questionId}`;
 
@@ -165,6 +170,7 @@ export class CaseActions {
       })),
       bad_signatures: rejected.map((id) => PARTNER[id].name),
       ...describeFinding(finding),
+      do_now: AFTER_WEIGHING[finding.next],
     };
   }
 

@@ -14,6 +14,7 @@
   "scripts": {
     "keys": "tsx scripts/keys.ts",
     "calibrate": "tsx packages/backtest/src/calibrate.ts",
+    "check:agents": "tsx packages/live-check/src/run.ts",
     "backtest": "node scripts/backtest.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",

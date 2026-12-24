@@ -24,6 +24,12 @@ export interface World {
   pharmacyResponse: number;
 }
 
+export interface Background {
+  absence: ByArea<number[]>;
+  visits: ByArea<number[]>;
+  cloudiness: ByArea<number[]>;
+}
+
 export const HOME_WORLD: World = {
   dispersion: 1.4,
   spikeChance: 0.18,
@@ -95,6 +101,7 @@ export interface TownOptions {
   world?: World;
   days?: number;
   daysSinceStart?: number;
+  background?: Background;
 }
 
 export const simulateTown = (rng: Random, options: TownOptions): TownRecords => {
@@ -106,6 +113,9 @@ export const simulateTown = (rng: Random, options: TownOptions): TownRecords => 
   const illness = illnessFor(state, world, rng);
   const sick = (day: number, area: Area, delay: number): number => (day - delay < start ? 0 : illness.curve(day - delay - start, area));
   const weekday = rng.integer(0, 6);
+
+  const onTopOf = (usual: ByArea<number[]>, delay: number, pull: number): ByArea<number[]> =>
+    perArea((area) => usual[area].map((expected, day) => rng.poisson(expected * (1 + pull * sick(day, area, delay)))));
 
   const counts = (base: ByArea<number>, week: readonly number[], delay: number, pull: number): ByArea<number[]> =>
     perArea((area) => {
@@ -119,10 +129,12 @@ export const simulateTown = (rng: Random, options: TownOptions): TownRecords => 
     const storm = rng.chance(world.stormChance) ? days - rng.integer(2, 9) : Infinity;
     const failing = state.cause === "water" && state.zone === area;
     const rise = rng.range(0.25, 1.1);
+    const known = options.background?.cloudiness[area];
     let drift = 0;
     return Array.from({ length: days }, (_, day) => {
       drift = 0.7 * drift + 0.06 * rng.normal();
       const fault = failing && day >= start - 1 && day < start + 8 ? rise : 0;
+      if (known) return known[day] * (1 + fault);
       const rain = day >= storm && day < storm + 3 ? 0.3 : 0;
       return Math.max(0.03, DAILY.cloudiness[area] * (1 + drift + fault + rain));
     });
@@ -130,8 +142,10 @@ export const simulateTown = (rng: Random, options: TownOptions): TownRecords => 
 
   const workDay = rng.chance(state.cause === "water" ? 0.55 : 0.07) ? days - rng.integer(1, 13) : -1;
   const remedies = counts(DAILY.remedies, WEEK.shop, 1, 0.55 * world.pharmacyResponse);
-  const absence = counts(DAILY.absence, WEEK.class, 1, 0.5 * illness.schoolPull);
-  const visits = counts(DAILY.visits, WEEK.clinic, 2, 1);
+  const { background } = options;
+  const schoolPull = 0.5 * illness.schoolPull;
+  const absence = background ? onTopOf(background.absence, 1, schoolPull) : counts(DAILY.absence, WEEK.class, 1, schoolPull);
+  const visits = background ? onTopOf(background.visits, 2, 1) : counts(DAILY.visits, WEEK.clinic, 2, 1);
 
   const shareOfVisits = (usual: number, extra: number): SharePoint[] =>
     Array.from({ length: days }, (_, day) => {

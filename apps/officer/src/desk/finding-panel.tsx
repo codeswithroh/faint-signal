@@ -39,7 +39,7 @@ export const FindingPanel = ({ desk }: { desk: Desk }) => {
   const shown = viewed ?? weighed;
   const receipts = Object.values(state.opened);
   return (
-    <section className="panel finding" aria-label="What fits">
+    <section className="panel finding" aria-label="What fits" data-answers={answered}>
       <header>
         <h2 key={headline(desk)}>{headline(desk)}</h2>
         <button type="button" className="round" aria-label="Set starting odds" aria-pressed={tuning} data-hint="Set starting odds" data-hint-side="below-left" onClick={() => setTuning(!tuning)}><SlidersHorizontalIcon size={18} weight="bold" /></button>
