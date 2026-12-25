@@ -75,6 +75,9 @@ describe("what the agents may write", () => {
     const reply = await tools.get("write_brief")!({ objection: "Nothing speaks against it." });
     expect(reply).toMatchObject({ ok: true, objection: strongestObjection(file) });
     expect(file.snapshot().brief?.objection).toBe(strongestObjection(file));
+    file.requestSample();
+    await tools.get("write_brief")!({});
+    expect(file.snapshot().brief?.sampleRequested).toBe(true);
   });
 
   it("hands the agent a chart of the desk's own percentages", () => {

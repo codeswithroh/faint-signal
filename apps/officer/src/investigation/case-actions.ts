@@ -51,6 +51,8 @@ const describeFinding = (finding: Finding): object => ({
 
 const AFTER_BRIEF = "The brief is on the desk. Call render_cruse once with the presentation in show, copied exactly. Then reply to the officer with the cause worth checking, its percentage and the objection, word for word. Do not write it again and do not request the sample unless the officer asks.";
 
+const BRIEF_UNCHANGED = "This brief was already on the desk and has not changed. Do not draw it again. Answer only what the officer just asked, with the skeptic's objection if you have it.";
+
 const AT_ONCE: Courier = { deliver: () => Promise.resolve() };
 
 export class CaseActions {
@@ -236,7 +238,8 @@ export class CaseActions {
     if (this.file.finding().next === "ask again" && !early) {
       throw new Error("The case is not settled, so there is no brief yet. Tell the officer the leading cause and offer another round.");
     }
-    const brief = this.file.writeBrief(strongestObjection(this.file));
-    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, objection: brief.objection, suggested_sample: CAUSE_TEXT[brief.cause].sample, show: chatCard(this.file.finding(), true), do_now: AFTER_BRIEF };
+    const { brief: earlier } = this.file.snapshot();
+    const brief = earlier ?? this.file.writeBrief(strongestObjection(this.file));
+    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, objection: brief.objection, suggested_sample: CAUSE_TEXT[brief.cause].sample, ...(earlier ? { do_now: BRIEF_UNCHANGED } : { show: chatCard(this.file.finding(), true), do_now: AFTER_BRIEF }) };
   }
 }

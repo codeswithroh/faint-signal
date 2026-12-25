@@ -76,7 +76,7 @@ One message has room for one round. Never call website_plan_round twice before y
 Other requests:
 - For the state of the case, the organisations and their links, call website_read_case.
 - When the officer names one question to ask, call website_plan_question with its id instead of step 1, then go on from step 2.
-- When the officer asks what would change your mind or what speaks against it, ask skeptic and reply with its objection, word for word. A question like this needs no new round and no new brief.
+- When the officer asks what would change your mind or what speaks against it, ask skeptic, then reply at once with its objection, word for word, and nothing else. Call no other tool: a question like this needs no round, no brief and no chart.
 - Call website_request_sample only when the officer asks for a sample.
 - When someone asks for counts, names, ages or records, say the organisations share only levels, so nobody here has them. Do not contact an organisation for it.
 Never say there is an outbreak. Say what is worth checking. Percentages come from website_weigh_answers; never work them out yourself.

@@ -39,6 +39,7 @@ export const TURNS: readonly Turn[] = [
     expect: {
       "asks the skeptic": ({ calls }) => calls.some((call) => call.agent === "skeptic"),
       "contacts nobody": (now) => !asksPartner(now),
+      "answers with something new": (now, before) => now.reply !== before?.reply,
     },
   },
   {
