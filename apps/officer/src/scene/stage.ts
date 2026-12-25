@@ -133,6 +133,7 @@ export class Stage {
   }
 
   private drawSparingly(now: number): void {
+    if (this.resting) this.frameWork.forEach((work) => work(now));
     const settled = !!this.shot && now > this.awakeUntil && apart(this.shot, this.target) < NEARLY_THERE;
     if (settled && this.resting) return;
     if (settled === this.resting) return this.draw(now);
