@@ -59,7 +59,7 @@ const investigate = (turn: Turn): Step => {
   if (!brief) return call("website_write_brief");
   const unwritten = problemIn(brief);
   if (unwritten) return say(unwritten);
-  return results.has("render_cruse") || !brief.show ? say(`The brief is on the desk. ${leader(brief)}.${weighed ? strongest(weighed) : ""} The best argument against it: ${brief.objection}`) : show(brief.show);
+  return results.has("render_cruse") || !brief.show ? say(`The brief is on the desk. ${leader(brief)}.${weighed ? strongest(weighed) : ""} The skeptic objects. ${brief.objection}`) : show(brief.show);
 };
 
 const requestSample = ({ results }: Turn): Step => {
