@@ -11,6 +11,7 @@ import { useTown } from "../scene/town-canvas.tsx";
 import { useSmoothScroll } from "../ui/use-smooth-scroll.ts";
 import { AssistantCard } from "./assistant-card.tsx";
 import { CheckSite } from "./check-site.tsx";
+import { CodingAgentCard } from "./coding-agent-card.tsx";
 import type { Kit } from "./use-kit.ts";
 import { useKit } from "./use-kit.ts";
 import "./kit.css";
@@ -106,6 +107,7 @@ const KitPage = () => {
           {progress === 1 ? <ol className="next">{NEXT.map((line) => <li key={line}>{line}</li>)}</ol> : <p>You get the page, its agent, the private server function and a fresh signing key made in this browser.</p>}
         </section>
       </div>
+      <CodingAgentCard />
       <CheckSite />
       <AssistantCard />
     </div>

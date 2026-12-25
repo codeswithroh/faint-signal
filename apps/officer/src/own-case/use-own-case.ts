@@ -5,7 +5,7 @@ import { useCallback, useMemo, useState } from "react";
 import type { Member } from "../investigation/panel.ts";
 import { recordsMember } from "../investigation/panel.ts";
 import { PARTNER } from "../investigation/partners.ts";
-import { readRecords, textOf } from "../kit/read-records.ts";
+import { readRecords, textOf } from "@faint-signal/signal-kit";
 import { joinSite } from "./join-site.ts";
 import { openOwnCase } from "./open-case.ts";
 import type { Source, Sources } from "./remembered.ts";

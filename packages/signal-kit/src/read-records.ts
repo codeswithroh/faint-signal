@@ -1,7 +1,7 @@
 import type { PartnerId } from "@faint-signal/core";
 import { HISTORY_DAYS, questionsFor } from "@faint-signal/core";
-import type { Row } from "@faint-signal/signal-kit";
-import { answerable, daysOnRecord, measureOf, parseCsv } from "@faint-signal/signal-kit";
+import type { Row } from "./rows.ts";
+import { answerable, daysOnRecord, measureOf, parseCsv } from "./rows.ts";
 
 const LARGEST_FILE = 5_000_000;
 

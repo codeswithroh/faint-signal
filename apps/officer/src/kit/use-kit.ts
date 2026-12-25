@@ -1,11 +1,10 @@
 import type { PartnerId } from "@faint-signal/core";
 import { DRILLS, Random, STATES, simulateTown } from "@faint-signal/core";
-import { answerFromRows, formatCsv, townRows } from "@faint-signal/signal-kit";
+import { answerFromRows, formatCsv, readRecords, textOf, townRows } from "@faint-signal/signal-kit";
 import { useCallback, useMemo, useState } from "react";
 import { PARTNER } from "../investigation/partners.ts";
 import { saveFile } from "../ui/save-file.ts";
 import { makeZip } from "./pack-zip.ts";
-import { readRecords, textOf } from "./read-records.ts";
 
 export interface Records {
   label: string;

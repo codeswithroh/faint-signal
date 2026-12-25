@@ -2,7 +2,7 @@ import { XIcon } from "@phosphor-icons/react";
 import { memo, useEffect, useState } from "react";
 import { describeQuestion } from "@faint-signal/core";
 import type { KeyedEngine } from "@faint-signal/look/agent/client";
-import { hasModel, prepareAgents } from "@faint-signal/look/agent/client";
+import { hasModel, prepareAgents, sayInChat } from "@faint-signal/look/agent/client";
 import { FixedStepsNote } from "@faint-signal/look/agent/fixed-steps-note";
 import { answerQuestion, readTurn } from "@faint-signal/look/agent/steps";
 import type { PartnerFile } from "../src/partner.ts";
@@ -20,22 +20,27 @@ const startRuntime = async (partner: PartnerFile): Promise<boolean> => {
   return !hasModel(engine);
 };
 
-let started = false;
+let booted = false;
 
 export const DeskDrawer = ({ partner, open, onClose }: { partner: PartnerFile; open: boolean; onClose: () => void }) => {
   const [broken, setBroken] = useState(false);
   const [fixedSteps, setFixedSteps] = useState(false);
+  const [started, setStarted] = useState(false);
   const { ask } = describeQuestion(partner.questions[0]);
+  const begin = (): void => {
+    setStarted(true);
+    sayInChat(ask);
+  };
   useEffect(() => {
-    if (started) return;
-    started = true;
+    if (booted) return;
+    booted = true;
     startRuntime(partner).then(setFixedSteps, () => setBroken(true));
   }, [partner]);
   return (
     <aside id="assistant" className="drawer" data-open={open} inert={!open} aria-label="The desk's agent">
       <header className="drawer-top"><h2>The desk’s agent</h2><button type="button" className="round" aria-label="Close" onClick={onClose}><XIcon size={18} weight="bold" /></button></header>
       {broken && <p className="drawer-note">The agent could not load. The questions on the page still work.</p>}
-      {fixedSteps && <FixedStepsNote real="The answer and its signature are real." first={{ label: "Ask one question", hint: ask, say: ask }} />}
+      {fixedSteps && <FixedStepsNote real="The answer and its signature are real." started={started} label="Ask one question" hint={ask} onStart={begin} />}
       <RuntimeSlots />
     </aside>
   );

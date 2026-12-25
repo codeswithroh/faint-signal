@@ -2,6 +2,8 @@
 
 The [kit page](https://faint-signal.vercel.app/kit) does all of this in your browser. Your file is never uploaded.
 
+From a clone of the repository, `npm run partner -- --kind pharmacy --name "Lakeside Pharmacy" --csv records.csv --out ../lakeside` makes the same folder and prints the levels. A coding agent can follow [the skill](../skills/share-only-a-level/SKILL.md).
+
 ## 1. Prepare the file
 
 One row per day, measure and zone. You need at least 63 days up to the last Sunday in the file: 56 to learn what is usual and 7 to compare with it.

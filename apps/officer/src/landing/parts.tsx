@@ -4,6 +4,7 @@ import { ArrowRightIcon, HandPalmIcon, HandPointingIcon, PlugsConnectedIcon, Sea
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { PARTNER } from "../investigation/partners.ts";
+import { WatchButton } from "../agent/watch-button.tsx";
 import { ViewLink } from "../ui/link.tsx";
 import { PARTNER_ICON } from "@faint-signal/look/partner-look";
 import { Title, useSeen } from "./reveal.tsx";
@@ -84,9 +85,10 @@ export const Parts = () => (
       <p className="quote">“{CAUSE_TEXT.water.name} leads. But if the clinic said people caught it at home, I would say {CAUSE_TEXT.contagion.name.toLowerCase()}.”</p>
       <p>The skeptic looks for the one answer that would overturn the finding. Its objection goes in the brief.</p>
     </Part>
-    <Part title="No AI key? Ask by hand." className="by-hand">
+    <Part title="No AI key? The agents still run." className="by-hand">
       <HandPointingIcon size={44} weight="duotone" />
-      <p>The desk works without a model. You choose the questions and it does the sums.</p>
+      <p>Fixed steps stand in for the model. You can also choose every question by hand.</p>
+      <WatchButton className="pill small">Watch a round</WatchButton>
     </Part>
     <Part title="Bring your own records." className="bring">
       <PlugsConnectedIcon size={44} weight="duotone" />

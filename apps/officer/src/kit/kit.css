@@ -40,3 +40,4 @@
 .assistant-card li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: var(--rule); }
 .assistant-card code { display: block; font: 500 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: var(--soft); overflow-wrap: anywhere; }
 .assistant-card b { display: block; }
+.assistant-card blockquote { margin: 0; padding: 14px 18px; border-left: 3px solid var(--ink); font: 500 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }

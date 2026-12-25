@@ -40,7 +40,15 @@ const liveWeek = async (browser: Browser): Promise<string[]> => {
   return [`Live: ${await page.locator(".case-line").first().innerText()}`];
 };
 
+const watchAgents = async (browser: Browser): Promise<string[]> => {
+  const page = await open(browser, "/");
+  await page.getByRole("link", { name: "Watch the agents solve it" }).first().click();
+  await page.getByRole("button", { name: /Allow all/ }).click({ timeout: 60_000 });
+  await page.waitForFunction((none) => !document.body.innerText.includes(none), "Nothing asked yet", { timeout: 60_000 });
+  return [`Watch the agents: ${new URL(page.url()).pathname} has answers`];
+};
+
 const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
-const reports = await Promise.all([breakIn(browser), liveWeek(browser)]);
+const reports = await Promise.all([breakIn(browser), liveWeek(browser), watchAgents(browser)]);
 await browser.close();
 console.log(reports.flat().join("\n"));

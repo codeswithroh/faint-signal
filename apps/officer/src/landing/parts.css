@@ -36,4 +36,7 @@
 .permission-buttons [aria-pressed="true"] { transform: translate(2px, 2px); box-shadow: none; }
 .skeptic .quote { font: italic 500 clamp(24px, 2.5vw, 34px)/1.1 var(--serif); }
 @media (max-width: 1000px) { .part { grid-column: span 6 !important; } .sites, .skeptic, .bring { grid-column: 1 / -1 !important; } }
-@media (max-width: 620px) { .part { grid-column: 1 / -1 !important; } }
+@media (max-width: 620px) {
+  .part { grid-column: 1 / -1 !important; }
+  .by-hand p { flex-basis: calc(100% - 72px); }
+}

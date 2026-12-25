@@ -12,6 +12,7 @@ import type { ShotName } from "./shots.ts";
 import { STORY_LEVELS } from "./story-levels.ts";
 import { useScrollStory } from "./use-scroll-story.ts";
 import { WallDemo } from "./wall-demo.tsx";
+import { WatchButton } from "../agent/watch-button.tsx";
 import { WeighDemo } from "./weigh-demo.tsx";
 import "./story.css";
 
@@ -20,7 +21,7 @@ const Scene = ({ shot, className = "", children }: { shot: ShotName; className?:
 );
 
 const DeskButton = ({ children }: { children: string }) => (
-  <ViewLink to="desk" className="pill">{children} <ArrowRightIcon size={18} weight="bold" /></ViewLink>
+  <ViewLink to="desk" className="pill quiet">{children} <ArrowRightIcon size={18} weight="bold" /></ViewLink>
 );
 
 interface NoteProps {
@@ -54,9 +55,9 @@ const Story = () => {
     <>
       <Scene shot="hero" className="hero">
         <Title as="h1">Four small things happened in one town this week.</Title>
-        <p>Faint Signal asks a water utility, a pharmacy, a school and a clinic what fits together. They answer in levels, so no records change hands.</p>
+        <p>Is it the water, the food, each other, or nothing at all? Agents at the water utility, a pharmacy, the schools and a clinic can work it out together, without sharing a single record.</p>
         <div className="hero-actions">
-          <DeskButton>Open the desk</DeskButton>
+          <WatchButton>Watch the agents solve it</WatchButton>
           <a href="#water" className="pill quiet">Follow the balloon <ArrowDownIcon size={18} weight="bold" /></a>
         </div>
       </Scene>
@@ -79,6 +80,7 @@ const Story = () => {
         <div className="sheet narrow">
           <Title>This has happened before.</Title>
           <p>In spring 1993 about 403,000 people in greater Milwaukee fell ill from their drinking water. What gave it away was empty classrooms, hospital staff off sick, and pharmacies running out of stomach medicine.</p>
+          <p>In July 2026, experts convened by the US government’s auditor suggested a system where every organisation keeps its own data. <ViewLink to="evidence">Who is asking for this</ViewLink></p>
           <p className="source"><a href="https://www.cdc.gov/mmwr/preview/mmwrhtml/00040818.htm" target="_blank" rel="noreferrer">CDC, Surveillance for Waterborne-Disease Outbreaks</a></p>
         </div>
       </Scene>
@@ -101,7 +103,10 @@ const Story = () => {
 
       <Scene shot="finale" className="finale">
         <Title>Something is going on in Tarrow. Find out what.</Title>
-        <DeskButton>Open the desk</DeskButton>
+        <div className="hero-actions">
+          <WatchButton>Watch the agents solve it</WatchButton>
+          <DeskButton>Open the desk</DeskButton>
+        </div>
         <footer>
           <p>Tarrow, its organisations and its records are simulated. Faint Signal suggests what is worth checking. It does not diagnose anyone or declare an outbreak.</p>
           <p><a href="https://github.com/codeswithroh/faint-signal" target="_blank" rel="noreferrer">Source on GitHub</a></p>

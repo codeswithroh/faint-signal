@@ -1,5 +1,5 @@
 import { useKeptOpen } from "@faint-signal/look/use-kept-open";
-import { hasModel, prepareAgents } from "@faint-signal/look/agent/client";
+import { hasModel, prepareAgents, sayInChat } from "@faint-signal/look/agent/client";
 import type { PartnerId } from "@faint-signal/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -26,6 +26,8 @@ interface Assistant {
   consent: Waiting<ConsentInfo, ConsentAnswer> | null;
   confirm: Waiting<ConfirmItem[], boolean> | null;
   fixedSteps: boolean;
+  begun: boolean;
+  runRound: () => void;
   allowRound: () => void;
   forget: () => void;
 }
@@ -38,6 +40,7 @@ export const useAssistant = (): Assistant => {
   return assistant;
 };
 
+const FIRST_REQUEST = "Find out what fits this week.";
 const SETTINGS = "#agent-app [data-ns-slot='settings'] details";
 
 const WELCOME = "I question four organisations for you and work out which cause fits. They answer in levels, never in numbers.";
@@ -48,6 +51,7 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   const [open, setOpen] = useKeptOpen();
   const [state, setState] = useState<Assistant["state"]>("sleeping");
   const [fixedSteps, setFixedSteps] = useState(false);
+  const [begun, setBegun] = useState(false);
   const [consent, setConsent] = useState<Assistant["consent"]>(null);
   const [confirm, setConfirm] = useState<Assistant["confirm"]>(null);
   const engine = useRef<Engine | null>(null);
@@ -109,6 +113,15 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
       });
   }, [ask, watch]);
 
+  const runRound = useCallback(() => {
+    setOpen(true);
+    setBegun(true);
+  }, [setOpen]);
+
+  useEffect(() => {
+    if (begun && state === "ready") sayInChat(FIRST_REQUEST);
+  }, [begun, state]);
+
   useEffect(() => {
     document.documentElement.classList.toggle("assistant-open", open);
   }, [open]);
@@ -118,8 +131,8 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const value = useMemo<Assistant>(
-    () => ({ open, close: () => setOpen(false), show: () => setOpen(true), mount, state, fixedSteps, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
-    [open, setOpen, mount, state, fixedSteps, consent, confirm, allowRound],
+    () => ({ open, close: () => setOpen(false), show: () => setOpen(true), mount, state, fixedSteps, begun, runRound, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
+    [open, setOpen, mount, state, fixedSteps, begun, runRound, consent, confirm, allowRound],
   );
   return <AssistantContext value={value}>{children}</AssistantContext>;
 };

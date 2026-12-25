@@ -12,6 +12,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "partner": "tsx scripts/make-partner.ts",
     "brand": "tsx brand/build.ts",
     "keys": "tsx scripts/keys.ts",
     "calibrate": "tsx packages/backtest/src/calibrate.ts",

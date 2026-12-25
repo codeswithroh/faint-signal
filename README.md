@@ -43,7 +43,7 @@ Each organisation runs its own agent on its own website. The officer's browser b
 3. Press it again. The second round changes the answer.
 4. Press **Write the brief**, then see what the hidden cause was.
 
-This needs no account and no key, and neither do the agents. Press **Ask the investigator**, then **Run a round**. With no AI model connected, fixed steps decide what each agent does, while the agents, the calls to the four sites and the signatures stay real. Connect an AI provider with your own key to ask in your own words.
+This needs no account and no key, and neither do the agents. Press **Watch the agents solve it** on the first page. With no AI model connected, fixed steps decide what each agent does, while the agents, the calls to the four sites and the signatures stay real. Connect an AI provider with your own key to ask in your own words.
 
 ## What you can do
 
@@ -142,7 +142,13 @@ date,measure,zone,value,whole
 2026-03-01,remedies,south,19,
 ```
 
-[docs/kit.md](docs/kit.md) covers the file format, deploying, and testing the result.
+From a clone of this repository, one command does the same:
+
+```bash
+npm run partner -- --kind pharmacy --name "Lakeside Pharmacy" --csv records.csv --out ../lakeside
+```
+
+A coding agent can do the whole job by following [skills/share-only-a-level](skills/share-only-a-level/SKILL.md). [docs/kit.md](docs/kit.md) covers the file format, deploying, and testing the result.
 
 ## Use it from any assistant
 
@@ -169,6 +175,7 @@ The officer's site is at `http://localhost:4300`. The partners are on ports 4301
 | `npm run build:town -- local` | Builds all five sites |
 | `npm run serve` | Serves all five on separate ports |
 | `npm test` | Runs the tests |
+| `npm run partner -- …` | Turns a CSV into a finished partner site |
 | `npm run typecheck` | Checks the types |
 | `npm run check:agents` | Runs the agents through a whole case in a browser, with fixed steps or with the model in `MODEL_URL` |
 | `npm run backtest` | Runs every experiment again |
@@ -182,6 +189,7 @@ packages/signal-kit   builds a partner site from a CSV
 packages/mcp          serves the desks and the reasoning to MCP clients
 packages/look         colours, type and controls shared by all five sites
 packages/backtest     the experiments and their results
+skills                instructions for coding agents that add a partner
 sites                 hosting settings for the four partners
 town                  names, addresses and public keys
 vendor                the runtime, pinned to one commit
@@ -191,7 +199,7 @@ docs                  the method and the kit guide
 
 ## Limits
 
-The barrier this works around is [documented](https://faint-signal.vercel.app/evidence). The demand for this tool is not: no health department has used it or asked for it.
+US health officials have [asked for school health data](https://www.naccho.org/uploads/downloadable-resources/09-07-Access-to-School-based-Data-1.pdf) to spot outbreaks, and experts convened by the US GAO have [suggested a federated system](https://files.gao.gov/reports/GAO-26-107610/index.html) where each organisation keeps its own data. Nobody has asked for this tool, and no health department has used it.
 
 - Every outbreak we tested on was simulated, including those placed in real New York records. Nobody has tried this with real organisations.
 - A level still says something. Repeated questions over many weeks reveal a trend, so a real partner should limit how often it answers.

@@ -1,4 +1,5 @@
 export * from "./rows.ts";
+export * from "./read-records.ts";
 export * from "./town-rows.ts";
 export * from "./desk.ts";
 export * from "./partner.ts";

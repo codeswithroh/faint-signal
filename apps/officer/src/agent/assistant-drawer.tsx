@@ -41,10 +41,8 @@ const ConsentCard = () => {
   );
 };
 
-const ROUND = { label: "Run a round", hint: "Every organisation is asked one question, after you agree", say: "Find out what fits this week." };
-
 export const AssistantDrawer = () => {
-  const { open, close, mount, state, fixedSteps } = useAssistant();
+  const { open, close, mount, state, fixedSteps, begun, runRound } = useAssistant();
   useEffect(mount, [mount]);
   return (
     <>
@@ -55,7 +53,7 @@ export const AssistantDrawer = () => {
         </header>
         {state === "waking" && <p className="drawer-note"><ArrowsClockwiseIcon size={18} className="spin" /> Loading the agents</p>}
         {state === "broken" && <p className="drawer-note"><WarningIcon size={18} /> The investigator could not load. You can still ask by hand on the desk.</p>}
-        {fixedSteps && <FixedStepsNote real="The agents, the four sites and their signed answers are real." first={ROUND} />}
+        {fixedSteps && <FixedStepsNote real="The agents, the four sites and their signed answers are real." started={begun} label="Run a round" hint="Every organisation is asked one question, after you agree" onStart={runRound} />}
         <RuntimeSlots />
         <ConsentCard />
       </aside>

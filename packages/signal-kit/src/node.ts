@@ -14,11 +14,11 @@ const run = promisify(execFile);
 const KIT = fileURLToPath(new URL("../", import.meta.url));
 const SPONSOR = fileURLToPath(new URL("../../../vendor/agentify-website/", import.meta.url));
 
-export const writeFiles = async (folder: string, files: SiteFiles): Promise<void> => {
+export const writeFiles = async (folder: string, files: SiteFiles, encoding: BufferEncoding = "utf8"): Promise<void> => {
   for (const [name, text] of Object.entries(files)) {
     const path = join(folder, name);
     await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, text);
+    await writeFile(path, text, encoding);
   }
 };
 
