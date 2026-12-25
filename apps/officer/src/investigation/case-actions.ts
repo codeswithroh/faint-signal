@@ -3,6 +3,7 @@ import { CAUSES, CAUSE_TEXT, DECISION, PARTNERS, QUESTIONS, describeQuestion, le
 import type { CaseFile, Finding, NextStep } from "./case-file.ts";
 import type { Courier } from "../agent/by-hand.ts";
 import { collectAnswers } from "../agent/by-hand.ts";
+import { chatCard } from "./chat-card.ts";
 import { strongestObjection } from "./objection.ts";
 import { isGenuine, membersOf, nameIn } from "./panel.ts";
 import { PARTNER } from "./partners.ts";
@@ -34,7 +35,7 @@ const guarded = <Args,>(work: (args: Args, context?: CallContext) => object | Pr
   };
 
 const AFTER_WEIGHING: Record<NextStep, string> = {
-  "ask again": "Reply to the officer now with the leading cause, its percentage and the answer that mattered most, and offer another round. One message has room for one round, so do not plan another yet.",
+  "ask again": "Call render_cruse once with the presentation in show, copied exactly. Then reply to the officer with the leading cause, its percentage and the answer that mattered most, and offer another round. One message has room for one round, so do not plan another yet.",
   brief: "Ask skeptic for its strongest objection, then call website_write_brief.",
 };
 
@@ -48,7 +49,7 @@ const describeFinding = (finding: Finding): object => ({
   next: finding.next,
 });
 
-const AFTER_BRIEF = "The brief is on the desk. Reply to the officer now with the cause worth checking, its percentage and the objection, word for word. Do not write it again and do not request the sample unless the officer asks.";
+const AFTER_BRIEF = "The brief is on the desk. Call render_cruse once with the presentation in show, copied exactly. Then reply to the officer with the cause worth checking, its percentage and the objection, word for word. Do not write it again and do not request the sample unless the officer asks.";
 
 const AT_ONCE: Courier = { deliver: () => Promise.resolve() };
 
@@ -205,6 +206,7 @@ export class CaseActions {
       })),
       bad_signatures: rejected.map((id) => nameIn(panel, id)),
       ...describeFinding(finding),
+      ...(finding.next === "ask again" && { show: chatCard(finding, false) }),
       do_now: AFTER_WEIGHING[finding.next],
     };
   }
@@ -235,6 +237,6 @@ export class CaseActions {
       throw new Error("The case is not settled, so there is no brief yet. Tell the officer the leading cause and offer another round.");
     }
     const brief = this.file.writeBrief(strongestObjection(this.file));
-    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, objection: brief.objection, suggested_sample: CAUSE_TEXT[brief.cause].sample, do_now: AFTER_BRIEF };
+    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, objection: brief.objection, suggested_sample: CAUSE_TEXT[brief.cause].sample, show: chatCard(this.file.finding(), true), do_now: AFTER_BRIEF };
   }
 }

@@ -8,6 +8,7 @@ import { caseActions, caseFile } from "../session.ts";
 import { isPlannedRequest } from "./request-check.ts";
 import type { ConfirmItem, ConsentAnswer, ConsentInfo, Engine, TraceEvent } from "./runtime.ts";
 import { bootRuntime } from "./runtime.ts";
+import { hasModel, workWithoutModel } from "./without-model.ts";
 
 interface Waiting<Item, Answer> {
   item: Item;
@@ -22,6 +23,8 @@ interface Assistant {
   state: "sleeping" | "waking" | "ready" | "broken";
   consent: Waiting<ConsentInfo, ConsentAnswer> | null;
   confirm: Waiting<ConfirmItem[], boolean> | null;
+  fixedSteps: boolean;
+  say: (text: string) => void;
   allowRound: () => void;
   forget: () => void;
 }
@@ -36,11 +39,27 @@ export const useAssistant = (): Assistant => {
 
 const SETTINGS = "#agent-app [data-ns-slot='settings'] details";
 
+const WELCOME = "I question four organisations for you and work out which cause fits. They answer in levels, never in numbers.";
+
+const settle = (): void => {
+  document.querySelectorAll<HTMLDetailsElement>(SETTINGS).forEach((box) => { box.open = false; });
+  const welcome = document.querySelector("#agent-app .ns-msgs > .bot");
+  if (welcome) welcome.textContent = WELCOME;
+};
+
+const sayInChat = (text: string): void => {
+  const input = document.querySelector<HTMLInputElement>("#agent-app #ns-input");
+  if (!input) return;
+  input.value = text;
+  document.querySelector<HTMLButtonElement>("#agent-app #ns-send")?.click();
+};
+
 const roundKey = (): string => `${caseFile.snapshot().drill.id}:${caseFile.currentRound?.number ?? 0}`;
 
 export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   const [open, setOpen] = useKeptOpen();
   const [state, setState] = useState<Assistant["state"]>("sleeping");
+  const [fixedSteps, setFixedSteps] = useState(false);
   const [consent, setConsent] = useState<Assistant["consent"]>(null);
   const [confirm, setConfirm] = useState<Assistant["confirm"]>(null);
   const engine = useRef<Engine | null>(null);
@@ -59,7 +78,10 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const watch = useCallback((event: TraceEvent) => {
-    if (event.phase === "start" && !event.peerOrigin) document.querySelectorAll<HTMLDetailsElement>(SETTINGS).forEach((box) => { box.open = false; });
+    if (event.phase === "start" && !event.peerOrigin) {
+      if (engine.current) setFixedSteps(!hasModel(engine.current));
+      document.querySelectorAll<HTMLDetailsElement>(SETTINGS).forEach((box) => { box.open = false; });
+    }
     const partner = event.peerOrigin ? partnerAt(event.peerOrigin)?.id : undefined;
     if (!partner || event.kind !== "remote_call" || event.phase === "update") return;
     const travel = (way: "out" | "back"): void => void townNow.current?.mail.send(partner as PartnerId, way);
@@ -80,6 +102,9 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
     bootRuntime("#agent-app")
       .then(({ engine: booted, trace }) => {
         engine.current = booted;
+        workWithoutModel(booted);
+        setFixedSteps(!hasModel(booted));
+        if (!hasModel(booted)) settle();
         booted.onConsent = async (info) => {
           if (allowedRound.current === roundKey() && isPlannedRequest(info, caseFile.currentRound)) return "allow";
           const answer = await ask<ConsentInfo, ConsentAnswer>(setConsent, info);
@@ -106,8 +131,8 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const value = useMemo<Assistant>(
-    () => ({ open, close: () => setOpen(false), show: () => setOpen(true), mount, state, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
-    [open, setOpen, mount, state, consent, confirm, allowRound],
+    () => ({ open, close: () => setOpen(false), show: () => setOpen(true), mount, state, fixedSteps, say: sayInChat, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
+    [open, setOpen, mount, state, fixedSteps, consent, confirm, allowRound],
   );
   return <AssistantContext value={value}>{children}</AssistantContext>;
 };

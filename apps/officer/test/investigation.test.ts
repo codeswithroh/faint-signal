@@ -1,8 +1,10 @@
 import type { Receipt } from "@faint-signal/core";
-import { DRILLS, answerQuestion } from "@faint-signal/core";
+import { CAUSES, DRILLS, answerQuestion } from "@faint-signal/core";
 import { drillCause, drillRecords } from "@faint-signal/core/drill-truth";
 import { describe, expect, it } from "vitest";
+import { normalizePresentation } from "../../../vendor/agentify-website/runtime/cruse.js";
 import { isPlannedRequest, listedQuestion } from "../src/agent/request-check.ts";
+import { chatCard } from "../src/investigation/chat-card.ts";
 import { CaseActions } from "../src/investigation/case-actions.ts";
 import { CaseFile } from "../src/investigation/case-file.ts";
 import { strongestObjection } from "../src/investigation/objection.ts";
@@ -73,5 +75,15 @@ describe("what the agents may write", () => {
     const reply = await tools.get("write_brief")!({ objection: "Nothing speaks against it." });
     expect(reply).toMatchObject({ ok: true, objection: strongestObjection(file) });
     expect(file.snapshot().brief?.objection).toBe(strongestObjection(file));
+  });
+
+  it("hands the agent a chart of the desk's own percentages", () => {
+    const { file } = work(DRILLS[0]);
+    const finding = file.finding();
+    const card = chatCard(finding, false);
+    const drawn = normalizePresentation(card);
+    expect(drawn.issues).toEqual([]);
+    expect(drawn.presentation.components).toHaveLength(2);
+    expect(card.components[0]).toMatchObject({ series: [{ values: CAUSES.map((cause) => Math.round(finding.belief[cause] * 100)) }] });
   });
 });

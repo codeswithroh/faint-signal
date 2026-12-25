@@ -26,3 +26,16 @@
 #agent-app .ns-agents { border: 0; padding: 0 14px 12px; background: none; width: auto; }
 #agent-app .ns-agents h3 { display: none; }
 #agent-app .ns-anode { border: var(--rule); border-radius: 10px; background: var(--paper); }
+#agent-app .ns-widget { border: var(--rule); border-radius: 12px; background: var(--white); padding: 14px; animation: slip 0.45s var(--out); }
+#agent-app .ns-w-head { font-size: 15px; margin-bottom: 8px; }
+#agent-app .ns-rich svg { min-width: 0; }
+#agent-app .ns-rich svg text { font-size: 24px; font-family: var(--sans); }
+#agent-app .ns-rich svg rect { fill: var(--teal); stroke: var(--ink); stroke-width: 2; }
+#agent-app .ns-chart-legend, #agent-app .ns-widget .ns-rich > p { display: none; }
+#agent-app .ns-chart-data { border: 0; background: none; }
+#agent-app .ns-chart-data summary { padding: 4px 0; font-size: 13px; }
+#agent-app .ns-w-choices { display: grid; gap: 8px; }
+#agent-app .ns-w-choice { border: var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); padding: 10px 12px; text-align: left; transition: transform 0.25s var(--out), background 0.25s; }
+#agent-app .ns-w-choice:not(:disabled):hover, #agent-app .ns-w-choice:focus-visible { background: var(--teal); transform: translateY(-2px); }
+#agent-app .ns-w-ctitle { font-weight: 600; }
+#agent-app .ns-w-csub { font-size: 13px; color: var(--soft); }

@@ -1,5 +1,5 @@
-import { ArrowsClockwiseIcon, CheckIcon, ChecksIcon, HandPalmIcon, WarningIcon, XIcon } from "@phosphor-icons/react";
-import { memo, useEffect } from "react";
+import { ArrowsClockwiseIcon, CheckIcon, ChecksIcon, HandPalmIcon, ListNumbersIcon, PlayIcon, WarningIcon, XIcon } from "@phosphor-icons/react";
+import { memo, useEffect, useState } from "react";
 import { partnerAt } from "../investigation/partners.ts";
 import { caseFile } from "../session.ts";
 import { PARTNER_ICON } from "@faint-signal/look/partner-look";
@@ -40,6 +40,23 @@ const ConsentCard = () => {
   );
 };
 
+const FixedStepsNote = () => {
+  const { fixedSteps, say } = useAssistant();
+  const [started, setStarted] = useState(false);
+  if (!fixedSteps) return null;
+  const begin = (): void => {
+    setStarted(true);
+    say("Find out what fits this week.");
+  };
+  return (
+    <div className="fixed-steps">
+      <ListNumbersIcon size={20} weight="bold" />
+      <p><strong>No AI model connected.</strong> {started ? "Fixed steps decide what each agent does." : "Fixed steps decide what each agent does next. The agents, the four sites and their signed answers are real. Add a key under AI model settings to talk freely."}</p>
+      {!started && <button type="button" className="pill small" data-hint="Every organisation is asked one question, after you agree" onClick={begin}><PlayIcon size={16} weight="fill" /> Run a round</button>}
+    </div>
+  );
+};
+
 export const AssistantDrawer = () => {
   const { open, close, mount, state } = useAssistant();
   useEffect(mount, [mount]);
@@ -52,6 +69,7 @@ export const AssistantDrawer = () => {
         </header>
         {state === "waking" && <p className="drawer-note"><ArrowsClockwiseIcon size={18} className="spin" /> Loading the agents</p>}
         {state === "broken" && <p className="drawer-note"><WarningIcon size={18} /> The investigator could not load. You can still ask by hand on the desk.</p>}
+        <FixedStepsNote />
         <RuntimeSlots />
         <ConsentCard />
       </aside>

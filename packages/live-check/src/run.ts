@@ -2,6 +2,7 @@ import { appendFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 import type { Page } from "playwright-core";
 import { bridgeModel } from "./model-bridge.ts";
+import { watchTools } from "./trace-calls.ts";
 import type { TurnResult } from "./turns.ts";
 import { NEW_YORK_TURNS, TURNS } from "./turns.ts";
 
@@ -34,19 +35,20 @@ const readDesk = (page: Page): Promise<Pick<TurnResult, "leader" | "answers">> =
 const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
 page.on("pageerror", (error) => console.log("Page error:", error.message));
-const calls = await bridgeModel(page, { url: MODEL_URL, token: MODEL_TOKEN, model: MODEL });
+const modelCalls = MODEL_URL ? await bridgeModel(page, { url: MODEL_URL, token: MODEL_TOKEN, model: MODEL }) : null;
 if (PATIENCE > 1) await page.addInitScript(slowClock, { patience: PATIENCE, longWait: LONG_WAIT });
 if (NEW_YORK_WEEK) await page.addInitScript((sunday) => sessionStorage.setItem("own-case", JSON.stringify({ kind: "new-york", sunday })), NEW_YORK_WEEK);
 await page.goto(`${SITE}/desk`);
 await page.waitForFunction(() => "__nsweb" in window);
-await page.evaluate(() => {
+if (modelCalls) await page.evaluate(() => {
   const { engine } = (window as unknown as { __nsweb: { engine: { byokKey: string; top: { llm: { apiKey: string } } } } }).__nsweb;
   engine.byokKey = "live-check";
   engine.top.llm.apiKey = "live-check";
 });
+const calls = modelCalls ?? (await watchTools(page));
 const clicking = allowEverything(page);
 
-const lines = [`## ${MODEL}`, ""];
+const lines = [`## ${MODEL || "Fixed steps, no model"}`, ""];
 let before: TurnResult | null = null;
 let failures = 0;
 for (const { say, expect } of NEW_YORK_WEEK ? NEW_YORK_TURNS : TURNS) {

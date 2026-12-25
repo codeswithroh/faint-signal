@@ -1,0 +1,40 @@
+import type { Cause } from "@faint-signal/core";
+import { CAUSES, CAUSE_TEXT } from "@faint-signal/core";
+import type { Finding } from "./case-file.ts";
+
+const CHART_LABEL: Record<Cause, string> = { water: "Water", food: "Food", contagion: "People", coincidence: "Chance" };
+
+interface Choice {
+  title: string;
+  value: string;
+  subtitle: string;
+}
+
+const NEXT_ROUND: Choice = { title: "Ask the next round of questions", value: "next round", subtitle: "One more level from each organisation" };
+const DOUBT: Choice = { title: "What would change your mind?", value: "objection", subtitle: "Hear the strongest objection" };
+const SAMPLE: Choice = { title: "Request the sample in the brief", value: "sample", subtitle: "The desk asks you before it is marked as sent" };
+
+export interface ChatCard {
+  version: 1;
+  components: object[];
+}
+
+export const chatCard = ({ belief, cause }: Finding, written: boolean): ChatCard => {
+  const values = CAUSES.map((id) => Math.round(belief[id] * 100));
+  return {
+    version: 1,
+    components: [
+      {
+        kind: "chart",
+        id: "fits",
+        title: "How well each cause fits",
+        chartType: "bar",
+        unit: "%",
+        labels: CAUSES.map((id) => CHART_LABEL[id]),
+        series: [{ name: "Fit", values }],
+        summary: `${CAUSE_TEXT[cause].name} leads at ${values[CAUSES.indexOf(cause)]}%.`,
+      },
+      { kind: "choice", id: "next", title: "What next?", choosePrefix: "Next", options: written ? [DOUBT, SAMPLE] : [NEXT_ROUND, DOUBT] },
+    ],
+  };
+};

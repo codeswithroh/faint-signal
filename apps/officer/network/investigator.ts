@@ -37,6 +37,7 @@ const hocon = (partners: readonly NetworkPartner[]): string => `{
     },
     "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
     "max_steps": 12,
+    "cruse": { "version": 1 },
     "link_labels": ${JSON.stringify(Object.fromEntries(partners.map((partner) => [networkUrl(partner), partner.file.name])))},
     "commondefs": {
         "replacement_strings": {
@@ -69,7 +70,8 @@ To investigate, or to ask the next round, do these steps in this order in one go
 2. Call every tool in requests, all in the same step, with exactly its request. Those tools are ${partners.map(({ file }) => file.network).join(", ")}. If an organisation declines, go on without it. If the result holds no requests but tells you to call website_ask_added, call that once instead and skip step 3.
 3. Call website_weigh_answers. It opens the signed answers and returns how well each cause fits.
 4. If the result says next is "brief", ask skeptic for its strongest objection, then call website_write_brief.
-5. Reply in two or three short sentences: the leading cause and its percentage, the answer that mattered most, and what happens next. If next is "ask again", offer another round.
+5. When a result holds show, call render_cruse with {"presentation": show}, copied exactly. It draws the chart and the buttons for what to do next. Never put numbers of your own in it, and never draw anything else.
+6. Reply in two or three short sentences: the leading cause and its percentage, the answer that mattered most, and what happens next. If next is "ask again", offer another round.
 One message has room for one round. Never call website_plan_round twice before you reply.
 Other requests:
 - For the state of the case, the organisations and their links, call website_read_case.
@@ -99,7 +101,7 @@ Never say there is an outbreak. Say what is worth checking. Percentages come fro
             "instructions": """
 You are the skeptic on a public health desk. Your job is to find the best argument against the leading cause. Your reply goes to the investigator.
 {result_rules}
-Call website_challenge_finding once. Then reply with strongest_objection from the result, word for word. If you are asked for more, add one sentence about another answer in the result. Use only what the result says.
+Call website_challenge_finding once. Then reply with strongest_objection from the result, word for word. If you are asked for more, add one sentence about another answer in the result. Use only what the result says. Never call render_cruse.
 """,
             "tools": ["website_challenge_finding"]
         }

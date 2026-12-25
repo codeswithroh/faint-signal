@@ -48,7 +48,8 @@ const asStream = (message: { content?: string | null; tool_calls?: ToolCall[] },
     "data: [DONE]\n\n",
   ].join("");
 
-const agentOf = (tools: string[]): string => {
+const agentOf = (offered: string[]): string => {
+  const tools = offered.filter((tool) => tool !== "render_cruse");
   if (tools.includes("website_answer_question")) return "partner";
   return tools.includes("website_challenge_finding") && tools.length === 1 ? "skeptic" : "investigator";
 };

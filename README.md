@@ -43,7 +43,7 @@ Each organisation runs its own agent on its own website. The officer's browser b
 3. Press it again. The second round changes the answer.
 4. Press **Write the brief**, then see what the hidden cause was.
 
-This needs no account and no key. To let the agents run the case, press **Ask the investigator** and connect an AI provider with your own key.
+This needs no account and no key, and neither do the agents. Press **Ask the investigator**, then **Run a round**. With no AI model connected, fixed steps decide what each agent does, while the agents, the calls to the four sites and the signatures stay real. Connect an AI provider with your own key to ask in your own words.
 
 ## What you can do
 
@@ -79,6 +79,7 @@ flowchart LR
 3. **Answer.** The partner's server reads its private records, works out one level and signs it.
 4. **Weigh.** The browser checks each signature and updates the four causes with Bayes' rule. The model never does the sums and never writes a percentage of its own.
 5. **Argue.** Before a brief is written, a second agent looks for the answer that fits worst.
+6. **Show.** The investigator draws the result in the chat as a chart, with buttons for what to do next. The desk hands it the chart ready-made, so the numbers match.
 
 The agents run on the [open agentic web runtime](https://github.com/cognizant-ai-labs/agentic-web) from Cognizant AI Lab. Every site here publishes `agent-manifest.json`, `links.json` and its network file, so any other site can read what the agents may do before calling them.
 
@@ -167,6 +168,7 @@ The officer's site is at `http://localhost:4300`. The partners are on ports 4301
 | `npm run serve` | Serves all five on separate ports |
 | `npm test` | Runs the tests |
 | `npm run typecheck` | Checks the types |
+| `npm run check:agents` | Runs the agents through a whole case in a browser, with fixed steps or with the model in `MODEL_URL` |
 | `npm run backtest` | Runs every experiment again |
 
 ## What is in here
