@@ -58,17 +58,15 @@ const AT_ONCE: Courier = { deliver: () => Promise.resolve() };
 
 export class CaseActions {
   courier: Courier = AT_ONCE;
-  private card: ChatCard | null = null;
 
   constructor(private readonly file: CaseFile) {}
 
   readonly register = (actions: Actions): void => this.definitions().forEach((definition) => actions.register(definition));
 
-  readonly fillCard = (named: unknown): ChatCard | null => this.card && fillParts(named, this.card);
+  readonly fillCard = (named: unknown): ChatCard => fillParts(named, this.card);
 
-  private handOut(finding: Finding, written: boolean): ChatCard {
-    this.card = chatCard(finding, written);
-    return nameParts(this.card);
+  private get card(): ChatCard {
+    return chatCard(this.file.finding(), !!this.file.snapshot().brief);
   }
 
   async openReceipts(candidates: readonly unknown[]): Promise<{ finding: Finding; rejected: PartnerId[]; receipts: Receipt[] }> {
@@ -217,7 +215,7 @@ export class CaseActions {
       })),
       bad_signatures: rejected.map((id) => nameIn(panel, id)),
       ...describeFinding(finding),
-      ...(finding.next === "ask again" && { show: this.handOut(finding, false) }),
+      ...(finding.next === "ask again" && { show: nameParts(this.card) }),
       do_now: AFTER_WEIGHING[finding.next],
     };
   }
@@ -249,6 +247,6 @@ export class CaseActions {
     }
     const { brief: earlier } = this.file.snapshot();
     const brief = earlier ?? this.file.writeBrief(strongestObjection(this.file));
-    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, objection: brief.objection, suggested_sample: CAUSE_TEXT[brief.cause].sample, ...(earlier ? { do_now: BRIEF_UNCHANGED } : { show: this.handOut(this.file.finding(), true), do_now: AFTER_BRIEF }) };
+    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, objection: brief.objection, suggested_sample: CAUSE_TEXT[brief.cause].sample, ...(earlier ? { do_now: BRIEF_UNCHANGED } : { show: nameParts(this.card), do_now: AFTER_BRIEF }) };
   }
 }

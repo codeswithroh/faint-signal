@@ -81,7 +81,7 @@ flowchart LR
 3. **Answer.** The partner's server reads its private records, works out one level and signs it.
 4. **Weigh.** The browser checks each signature and updates the four causes with Bayes' rule. The model never does the sums and never writes a percentage of its own.
 5. **Argue.** Before a brief is written, a second agent looks for the answer that fits worst.
-6. **Show.** The investigator draws the result in the chat as a chart, with buttons for what to do next. The desk hands it the chart ready-made, so the numbers match.
+6. **Show.** The investigator draws the result in the chat as a chart, with buttons for what to do next. It only says which chart. The desk fills in the numbers, so a model can't make them up.
 
 The agents run on the [open agentic web runtime](https://github.com/cognizant-ai-labs/agentic-web) from Cognizant AI Lab. Every site here publishes `agent-manifest.json`, `links.json` and its network file, so any other site can read what the agents may do before calling them.
 

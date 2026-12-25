@@ -39,15 +39,33 @@ export const chatCard = ({ belief, cause }: Finding, written: boolean): ChatCard
   };
 };
 
-export const nameParts = ({ version, components }: ChatCard): ChatCard => ({ version, components: components.map(({ id }) => ({ id })) });
-
-const partsOf = (named: unknown): { id?: string }[] => {
-  const { components } = (named ?? {}) as { components?: unknown };
-  return Array.isArray(components) ? components : [];
+export const MENU: ChatCard = {
+  version: 1,
+  components: [
+    {
+      kind: "choice",
+      id: "menu",
+      title: "Ask me one of these",
+      choosePrefix: "Next",
+      options: [
+        { title: "Find out what fits this week", value: "round", subtitle: "One round of questions to every organisation" },
+        { title: "What would change your mind?", value: "objection", subtitle: "Hear the strongest objection" },
+        { title: "Ask the clinic for the ages of its patients", value: "ages", subtitle: "See what happens to a request for records" },
+      ],
+    },
+  ],
 };
 
-export const fillParts = (named: unknown, card: ChatCard): ChatCard | null => {
-  const wanted = new Set(partsOf(named).map((part) => part?.id));
-  const components = card.components.filter(({ id }) => wanted.has(id));
-  return components.length ? { version: 1, components } : null;
+export const nameParts = ({ version, components }: ChatCard): ChatCard => ({ version, components: components.map(({ id }) => ({ id })) });
+
+const idsIn = (named: unknown): string[] => {
+  const { components } = (named ?? {}) as { components?: unknown };
+  return Array.isArray(components) ? components.map((part) => part?.id) : [];
+};
+
+export const fillParts = (named: unknown, card: ChatCard): ChatCard => {
+  const ids = idsIn(named);
+  if (ids.includes(MENU.components[0].id)) return MENU;
+  const wanted = card.components.filter(({ id }) => ids.includes(id));
+  return { version: 1, components: wanted.length ? wanted : card.components };
 };

@@ -10,10 +10,11 @@ const readCard = (text: string): unknown => {
   }
 };
 
-export const withDeskCards = (fill: (named: unknown) => ChatCard | null) => (reply: Reply): Reply => ({
+export const withDeskCards = (fill: (named: unknown) => ChatCard) => (reply: Reply): Reply => ({
   ...reply,
   toolCalls: reply.toolCalls.map((call) => {
-    const card = call.function.name === "render_cruse" && fill(readCard(call.function.arguments));
-    return card ? { ...call, function: { ...call.function, arguments: JSON.stringify({ presentation: card }) } } : call;
+    if (call.function.name !== "render_cruse") return call;
+    const presentation = fill(readCard(call.function.arguments));
+    return { ...call, function: { ...call.function, arguments: JSON.stringify({ presentation }) } };
   }),
 });

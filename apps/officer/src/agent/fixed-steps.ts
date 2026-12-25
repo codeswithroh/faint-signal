@@ -1,6 +1,6 @@
 import type { NextStep, Result, Step, Turn } from "@faint-signal/look/agent/steps";
 import { answerQuestion, call, problemIn, readTurn, say } from "@faint-signal/look/agent/steps";
-import type { ChatCard } from "../investigation/chat-card.ts";
+import { MENU } from "../investigation/chat-card.ts";
 
 interface Opened {
   organisation: string;
@@ -66,23 +66,6 @@ const requestSample = ({ results }: Turn): Step => {
   const result = results.get("website_request_sample");
   if (!result) return call("website_request_sample");
   return say(problemIn(result) ?? "The request is marked as sent in the brief. This town has no lab, so nobody was contacted.");
-};
-
-const MENU: ChatCard = {
-  version: 1,
-  components: [
-    {
-      kind: "choice",
-      id: "menu",
-      title: "Ask me one of these",
-      choosePrefix: "Next",
-      options: [
-        { title: "Find out what fits this week", value: "round", subtitle: "One round of questions to every organisation" },
-        { title: "What would change your mind?", value: "objection", subtitle: "Hear the strongest objection" },
-        { title: "Ask the clinic for the ages of its patients", value: "ages", subtitle: "See what happens to a request for records" },
-      ],
-    },
-  ],
 };
 
 const offerMenu = ({ results }: Turn): Step =>
