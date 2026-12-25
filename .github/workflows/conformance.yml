@@ -45,6 +45,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run check:agents
+      - run: npm run check:pages && npm run check:agents
         env:
           SITE: https://faint-signal.vercel.app
