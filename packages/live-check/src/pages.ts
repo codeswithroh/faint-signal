@@ -33,7 +33,7 @@ const breakIn = async (browser: Browser): Promise<string[]> => {
 
 const liveWeek = async (browser: Browser): Promise<string[]> => {
   const page = await open(browser, "/desk");
-  const live = page.getByRole("button", { name: "Live", exact: true });
+  const live = page.locator(".own-tab", { hasText: "Live" });
   await live.click();
   await page.waitForFunction(() => document.querySelector('.own-tab[aria-pressed="true"]') || document.querySelector('.case-line[role="alert"]'), null, { timeout: 60_000 });
   if ((await live.getAttribute("aria-pressed")) !== "true") throw new Error("New York's records did not load.");
