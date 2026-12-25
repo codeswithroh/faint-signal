@@ -16,6 +16,13 @@ export interface PartnerFile {
   publicKey: JsonWebKey;
 }
 
+export const DAILY_RECORDS: Record<PartnerId, string> = {
+  water: "daily treatment readings and works logs",
+  pharmacy: "daily sales of stomach remedies",
+  school: "daily attendance registers",
+  clinic: "daily visit notes and triage reasons",
+};
+
 export const readingKey = (partner: PartnerId): string => `reading_${partner}`;
 
 export const toNetworkName = (name: string): string =>

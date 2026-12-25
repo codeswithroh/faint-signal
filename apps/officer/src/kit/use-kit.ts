@@ -1,6 +1,6 @@
 import type { PartnerId } from "@faint-signal/core";
 import { DRILLS, Random, STATES, simulateTown } from "@faint-signal/core";
-import { answerFromRows, formatCsv, readRecords, textOf, townRows } from "@faint-signal/signal-kit";
+import { DAILY_RECORDS, answerFromRows, formatCsv, readRecords, textOf, townRows } from "@faint-signal/signal-kit";
 import { useCallback, useMemo, useState } from "react";
 import { PARTNER } from "../investigation/partners.ts";
 import { saveFile } from "../ui/save-file.ts";
@@ -59,11 +59,11 @@ export const useKit = () => {
 
   const download = useCallback(async () => {
     if (!records || !result?.answers.length) return;
-    const { kind, owns, accent } = PARTNER[partner];
+    const { kind, accent } = PARTNER[partner];
     const title = name.trim() || `My ${kind.toLowerCase()}`;
     setProblem(null);
     try {
-      const bytes = await makeZip({ partner, name: title, kind, owns: records.sample ? "simulated records" : owns, accent, questions: result.answers.map(({ id }) => id), csv: records.csv, simulated: records.sample }, setProgress);
+      const bytes = await makeZip({ partner, name: title, kind, owns: records.sample ? "simulated records" : DAILY_RECORDS[partner], accent, questions: result.answers.map(({ id }) => id), csv: records.csv, simulated: records.sample }, setProgress);
       saveFile(`${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-desk.zip`, bytes, "application/zip");
     } catch (error) {
       setProgress(null);
