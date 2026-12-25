@@ -3,7 +3,8 @@ import { CAUSES, CAUSE_TEXT, DECISION, PARTNERS, QUESTIONS, describeQuestion, le
 import type { CaseFile, Finding, NextStep } from "./case-file.ts";
 import type { Courier } from "../agent/by-hand.ts";
 import { collectAnswers } from "../agent/by-hand.ts";
-import { chatCard } from "./chat-card.ts";
+import type { ChatCard } from "./chat-card.ts";
+import { chatCard, fillParts, nameParts } from "./chat-card.ts";
 import { strongestObjection } from "./objection.ts";
 import { isGenuine, membersOf, nameIn } from "./panel.ts";
 import { PARTNER } from "./partners.ts";
@@ -35,7 +36,7 @@ const guarded = <Args,>(work: (args: Args, context?: CallContext) => object | Pr
   };
 
 const AFTER_WEIGHING: Record<NextStep, string> = {
-  "ask again": "Call render_cruse once with the presentation in show, copied exactly. Then reply to the officer with the leading cause, its percentage and the answer that mattered most, and offer another round. One message has room for one round, so do not plan another yet.",
+  "ask again": "Call render_cruse once with show as its presentation. The desk fills in the chart and the buttons. Then reply to the officer with the leading cause, its percentage and the answer that mattered most, and offer another round. One message has room for one round, so do not plan another yet.",
   brief: "Ask skeptic for its strongest objection, then call website_write_brief.",
 };
 
@@ -49,7 +50,7 @@ const describeFinding = (finding: Finding): object => ({
   next: finding.next,
 });
 
-const AFTER_BRIEF = "The brief is on the desk. Call render_cruse once with the presentation in show, copied exactly. Then reply to the officer with the cause worth checking, its percentage and the objection, word for word. Do not write it again and do not request the sample unless the officer asks.";
+const AFTER_BRIEF = "The brief is on the desk. Call render_cruse once with show as its presentation. The desk fills in the chart and the buttons. Then reply to the officer with the cause worth checking, its percentage and the objection, word for word. Do not write it again and do not request the sample unless the officer asks.";
 
 const BRIEF_UNCHANGED = "This brief was already on the desk and has not changed. Do not draw it again. Answer only what the officer just asked, with the skeptic's objection if you have it.";
 
@@ -57,10 +58,18 @@ const AT_ONCE: Courier = { deliver: () => Promise.resolve() };
 
 export class CaseActions {
   courier: Courier = AT_ONCE;
+  private card: ChatCard | null = null;
 
   constructor(private readonly file: CaseFile) {}
 
   readonly register = (actions: Actions): void => this.definitions().forEach((definition) => actions.register(definition));
+
+  readonly fillCard = (named: unknown): ChatCard | null => this.card && fillParts(named, this.card);
+
+  private handOut(finding: Finding, written: boolean): ChatCard {
+    this.card = chatCard(finding, written);
+    return nameParts(this.card);
+  }
 
   async openReceipts(candidates: readonly unknown[]): Promise<{ finding: Finding; rejected: PartnerId[]; receipts: Receipt[] }> {
     const { drill, panel } = this.file.snapshot();
@@ -208,7 +217,7 @@ export class CaseActions {
       })),
       bad_signatures: rejected.map((id) => nameIn(panel, id)),
       ...describeFinding(finding),
-      ...(finding.next === "ask again" && { show: chatCard(finding, false) }),
+      ...(finding.next === "ask again" && { show: this.handOut(finding, false) }),
       do_now: AFTER_WEIGHING[finding.next],
     };
   }
@@ -240,6 +249,6 @@ export class CaseActions {
     }
     const { brief: earlier } = this.file.snapshot();
     const brief = earlier ?? this.file.writeBrief(strongestObjection(this.file));
-    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, objection: brief.objection, suggested_sample: CAUSE_TEXT[brief.cause].sample, ...(earlier ? { do_now: BRIEF_UNCHANGED } : { show: chatCard(this.file.finding(), true), do_now: AFTER_BRIEF }) };
+    return { written: true, cause: CAUSE_TEXT[brief.cause].name, fits: percent(brief.probability), settled: brief.settled, objection: brief.objection, suggested_sample: CAUSE_TEXT[brief.cause].sample, ...(earlier ? { do_now: BRIEF_UNCHANGED } : { show: this.handOut(this.file.finding(), true), do_now: AFTER_BRIEF }) };
   }
 }

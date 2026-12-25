@@ -11,3 +11,5 @@
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes slip { from { translate: 0 40px; opacity: 0; } }
 @keyframes stampin { from { scale: 1.35; opacity: 0; rotate: -4deg; } }
+.fixed-steps { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; border: var(--rule); border-radius: 12px; background: var(--white); padding: 12px 14px; font-size: 13.5px; line-height: 1.4; }
+.fixed-steps .pill { grid-column: 2; justify-self: start; }

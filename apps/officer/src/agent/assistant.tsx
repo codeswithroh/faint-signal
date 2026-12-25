@@ -1,14 +1,16 @@
 import { useKeptOpen } from "@faint-signal/look/use-kept-open";
+import { hasModel, prepareAgents } from "@faint-signal/look/agent/client";
 import type { PartnerId } from "@faint-signal/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { partnerAt } from "../investigation/partners.ts";
 import { useTown } from "../scene/town-canvas.tsx";
 import { caseActions, caseFile } from "../session.ts";
+import { withDeskCards } from "./desk-cards.ts";
+import { nextStep } from "./fixed-steps.ts";
 import { isPlannedRequest } from "./request-check.ts";
 import type { ConfirmItem, ConsentAnswer, ConsentInfo, Engine, TraceEvent } from "./runtime.ts";
 import { bootRuntime } from "./runtime.ts";
-import { hasModel, workWithoutModel } from "./without-model.ts";
 
 interface Waiting<Item, Answer> {
   item: Item;
@@ -24,7 +26,6 @@ interface Assistant {
   consent: Waiting<ConsentInfo, ConsentAnswer> | null;
   confirm: Waiting<ConfirmItem[], boolean> | null;
   fixedSteps: boolean;
-  say: (text: string) => void;
   allowRound: () => void;
   forget: () => void;
 }
@@ -40,19 +41,6 @@ export const useAssistant = (): Assistant => {
 const SETTINGS = "#agent-app [data-ns-slot='settings'] details";
 
 const WELCOME = "I question four organisations for you and work out which cause fits. They answer in levels, never in numbers.";
-
-const settle = (): void => {
-  document.querySelectorAll<HTMLDetailsElement>(SETTINGS).forEach((box) => { box.open = false; });
-  const welcome = document.querySelector("#agent-app .ns-msgs > .bot");
-  if (welcome) welcome.textContent = WELCOME;
-};
-
-const sayInChat = (text: string): void => {
-  const input = document.querySelector<HTMLInputElement>("#agent-app #ns-input");
-  if (!input) return;
-  input.value = text;
-  document.querySelector<HTMLButtonElement>("#agent-app #ns-send")?.click();
-};
 
 const roundKey = (): string => `${caseFile.snapshot().drill.id}:${caseFile.currentRound?.number ?? 0}`;
 
@@ -102,9 +90,8 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
     bootRuntime("#agent-app")
       .then(({ engine: booted, trace }) => {
         engine.current = booted;
-        workWithoutModel(booted);
+        prepareAgents(booted, WELCOME, nextStep, withDeskCards(caseActions.fillCard));
         setFixedSteps(!hasModel(booted));
-        if (!hasModel(booted)) settle();
         booted.onConsent = async (info) => {
           if (allowedRound.current === roundKey() && isPlannedRequest(info, caseFile.currentRound)) return "allow";
           const answer = await ask<ConsentInfo, ConsentAnswer>(setConsent, info);
@@ -131,7 +118,7 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const value = useMemo<Assistant>(
-    () => ({ open, close: () => setOpen(false), show: () => setOpen(true), mount, state, fixedSteps, say: sayInChat, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
+    () => ({ open, close: () => setOpen(false), show: () => setOpen(true), mount, state, fixedSteps, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
     [open, setOpen, mount, state, fixedSteps, consent, confirm, allowRound],
   );
   return <AssistantContext value={value}>{children}</AssistantContext>;

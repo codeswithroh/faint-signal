@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Message } from "../src/agent/fixed-steps.ts";
+import type { Message } from "@faint-signal/look/agent/steps";
 import { nextStep } from "../src/agent/fixed-steps.ts";
 
 const FRONT = ["website_plan_round", "website_weigh_answers", "website_write_brief", "website_request_sample", "skeptic", "water_desk", "clinic_desk", "render_cruse"];

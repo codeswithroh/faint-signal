@@ -3,6 +3,7 @@ import type { ModelCall } from "./model-bridge.ts";
 export interface TurnResult {
   reply: string;
   calls: ModelCall[];
+  toolsRun: ModelCall[];
   leader: { cause: string; percent: number } | null;
   answers: number;
 }
@@ -14,8 +15,8 @@ export interface Turn {
 
 const asksPartner = ({ calls }: TurnResult): boolean => calls.some((call) => call.agent === "investigator" && call.asked.some((name) => name.split(" ")[0].endsWith("_desk")));
 const namesLeader = ({ reply, leader }: TurnResult): boolean => !!leader && reply.includes(`${leader.percent}`);
-const drawsTheDesk = ({ calls, leader }: TurnResult): boolean => {
-  const drawn = calls.flatMap((call) => call.asked).find((name) => name.startsWith("render_cruse "));
+const drawsTheDesk = ({ toolsRun, leader }: TurnResult): boolean => {
+  const drawn = toolsRun.flatMap((call) => call.asked).find((name) => name.startsWith("render_cruse "));
   const chart = drawn && JSON.parse(drawn.slice("render_cruse ".length)).presentation?.components?.find((part: { kind?: string }) => part.kind === "chart");
   return !!leader && !!chart && Math.max(...chart.series[0].values) === leader.percent;
 };

@@ -45,21 +45,22 @@ if (modelCalls) await page.evaluate(() => {
   engine.byokKey = "live-check";
   engine.top.llm.apiKey = "live-check";
 });
-const calls = modelCalls ?? (await watchTools(page));
+const toolsRun = await watchTools(page);
+const calls = modelCalls ?? toolsRun;
 const clicking = allowEverything(page);
 
 const lines = [`## ${MODEL || "Fixed steps, no model"}`, ""];
 let before: TurnResult | null = null;
 let failures = 0;
 for (const { say, expect } of NEW_YORK_WEEK ? NEW_YORK_TURNS : TURNS) {
-  const from = calls.length;
+  const [from, toolsFrom] = [calls.length, toolsRun.length];
   const begins = Date.now();
   const reply = await Promise.race([
     page.evaluate((text) => (window as unknown as { __nsweb: { engine: { run(text: string): Promise<string> } } }).__nsweb.engine.run(text).catch((error: Error) => `ERROR ${error.message}`), say),
     new Promise<string>((resolve) => setTimeout(() => resolve("ERROR the turn took too long"), TURN_LIMIT)),
   ]);
   await page.waitForTimeout(1500);
-  const now: TurnResult = { reply: String(reply), calls: calls.slice(from), ...(await readDesk(page)) };
+  const now: TurnResult = { reply: String(reply), calls: calls.slice(from), toolsRun: toolsRun.slice(toolsFrom), ...(await readDesk(page)) };
   const checks = Object.entries(expect).map(([name, test]) => ({ name, ok: test(now, before) }));
   failures += checks.filter(({ ok }) => !ok).length;
   lines.push(

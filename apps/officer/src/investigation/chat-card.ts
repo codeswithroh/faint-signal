@@ -16,7 +16,7 @@ const SAMPLE: Choice = { title: "Request the sample in the brief", value: "sampl
 
 export interface ChatCard {
   version: 1;
-  components: object[];
+  components: { id: string; [field: string]: unknown }[];
 }
 
 export const chatCard = ({ belief, cause }: Finding, written: boolean): ChatCard => {
@@ -37,4 +37,17 @@ export const chatCard = ({ belief, cause }: Finding, written: boolean): ChatCard
       { kind: "choice", id: "next", title: "What next?", choosePrefix: "Next", options: written ? [DOUBT, SAMPLE] : [NEXT_ROUND, DOUBT] },
     ],
   };
+};
+
+export const nameParts = ({ version, components }: ChatCard): ChatCard => ({ version, components: components.map(({ id }) => ({ id })) });
+
+const partsOf = (named: unknown): { id?: string }[] => {
+  const { components } = (named ?? {}) as { components?: unknown };
+  return Array.isArray(components) ? components : [];
+};
+
+export const fillParts = (named: unknown, card: ChatCard): ChatCard | null => {
+  const wanted = new Set(partsOf(named).map((part) => part?.id));
+  const components = card.components.filter(({ id }) => wanted.has(id));
+  return components.length ? { version: 1, components } : null;
 };

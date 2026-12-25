@@ -42,7 +42,7 @@ export const Desk = ({ partner }: { partner: PartnerFile }) => {
           <a href="./agent-manifest.json">Agent manifest <ArrowUpRightIcon size={15} weight="bold" /></a>
         </nav>
       </footer>
-      <DeskDrawer open={talking} onClose={() => setTalking(false)} />
+      <DeskDrawer partner={partner} open={talking} onClose={() => setTalking(false)} />
     </>
   );
 };

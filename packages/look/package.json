@@ -6,6 +6,9 @@
   "license": "MIT",
   "exports": {
     "./look.css": "./src/look.css",
+    "./agent/client": "./src/agent/client.ts",
+    "./agent/fixed-steps-note": "./src/agent/fixed-steps-note.tsx",
+    "./agent/steps": "./src/agent/steps.ts",
     "./copy-button": "./src/copy-button.tsx",
     "./dial": "./src/dial.tsx",
     "./partner-look": "./src/partner-look.ts",

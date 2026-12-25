@@ -39,3 +39,6 @@
 #agent-app .ns-w-choice:not(:disabled):hover, #agent-app .ns-w-choice:focus-visible { background: var(--teal); transform: translateY(-2px); }
 #agent-app .ns-w-ctitle { font-weight: 600; }
 #agent-app .ns-w-csub { font-size: 13px; color: var(--soft); }
+#agent-app .ns-msg { overflow-wrap: anywhere; }
+#agent-app .ns-msg code { font-size: 12px; font-weight: 400; white-space: normal; overflow-wrap: anywhere; }
+#agent-app .ns-msg ul { padding-left: 18px; list-style: disc; }
