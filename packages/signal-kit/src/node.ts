@@ -8,7 +8,7 @@ import type { SiteFiles } from "./files.ts";
 import { publicFiles } from "./files.ts";
 import type { PartnerFile } from "./partner.ts";
 
-export { createHandler, createMcpDesk } from "./handler.ts";
+export { SIGNING_KEY_FILE, createHandler, createMcpDesk } from "./handler.ts";
 
 const run = promisify(execFile);
 const KIT = fileURLToPath(new URL("../", import.meta.url));

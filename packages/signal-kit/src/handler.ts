@@ -11,6 +11,7 @@ import { parseCsv } from "./rows.ts";
 
 type Request = IncomingMessage & { body?: unknown };
 
+export const SIGNING_KEY_FILE = "signing-key.json";
 const LARGEST_BODY = 2048;
 
 const readBody = async (request: Request): Promise<unknown> => {
@@ -28,19 +29,17 @@ const readRows = (folder: string) => async (caseRef: string): Promise<Row[]> => 
   return parseCsv(await open(caseRef).catch(() => open("records")));
 };
 
-type KeyReader = () => string | undefined;
-
-const fromSecret: KeyReader = () => process.env.SIGNING_JWK;
 const NO_KEY: DeskReply = { status: 503, body: { ok: false, reason: "This desk has no signing key yet. Set SIGNING_JWK." } };
 const UNREADABLE: DeskReply = { status: 500, body: { ok: false, reason: "The desk could not read its own records." } };
 
-const openDesk = (root: string, privateKey: KeyReader) => {
+const openDesk = (root: string) => {
   const folder = join(root, "private");
+  const storedKey = readFile(join(folder, SIGNING_KEY_FILE), "utf8").catch(() => undefined);
   const partner = readFile(join(folder, "partner.json"), "utf8").then((text) => JSON.parse(text) as PartnerFile);
   const reply = async (body: unknown): Promise<DeskReply> => {
-    const key = privateKey();
-    if (!key) return NO_KEY;
     try {
+      const key = (await storedKey) ?? process.env.SIGNING_JWK;
+      if (!key) return NO_KEY;
       return await answerRequest(body, { partner: await partner, privateKey: JSON.parse(key), loadRows: readRows(folder) });
     } catch (error) {
       console.error("The desk could not answer", error);
@@ -50,8 +49,8 @@ const openDesk = (root: string, privateKey: KeyReader) => {
   return { partner, reply };
 };
 
-export const createHandler = (root: string, privateKey: KeyReader = fromSecret) => {
-  const desk = openDesk(root, privateKey);
+export const createHandler = (root: string) => {
+  const desk = openDesk(root);
   return async (request: Request, response: ServerResponse): Promise<void> => {
     const send = ({ status, body }: DeskReply): void => {
       response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" });
@@ -62,7 +61,7 @@ export const createHandler = (root: string, privateKey: KeyReader = fromSecret) 
   };
 };
 
-export const createMcpDesk = (root: string, privateKey: KeyReader = fromSecret) => {
-  const desk = openDesk(root, privateKey);
+export const createMcpDesk = (root: string) => {
+  const desk = openDesk(root);
   return serveMcp(async () => deskMcp(await desk.partner, (question, caseRef) => desk.reply({ question, caseRef })));
 };

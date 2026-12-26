@@ -18,6 +18,8 @@ A water utility, a pharmacy, a school district and a clinic each notice somethin
 
 Each organisation runs its own agent on its own website. The officer's browser brings them together, so there is no shared database and no company in the middle holding everyone's data.
 
+The four organisations in the demo are simulated. To save resources, one Vercel project serves all five addresses. Each address is its own origin with its own server function, and that function holds only its own records and signing key. A real organisation would host its own site, and [the kit](docs/kit.md) makes one that does.
+
 > [!NOTE]
 > Tarrow and its four organisations are simulated, and every page says so. Faint Signal says what is worth checking. It never declares an outbreak.
 
@@ -162,7 +164,6 @@ You need Node.js 22 or newer.
 git clone https://github.com/codeswithroh/faint-signal.git
 cd faint-signal
 npm install
-npm run keys
 npm run build:town -- local
 npm run serve
 ```
@@ -171,8 +172,7 @@ The officer's site is at `http://localhost:4300`. The partners are on ports 4301
 
 | Command | What it does |
 |---|---|
-| `npm run keys` | Makes a signing key for each partner in `.keys/`, which git ignores |
-| `npm run build:town -- local` | Builds all five sites |
+| `npm run build:town -- local` | Builds all five sites. The first run makes a signing key for each partner in `.keys/`, which git ignores |
 | `npm run serve` | Serves all five on separate ports |
 | `npm test` | Runs the tests |
 | `npm run partner -- …` | Turns a CSV into a finished partner site |
@@ -190,7 +190,7 @@ packages/mcp          serves the desks and the reasoning to MCP clients
 packages/look         colours, type and controls shared by all five sites
 packages/backtest     the experiments and their results
 skills                instructions for coding agents that add a partner
-sites                 hosting settings for the four partners
+scripts               builds and serves the five sites
 town                  names, addresses and public keys
 vendor                the runtime, pinned to one commit
 brand                 the logo and how it is drawn

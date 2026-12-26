@@ -5,10 +5,10 @@ Faint Signal runs five [MCP](https://modelcontextprotocol.io) servers. They spea
 | Server | Address | Tools |
 |---|---|---|
 | The officer's desk | `https://faint-signal.vercel.app/api/mcp` | `list_organisations`, `plan_round`, `weigh_answers` |
-| Tarrow Water | `https://tarrow-water.vercel.app/api/mcp` | `list_questions`, `ask_level` |
-| Quay Street Pharmacy | `https://tarrow-pharmacy.vercel.app/api/mcp` | the same two |
-| Tarrow Schools | `https://tarrow-schools.vercel.app/api/mcp` | the same two |
-| Riverside Clinic | `https://tarrow-clinic.vercel.app/api/mcp` | the same two |
+| Tarrow Water | `https://tarrow-water-desk.vercel.app/api/mcp` | `list_questions`, `ask_level` |
+| Quay Street Pharmacy | `https://tarrow-pharmacy-desk.vercel.app/api/mcp` | the same two |
+| Tarrow Schools | `https://tarrow-schools-desk.vercel.app/api/mcp` | the same two |
+| Riverside Clinic | `https://tarrow-clinic-desk.vercel.app/api/mcp` | the same two |
 
 The [kit page](https://faint-signal.vercel.app/kit) has a button that copies settings for all five.
 

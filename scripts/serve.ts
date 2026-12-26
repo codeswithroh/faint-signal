@@ -6,20 +6,19 @@ import { extname, join, normalize } from "node:path";
 import { PARTNERS } from "@faint-signal/core";
 import { headersFor } from "@faint-signal/signal-kit";
 import { createHandler, createMcpDesk } from "@faint-signal/signal-kit/node";
+import { OFFICER_PAGES, functionFolder, staticFolder } from "./hosting.ts";
 import { createOfficerMcp } from "./officer-mcp.ts";
-import { ROOT, TOWN, signingKey } from "./town.ts";
+import { TOWN } from "./town.ts";
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png",
 };
 
-const PAGES: ReadonlySet<string> = new Set(["/desk", "/evidence", "/break-in", "/kit"]);
-
 type Handler = (request: IncomingMessage, response: ServerResponse) => Promise<void>;
 
 const findFile = async (folder: string, path: string): Promise<string | null> => {
-  for (const name of [path, join(path, "index.html"), ...(PAGES.has(path) ? ["index.html"] : [])]) {
+  for (const name of [path, join(path, "index.html"), ...(OFFICER_PAGES.includes(path) ? ["index.html"] : [])]) {
     const file = join(folder, name);
     if ((await stat(file).catch(() => null))?.isFile()) return file;
   }
@@ -40,12 +39,11 @@ const serve = (port: number, folder: string, functions: Record<string, Handler>)
 const portOf = (address: string): number => Number(new URL(address).port);
 
 const officerPort = Number(process.env.OFFICER_PORT ?? portOf(TOWN.officer.local));
-serve(officerPort, join(ROOT, "apps/officer/dist"), { "/api/mcp": createOfficerMcp("local") });
+serve(officerPort, staticFolder(), { "/api/mcp": createOfficerMcp("local") });
 console.log(`Officer: http://localhost:${officerPort}`);
 for (const id of PARTNERS) {
-  const { site, local, name } = TOWN.partners[id];
-  const output = join(ROOT, "sites", site, ".vercel/output");
-  const [desk, key] = [join(output, "functions/api/answer.func"), () => signingKey(id)];
-  serve(portOf(local), join(output, "static"), { "/api/answer": createHandler(desk, key), "/api/mcp": createMcpDesk(desk, key) });
+  const { local, name } = TOWN.partners[id];
+  const desk = functionFolder("answer", id);
+  serve(portOf(local), staticFolder(id), { "/api/answer": createHandler(desk), "/api/mcp": createMcpDesk(desk) });
   console.log(`${name}: ${local}`);
 }

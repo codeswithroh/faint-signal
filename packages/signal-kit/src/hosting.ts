@@ -19,7 +19,5 @@ export const headersFor = (path: string): Record<string, string> =>
 export const vercelHeaders = (): object[] =>
   HEADER_RULES.map((rule) => ({ source: rule.source, headers: Object.entries(rule.headers).map(([key, value]) => ({ key, value })) }));
 
-export const buildOutputRoutes = (): object[] => [
-  ...HEADER_RULES.map((rule) => ({ src: `^${rule.source}$`, headers: rule.headers, continue: true })),
-  { handle: "filesystem" },
-];
+export const headerRoutes = (rules: readonly HeaderRule[]): object[] =>
+  rules.map((rule) => ({ src: `^${rule.source}$`, headers: rule.headers, continue: true }));

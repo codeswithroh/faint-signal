@@ -7,7 +7,7 @@ import type { PartnerId, Receipt } from "@faint-signal/core";
 import { DRILLS, PARTNERS, createKeyPair, questionsFor } from "@faint-signal/core";
 import { drillRecords } from "@faint-signal/core/drill-truth";
 import { completePartner, formatCsv, townRows } from "@faint-signal/signal-kit";
-import { createMcpDesk, writeFiles } from "@faint-signal/signal-kit/node";
+import { SIGNING_KEY_FILE, createMcpDesk, writeFiles } from "@faint-signal/signal-kit/node";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { afterAll, describe, expect, it } from "vitest";
 import { officerMcp } from "../../../apps/officer/mcp/desk-tools.ts";
@@ -36,8 +36,8 @@ const openDesk = async (id: PartnerId) => {
   const { publicKey, privateKey } = await createKeyPair();
   const folder = await mkdtemp(join(tmpdir(), "desk-"));
   const partner = completePartner({ partner: id, name: `The ${id} desk`, kind: id, owns: "", accent: "#000", callers: [], officerUrl: "", caseRef: drill.id, simulated: true, publicKey });
-  await writeFiles(folder, { "private/partner.json": JSON.stringify(partner), "private/records.csv": formatCsv(townRows(drillRecords(drill.id), id, drill.endDate)) });
-  const site = await listen(createMcpDesk(folder, () => JSON.stringify(privateKey)));
+  await writeFiles(folder, { "private/partner.json": JSON.stringify(partner), [`private/${SIGNING_KEY_FILE}`]: JSON.stringify(privateKey), "private/records.csv": formatCsv(townRows(drillRecords(drill.id), id, drill.endDate)) });
+  const site = await listen(createMcpDesk(folder));
   return { contact: { id, name: partner.name, kind: id, site, publicKey }, client: await connectTo(site) };
 };
 

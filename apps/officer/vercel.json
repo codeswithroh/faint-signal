@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "cd ../.. && npm ci --include=dev",
-  "buildCommand": "cd ../.. && npx tsx scripts/build-officer.ts live",
+  "buildCommand": "cd ../.. && npm run build:town -- live",
+  "ignoreCommand": "cd ../.. && git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- apps packages scripts town vendor package.json package-lock.json",
   "git": {
     "deploymentEnabled": {
       "next": false

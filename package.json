@@ -22,7 +22,7 @@
     "backtest": "node scripts/backtest.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "build:town": "node scripts/build-town.mjs",
+    "build:town": "tsx scripts/keys.ts && tsx scripts/build-town.ts",
     "serve": "tsx scripts/serve.ts",
     "dev": "OFFICER_PORT=4310 tsx scripts/serve.ts & npm run dev --workspace apps/officer"
   },

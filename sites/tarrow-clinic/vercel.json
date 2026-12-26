@@ -1,11 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "cd ../.. && npm ci --include=dev",
-  "buildCommand": "cd ../.. && npx tsx scripts/build-partner.ts tarrow-clinic",
   "git": {
-    "deploymentEnabled": {
-      "next": false
-    }
+    "deploymentEnabled": false
   }
 }

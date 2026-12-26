@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [faint-signal, tarrow-water, tarrow-pharmacy, tarrow-schools, tarrow-clinic]
+        site: [faint-signal, tarrow-water-desk, tarrow-pharmacy-desk, tarrow-schools-desk, tarrow-clinic-desk]
     steps:
       - uses: actions/checkout@v4
         with:
