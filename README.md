@@ -10,7 +10,7 @@
 [![conformance](https://github.com/codeswithroh/faint-signal/actions/workflows/conformance.yml/badge.svg)](https://github.com/codeswithroh/faint-signal/actions/workflows/conformance.yml)
 [![licence](https://img.shields.io/badge/licence-MIT-1f5e5b)](LICENSE)
 
-[Open the site](https://faint-signal.vercel.app) · [Go to the desk](https://faint-signal.vercel.app/desk) · [See the tests](https://faint-signal.vercel.app/evidence) · [Add a partner](https://faint-signal.vercel.app/kit)
+[Watch the video](https://youtu.be/xa8KK0nSwIo) · [Open the site](https://faint-signal.vercel.app) · [Go to the desk](https://faint-signal.vercel.app/desk) · [See the tests](https://faint-signal.vercel.app/evidence) · [Add a partner](https://faint-signal.vercel.app/kit)
 
 </div>
 
