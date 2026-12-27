@@ -1,5 +1,5 @@
 import type { Answers, PartnerId, Receipt } from "@faint-signal/core";
-import { CAUSES, CAUSE_TEXT, DECISION, DRILLS, PARTNERS, Reasoner, describeQuestion, levelText, objectionFrom, questionsFor, verifyReceipt } from "@faint-signal/core";
+import { DECISION, DRILLS, PARTNERS, Reasoner, describeQuestion, findingFrom, levelText, nextQuestions, questionsFor, verifyReceipt } from "@faint-signal/core";
 import tables from "@faint-signal/core/tables.json" with { type: "json" };
 import { McpServer, receiptShape, refused, told, z } from "@faint-signal/mcp";
 
@@ -20,7 +20,6 @@ const INSTRUCTIONS = `This desk helps a public health officer work out what conn
 Say what is worth checking. Never declare an outbreak. The town and its organisations are simulated.`;
 
 const reasoner = new Reasoner(tables);
-const percent = (value: number): number => Math.round(value * 100);
 const receipts = z.array(receiptShape).max(24).describe("Every receipt from this case so far, exactly as ask_level returned it.");
 const ownKeys = z
   .partialRecord(z.enum(PARTNERS), z.object({ kty: z.literal("EC"), crv: z.literal("P-256"), x: z.string().max(60), y: z.string().max(60) }).loose())
@@ -37,28 +36,6 @@ const problemWith = async (all: readonly Receipt[], keyOf: (id: PartnerId) => Js
     if (!(await verifyReceipt(receipt, keyOf(receipt.partner)))) return `The signature on ${receipt.question} is not genuine, so nothing was weighed.`;
   }
   return null;
-};
-
-const nextQuestions = (answers: Answers) =>
-  reasoner.nextRound(answers).map(({ question, bits }) => ({ organisation: question.partner, question: question.id, ask: question.ask, bits: Number(bits.toFixed(3)) }));
-
-const finding = (answers: Answers) => {
-  const belief = reasoner.belief(answers);
-  const { cause, probability } = reasoner.leading(answers);
-  const settled = probability >= DECISION.confident;
-  const next = settled || !reasoner.nextRound(answers).length ? "brief" : "ask again";
-  return {
-    leading: CAUSE_TEXT[cause].name,
-    percent: percent(probability),
-    zone: reasoner.zone(answers),
-    settled,
-    next,
-    causes: CAUSES.map((id) => ({ cause: CAUSE_TEXT[id].name, percent: percent(belief[id]) })),
-    objection: objectionFrom({ dissent: reasoner.dissent(answers), flips: reasoner.flips(answers) }),
-    without: reasoner.withoutEach(answers).map(({ partner, cause: left, probability: chance, holds }) => ({ organisation: partner, leading: CAUSE_TEXT[left].name, percent: percent(chance), holds })),
-    checkFirst: reasoner.suspect(answers)?.partner ?? null,
-    sample: CAUSE_TEXT[cause].sample,
-  };
 };
 
 export const officerMcp = (contacts: readonly Contact[]): McpServer => {
@@ -97,7 +74,7 @@ export const officerMcp = (contacts: readonly Contact[]): McpServer => {
     async (input) => {
       const problem = await checked(input.receipts, input.publicKeys);
       if (problem) return refused(problem);
-      const round = nextQuestions(answersFrom(input.receipts));
+      const round = nextQuestions(reasoner, answersFrom(input.receipts));
       return told(round.length ? round.map(({ organisation, question }) => `${organisation}: ${question}`).join("\n") : "No remaining question is worth asking.", { round });
     },
   );
@@ -125,7 +102,7 @@ export const officerMcp = (contacts: readonly Contact[]): McpServer => {
     async (input) => {
       const problem = await checked(input.receipts, input.publicKeys);
       if (problem) return refused(problem);
-      const found = finding(answersFrom(input.receipts));
+      const found = findingFrom(reasoner, answersFrom(input.receipts));
       const read = input.receipts.map(({ question, level }) => `${describeQuestion(question).short}: ${levelText(level)}`).join("\n");
       const place = found.zone ? ` in the ${found.zone} zone` : "";
       return told(`${read}\n\n${found.leading} leads at ${found.percent}%${place}. Next: ${found.next}.\nStrongest objection: ${found.objection}${found.checkFirst ? `\nThe ${found.checkFirst} answers look broken. Ring them before acting.` : ""}`, found);

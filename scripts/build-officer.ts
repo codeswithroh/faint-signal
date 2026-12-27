@@ -14,6 +14,7 @@ export const buildOfficer = async (place: Place): Promise<void> => {
   process.env.VITE_PLACE = place;
   await build({ root, configFile: join(root, "vite.config.ts"), logLevel: "warn", build: { outDir: folder } });
   await copyRuntime(folder);
+  await bundle({ "bridge/bridge-actions": join(root, "bridge/shared-reads.ts") }, folder);
   await writeFiles(folder, officerFiles(PARTNERS.map((id) => ({ file: partnerFile(id, place), origin: TOWN.partners[id][place] }))));
   await Promise.all([
     buildNetwork(folder, NETWORK_NAME),

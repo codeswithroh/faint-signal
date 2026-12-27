@@ -48,7 +48,24 @@ const watchAgents = async (browser: Browser): Promise<string[]> => {
   return [`Watch the agents: ${new URL(page.url()).pathname} has answers`];
 };
 
+const callFromAnotherSite = async (browser: Browser): Promise<string[]> => {
+  const { allowed_peers: [caller] } = (await (await fetch(`${SITE}/agent-manifest.json`)).json()) as { allowed_peers: string[] };
+  const page = await browser.newPage();
+  await page.goto(caller);
+  const found = await page.evaluate(async (site) => {
+    const { ActionBridgeClient } = await import(new URL("/runtime/action-transport.js", location.href).href);
+    const bridge = new ActionBridgeClient(`${site}/bridge/action-bridge.html`, "Faint Signal");
+    await bridge.connect();
+    const levels = [{ question: "water.cloudiness.north", level: 3 }, { question: "water.works.all", level: 3 }];
+    const reply = await bridge.request("execute", { name: "weigh_levels", args: { levels }, requestId: crypto.randomUUID() });
+    bridge.dispose();
+    return reply as { ok: boolean; leading?: string; percent?: number; reason?: string };
+  }, SITE);
+  if (!found.ok) throw new Error(`Another site could not call the desk: ${found.reason}`);
+  return [`Called from ${new URL(caller).host}: ${found.leading}, ${found.percent}%`];
+};
+
 const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
-const reports = await Promise.all([breakIn(browser), liveWeek(browser), watchAgents(browser)]);
+const reports = await Promise.all([breakIn(browser), liveWeek(browser), watchAgents(browser), callFromAnotherSite(browser)]);
 await browser.close();
 console.log(reports.flat().join("\n"));

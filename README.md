@@ -87,6 +87,8 @@ flowchart LR
 
 The agents run on the [open agentic web runtime](https://github.com/cognizant-ai-labs/agentic-web) from Cognizant AI Lab. Every site here publishes `agent-manifest.json`, `links.json` and its network file, so any other site can read what the agents may do before calling them.
 
+Other agent sites can call this one while a visitor is on their page. The desk shares two reads with every site: `list_questions` gives the twelve questions, and `weigh_levels` takes levels the caller already has and returns the likely cause, the strongest objection and the next question to ask. Neither can see the open case or contact an organisation. The four partner sites still answer only this desk's page.
+
 There are twelve questions in all, and [docs/method.md](docs/method.md) lists each one with the reasoning behind the levels.
 
 ## What leaves the building
