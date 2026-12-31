@@ -1,0 +1,10 @@
+.outside { display: grid; gap: 12px; border-top: var(--rule); padding-top: 12px; }
+.outside h3 { font-size: 21px; }
+.outside > div { display: grid; gap: 7px; }
+.outside p { display: flex; gap: 6px; align-items: center; font-size: 13.5px; font-weight: 600; }
+.outside p svg:first-child { color: var(--deep); flex: none; }
+.outside a { margin-left: auto; display: inline-flex; gap: 3px; align-items: center; font-size: 12px; font-weight: 500; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.outside-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.outside-picks button { height: 32px; padding: 0 11px; border: var(--rule); border-radius: 999px; background: var(--white); font-size: 13px; font-weight: 600; transition: background 0.2s, translate 0.3s var(--out); }
+.outside-picks button:hover:not(:disabled) { background: var(--teal); translate: 0 -2px; }
+.outside-picks button:disabled { color: var(--soft); cursor: progress; }

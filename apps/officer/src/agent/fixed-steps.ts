@@ -1,6 +1,8 @@
 import type { NextStep, Result, Step, Turn } from "@faint-signal/look/agent/steps";
 import { answerQuestion, call, problemIn, readTurn, say } from "@faint-signal/look/agent/steps";
+import { OUTSIDE } from "../../outside/outside-sites.ts";
 import { MENU } from "../investigation/chat-card.ts";
+import { RECALLS, RIVER, checkRecalls, checkRiver, listRecalls, lookOutside, readRiver } from "./outside-steps.ts";
 
 interface Opened {
   organisation: string;
@@ -74,6 +76,8 @@ const offerMenu = ({ results }: Turn): Step =>
 const refuseRecords = (): Step => say("The organisations share only levels from 0 to 3. Nobody here holds names, ages or counts, so there is nothing to ask for.");
 
 const INTENTS: readonly [RegExp, (turn: Turn) => Step][] = [
+  [/\brecalls?\b/i, checkRecalls],
+  [/\b(river|flood|weather)\b/i, checkRiver],
   [/\b(ages?|names?|address(es)?|counts?|records?|how many)\b/i, refuseRecords],
   [/\b(change your mind|against|objection)\b/i, objection],
   [/\bsample\b/i, requestSample],
@@ -86,6 +90,9 @@ const ROLES: readonly [string, (turn: Turn) => Step][] = [
   ["website_answer_question", (turn) => answerQuestion(turn)],
   ["website_plan_round", front],
   ["website_challenge_finding", challenge],
+  [OUTSIDE.food.tool, lookOutside],
+  [RECALLS, listRecalls],
+  [RIVER, readRiver],
 ];
 
 export const nextStep: NextStep = (messages, tools) => {

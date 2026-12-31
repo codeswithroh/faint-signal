@@ -28,6 +28,7 @@ interface Assistant {
   fixedSteps: boolean;
   begun: boolean;
   runRound: () => void;
+  say: (text: string) => void;
   allowRound: () => void;
   forget: () => void;
 }
@@ -118,6 +119,11 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
     setBegun(true);
   }, [setOpen]);
 
+  const say = useCallback((text: string) => {
+    setOpen(true);
+    sayInChat(text);
+  }, [setOpen]);
+
   useEffect(() => {
     if (begun && state === "ready") sayInChat(FIRST_REQUEST);
   }, [begun, state]);
@@ -131,8 +137,8 @@ export const AssistantProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const value = useMemo<Assistant>(
-    () => ({ open, close: () => setOpen(false), show: () => setOpen(true), mount, state, fixedSteps, begun, runRound, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
-    [open, setOpen, mount, state, fixedSteps, begun, runRound, consent, confirm, allowRound],
+    () => ({ open, close: () => setOpen(false), show: () => setOpen(true), mount, state, fixedSteps, begun, runRound, say, consent, confirm, allowRound, forget: () => engine.current?.resetHistory() }),
+    [open, setOpen, mount, state, fixedSteps, begun, runRound, say, consent, confirm, allowRound],
   );
   return <AssistantContext value={value}>{children}</AssistantContext>;
 };

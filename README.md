@@ -89,6 +89,8 @@ The agents run on the [open agentic web runtime](https://github.com/cognizant-ai
 
 Other agent sites can call this one while a visitor is on their page. The desk shares two reads with every site: `list_questions` gives the twelve questions, and `weigh_levels` takes levels the caller already has and returns the likely cause, the strongest objection and the next question to ask. Neither can see the open case or contact an organisation. Over the bridge, the four partner sites still answer only this desk's page.
 
+The investigator can also look beyond the town. A lookout agent asks two sites built by other teams: [PantryGuard Desk](https://taffy92.github.io/pantryguard-desk/) for US food recalls, and [QuakeShield Desk](https://ngominhtam1998.github.io/quakeshield-desk/) for river levels and weather alerts in the live New York week. The officer reads the exact words and agrees before anything is sent. Those words hold nothing about the case, the lookout is never given the case number, and what comes back never changes a percentage.
+
 There are twelve questions in all, and [docs/method.md](docs/method.md) lists each one with the reasoning behind the levels.
 
 ## What leaves the building

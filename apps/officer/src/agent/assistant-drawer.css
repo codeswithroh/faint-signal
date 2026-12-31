@@ -10,6 +10,7 @@
 .consent.unlisted .stamp { background: var(--red); color: var(--white); }
 .consent .warning { display: flex; gap: 8px; font-size: 14px; line-height: 1.4; color: #8f2215; }
 .consent .warning svg { flex: none; margin-top: 2px; }
+.consent .outside-note { font-size: 13.5px; line-height: 1.4; color: var(--soft); }
 .consent-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .confirm { border: var(--rule); border-radius: 18px; padding: 28px; max-width: 440px; background: var(--paper); color: var(--ink); box-shadow: 6px 6px 0 var(--ink); }
 .confirm::backdrop { background: rgb(16 41 43 / 0.55); }

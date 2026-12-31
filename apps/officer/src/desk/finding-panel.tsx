@@ -4,6 +4,7 @@ import { CaretDownIcon, MapPinIcon, SealCheckIcon, SlidersHorizontalIcon } from 
 import { useState } from "react";
 import { caseFile } from "../session.ts";
 import { BeliefBars } from "../ui/belief-bars.tsx";
+import { OutsideChecks } from "./outside-checks.tsx";
 import type { Desk } from "./use-desk.ts";
 
 const headline = ({ finding, answered }: Desk): string => {
@@ -67,6 +68,7 @@ export const FindingPanel = ({ desk }: { desk: Desk }) => {
           ))}
         </ul>
       )}
+      {answered > 0 && <OutsideChecks desk={desk} />}
     </section>
   );
 };

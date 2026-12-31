@@ -18,6 +18,7 @@
     "calibrate": "tsx packages/backtest/src/calibrate.ts",
     "check:agents": "tsx packages/live-check/src/run.ts",
     "check:pages": "tsx packages/live-check/src/pages.ts",
+    "check:outside": "tsx packages/live-check/src/outside.ts",
     "check:mcp": "tsx packages/live-check/src/mcp.ts",
     "backtest": "node scripts/backtest.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",

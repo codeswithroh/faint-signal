@@ -1,13 +1,11 @@
 import type { Drill } from "@faint-signal/core";
 import type { Panel } from "../investigation/panel.ts";
 import { membersOf } from "../investigation/panel.ts";
-import type { CaseState } from "../investigation/case-file.ts";
+import { LIVE_TITLE } from "../investigation/live-case.ts";
 import { caseFile } from "../session.ts";
 import { recall, remember } from "./remembered.ts";
 
 const newRef = (): string => `own-${crypto.randomUUID().slice(0, 13)}`;
-
-const LIVE_TITLE = "New York, live";
 
 const longDate = (date: string): string => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -33,8 +31,6 @@ export const openLiveWeek = async (): Promise<void> => {
   openPanel(panel, sunday, LIVE_TITLE, `Calls to the city's 311 line in the week to ${longDate(sunday)}, fetched just now. Food poisoning reports stand in for clinic visits, and tap water complaints for cloudiness. Nobody knows the answer.`);
   remember({ kind: "live" });
 };
-
-export const isLive = ({ drill, panel }: CaseState): boolean => panel.own && drill.title === LIVE_TITLE;
 
 export const hasOwnCase = (): boolean => caseFile.snapshot().panel.own;
 

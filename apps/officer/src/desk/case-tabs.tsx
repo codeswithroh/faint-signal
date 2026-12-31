@@ -3,7 +3,8 @@ import { ArrowCounterClockwiseIcon, BroadcastIcon, CircleNotchIcon } from "@phos
 import { useState } from "react";
 import { useAssistant } from "../agent/assistant.tsx";
 import type { CaseState } from "../investigation/case-file.ts";
-import { isLive, openLiveWeek } from "../own-case/open-case.ts";
+import { isLiveCase } from "../investigation/live-case.ts";
+import { openLiveWeek } from "../own-case/open-case.ts";
 import { forgetOwnCase } from "../own-case/remembered.ts";
 import { caseFile } from "../session.ts";
 
@@ -21,7 +22,7 @@ export const CaseTabs = ({ state, choosing, onChoose }: CaseTabsProps) => {
     caseFile.open(DRILLS[index]);
   };
   const [fetching, setFetching] = useState<"no" | "yes" | "failed">("no");
-  const live = isLive(state);
+  const live = isLiveCase(state);
   const goLive = async (): Promise<void> => {
     setFetching("yes");
     forget();

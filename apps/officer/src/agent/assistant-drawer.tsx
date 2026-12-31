@@ -6,6 +6,8 @@ import { caseFile } from "../session.ts";
 import { PARTNER_ICON } from "@faint-signal/look/partner-look";
 import { useAssistant } from "./assistant.tsx";
 import { ConfirmDialog } from "./confirm-dialog.tsx";
+import { outsideAt } from "../../outside/outside-sites.ts";
+import { OutsideStamp, OutsideTerms } from "./outside-consent.tsx";
 import { listedQuestion } from "./request-check.ts";
 import "./assistant-drawer.css";
 
@@ -19,12 +21,13 @@ const ConsentCard = () => {
   const partner = partnerAt(item.peerOrigin);
   const PartnerIcon = PARTNER_ICON[partner?.id ?? "water"];
   const question = listedQuestion(item);
+  const outside = outsideAt(item.peerOrigin);
   const planned = caseFile.currentRound?.asks.length ?? 0;
   return (
-    <section className={`consent${question ? "" : " unlisted"}`} aria-label={`Ask ${item.peerLabel}?`}>
-      <header><span className="stamp"><PartnerIcon size={22} weight="fill" /></span><h3>Ask {item.peerLabel}?</h3></header>
+    <section className={`consent${question || outside ? "" : " unlisted"}`} aria-label={`Ask ${item.peerLabel}?`}>
+      <header><span className="stamp">{outside ? <OutsideStamp /> : <PartnerIcon size={22} weight="fill" />}</span><h3>Ask {item.peerLabel}?</h3></header>
       <blockquote>{question ? question.ask : item.requestText}</blockquote>
-      {question ? (
+      {outside ? <OutsideTerms outside={outside} request={item.requestText ?? ""} /> : question ? (
         <dl><div><dt>Goes out</dt><dd>this question and the case number</dd></div><div><dt>Comes back</dt><dd>one level, 0 to 3, signed</dd></div></dl>
       ) : (
         <p className="warning"><WarningIcon size={18} weight="fill" /> This is not on the question list. The desk will refuse it, so declining saves a call.</p>

@@ -3,6 +3,8 @@ import { CAUSES, CAUSE_TEXT, DECISION, PARTNERS, QUESTIONS, describeQuestion, le
 import type { CaseFile, Finding, NextStep } from "./case-file.ts";
 import type { Courier } from "../agent/by-hand.ts";
 import { collectAnswers } from "../agent/by-hand.ts";
+import { RIVER_REQUEST } from "../../outside/outside-sites.ts";
+import { isLiveCase } from "./live-case.ts";
 import type { ChatCard } from "./chat-card.ts";
 import { chatCard, fillParts, nameParts } from "./chat-card.ts";
 import { strongestObjection } from "./objection.ts";
@@ -165,6 +167,7 @@ export class CaseActions {
       ...describeFinding(this.file.finding()),
       brief: brief ? "written" : "not written",
       organisations: membersOf(panel).map(({ id, name, origin }) => ({ name, link: origin, tool: panel.own ? "website_ask_added" : PARTNER[id].network })),
+      river_request: isLiveCase(this.file.snapshot()) ? RIVER_REQUEST : null,
       questions: membersOf(panel).flatMap(({ questions }) => questions.map((id) => ({ id, ask: describeQuestion(id).ask, asked: id in answers }))),
     };
   }
